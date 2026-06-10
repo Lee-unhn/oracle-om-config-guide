@@ -1,0 +1,79 @@
+%%{init: {'flowchart': {'rankSpacing': 70, 'nodeSpacing': 30, 'curve': 'basis'}} }%%
+flowchart LR
+  subgraph MD[底座 · 企業結構 / 主檔 Master Data]
+    BU[BU / Legal Entity]
+    ORG[(Inventory Org)]
+    ITEM[(品項主檔 Item)]
+    CUST[客戶主檔 Customer]
+    SUP[供應商主檔 Supplier]
+    USR[使用者 / Worker]
+  end
+
+  subgraph GEN[通用 General]
+    P1[① Profile Options]
+    P2[② Drop Ship 代運]
+    P3[③ OM Parameters]
+    P4[④ Order Approval 核准]
+  end
+
+  subgraph PRI[定價 Pricing]
+    P6[⑥ Customer Profile]
+    P7[⑦ Pricing Segment]
+    P8[⑧ Price List]
+    P9[⑨ Coverage 保固]
+    P10[⑩ Discount]
+    P11[⑪ Guidelines 護欄]
+    P12[⑫ Pricing Strategy]
+    P13[⑬ Strategy Assignment]
+    P5[⑤ Pricing Parameters]
+  end
+
+  subgraph GOP[訂單承諾 GOP]
+    P14[⑭ Collect Data]
+    P15[⑮ ATP Rules]
+    P16[⑯ Sourcing Rules]
+    P17[⑰ Assignment Set]
+  end
+
+  %% 通用連動
+  P3 -->|Start Approval=Yes 開啟| P4
+  P3 ---|參數須一致| P5
+  P3 -->|Coverage Start Date| P9
+  P2 -.採購申請掛 Preparer.-> P3
+
+  %% 定價鏈
+  P6 -->|客戶屬性| P7
+  P7 -->|定價區隔| P13
+  P8 --> P12
+  P9 --> P12
+  P10 --> P12
+  P11 --> P12
+  P12 -->|策略| P13
+
+  %% GOP 鏈
+  P16 -->|放進| P17
+  P17 -.設成 MSP 值.-> P1
+  P1 -.MSP→指派集.-> P17
+  P1 -.MSC→Catalog.-> P17
+  P1 -.RCS→UOM Class.-> P9
+  P14 --> P15
+  P17 --> P15
+
+  %% 主檔供應
+  BU --> P2
+  ORG --> P3
+  ORG --> P15
+  ITEM --> P8
+  CUST --> P6
+  SUP --> P2
+  SUP --> P16
+  USR --> P4
+
+  classDef md fill:#94e2d5,stroke:#1f9c8a,color:#0b3b35;
+  classDef gen fill:#74c7ec,stroke:#1f6f9c,color:#06283d;
+  classDef pri fill:#fab387,stroke:#c5631a,color:#4a2208;
+  classDef gop fill:#a6e3a1,stroke:#3a8c33,color:#143b10;
+  class BU,ORG,ITEM,CUST,SUP,USR md;
+  class P1,P2,P3,P4 gen;
+  class P5,P6,P7,P8,P9,P10,P11,P12,P13 pri;
+  class P14,P15,P16,P17 gop;

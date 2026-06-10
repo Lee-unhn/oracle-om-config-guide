@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>群組一 — 表單標註圖（圈出哪格填什麼）</title>
+<style>
+  :root{--oracle:#c74634;--dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--code:#0b5394;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:34px 38px 26px;border-radius:0 0 16px 16px;margin:0 -20px 22px}
+  .hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:3px 0;color:#ffe2dc;font-size:14px;max-width:820px}
+  h2{font-size:21px;color:var(--dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:10px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:14px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px}
+  h3{font-size:15px;color:var(--ink);margin:18px 0 6px}
+  .navp{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid #2b6cb0;padding:8px 13px;border-radius:0 8px 8px 0;font-size:13px;font-family:Consolas,monospace;color:var(--code);margin:8px 0}
+  .scroll{overflow-x:auto;border:1px solid #b9c2cc;border-radius:8px;margin:10px 0;background:#fff}
+  /* Excel 風格網格 */
+  table.xl{border-collapse:collapse;font-size:12.5px;min-width:100%}
+  table.xl th,table.xl td{border:1px solid #cfd6de;padding:5px 8px;vertical-align:middle;white-space:nowrap;position:relative;background:#fff}
+  table.xl th.col{background:#eef1f5;text-align:center;color:#5b6770;font-weight:600;min-width:30px}
+  table.xl td.rn{background:#eef1f5;text-align:center;color:#5b6770;font-weight:600;min-width:28px}
+  table.xl td.lbl{background:#f7f9fb;font-weight:600}
+  table.xl td.sec{background:#dfe7f0;font-weight:700;color:#26527d}
+  table.xl td.hd{background:#f0e2c0;font-weight:600;color:#7a5b00}
+  /* 要填的格子：黃底 + 紅圈 + 編號 */
+  td.fill{background:#fff7d6 !important;outline:2.5px solid #d62828;outline-offset:-2.5px}
+  td.fill .bdg{position:absolute;top:-10px;right:-10px;background:#d62828;color:#fff;width:20px;height:20px;border-radius:50%;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
+  td.auto{background:#eef7ee !important;color:#2f6b2f}
+  /* 對照清單 */
+  table.lg{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0;background:#fff}
+  table.lg th{background:#f0f3f7;border:1px solid var(--line);padding:8px 10px;text-align:left}
+  table.lg td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  table.lg tr:nth-child(even) td{background:#fafbfc}
+  .n{display:inline-block;background:#d62828;color:#fff;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;text-align:center;line-height:20px}
+  .opt{margin:2px 0}
+  .opt b{color:var(--code)}
+  .pick{color:#2f7d32;font-weight:700}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin-right:4px}
+  .t-type{background:#eef5ff;color:#26527d}.t-lov{background:#fff2e8;color:#9c4a00}.t-dd{background:#eef7ee;color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0}.note b{color:#8a5b00}
+  .leg{font-size:12.5px;color:var(--muted);margin:6px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12px;color:var(--code)}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>群組一 · 表單標註圖 — 圈出哪一格填什麼</h1>
+    <p>重現原表單格子(含欄號 A/B/C 與列號),<b>紅圈 + 編號</b>標出要填的格,下方對照表列出每格能填什麼、下拉有哪些選項、每個選項做什麼。範例公司 FORESIGHT GROUP。</p>
+    <p class="leg">圖例：<span class="tag t-dd">下拉</span>固定選項挑一個　<span class="tag t-lov">LOV/搜尋</span>找你公司已存在的資料　<span class="tag t-type">打字/日期/勾選</span>　<span style="color:#2f6b2f">綠底</span>=系統自動帶出</p>
+  </div>
+
+  <!-- ===================== ① Profile ===================== -->
+  <h2><span class="num">①</span>Profile Options 設定檔選項</h2>
+  <div class="navp">📍 設定與維護 ▸ 搜尋任務 ▸ Manage Administrator Profile Values</div>
+  <h3>區塊 A：Profile Options（找出 3 個內建開關）</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">A</th><th class="col">B</th><th class="col">C</th><th class="col">D</th><th class="col">E</th><th class="col">G</th></tr>
+    <tr><td class="rn">8</td><td class="hd">Profile Display Code</td><td class="hd">Display Name</td><td class="hd">Application</td><td class="hd">Module</td><td class="hd">Start Date</td><td class="hd">Description</td></tr>
+    <tr><td class="rn">9</td><td class="fill"><span class="bdg">1</span>MSC_SRC_ASSIGNMENT_CATALOG</td><td>Catalog for Sourcing…</td><td>Planning Common</td><td>Public Entities</td><td>2016-03-16</td><td>…</td></tr>
+    <tr><td class="rn">10</td><td class="fill"><span class="bdg">1</span>MSP_DEFAULT_ASSIGNMENT_SET</td><td>Order Promising…</td><td>Global Order Promising</td><td>Order Promising</td><td>1980-01-01</td><td>…</td></tr>
+    <tr><td class="rn">11</td><td class="fill"><span class="bdg">1</span>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</td><td>Default Service…</td><td>SCM</td><td>UOM</td><td>2014-09-15</td><td>…</td></tr>
+  </table></div>
+  <h3>區塊 B：Profile Values（設定值與範圍）</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">A</th><th class="col">B</th><th class="col">C</th><th class="col">D</th></tr>
+    <tr><td class="rn">15</td><td class="hd">Profile Level</td><td class="hd">Product Name</td><td class="hd">User Name</td><td class="hd">Profile value</td></tr>
+    <tr><td class="rn">16</td><td class="fill"><span class="bdg">2</span>Site</td><td></td><td></td><td class="fill"><span class="bdg">3</span>FG Planning Catalog</td></tr>
+    <tr><td class="rn">17</td><td class="fill"><span class="bdg">2</span>Site</td><td></td><td></td><td class="fill"><span class="bdg">3</span>FG Assignment Set</td></tr>
+    <tr><td class="rn">18</td><td class="fill"><span class="bdg">2</span>Site</td><td></td><td></td><td class="fill"><span class="bdg">3</span>Time</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>A9–A11<br>Profile Display Code</td><td><span class="tag t-lov">搜尋</span></td><td><b>不是打字、不是下拉——用搜尋找出 3 個 Oracle 內建 code：</b><div class="opt"><b>MSC_SRC_ASSIGNMENT_CATALOG</b>、<b>MSP_DEFAULT_ASSIGNMENT_SET</b>、<b>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</b>。自己發明的系統不認。</div></td></tr>
+    <tr><td><span class="n">2</span></td><td>A16–A18<br>Profile Level</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Site</b> <span class="pick">←選這個</span>：全環境預設,所有人一致</div><div class="opt"><b>Product</b>：只對某個應用程式生效</div><div class="opt"><b>User</b>：只對某個使用者生效</div></td></tr>
+    <tr><td><span class="n">3</span></td><td>D16–D18<br>Profile value</td><td><span class="tag t-lov">搜尋</span></td><td>各設不同(搜尋已存在的東西)：<div class="opt">D16 → <b>FG Planning Catalog</b>(型錄;品類 sourcing 要用)</div><div class="opt">D17 → <b>FG Assignment Set</b>(★要先在 ⑰ 建好,GOP 才知道去哪找貨)</div><div class="opt">D18 → <b>Time</b>(時間 UOM 類別;保固期間用)</div></td></tr>
+  </table>
+
+  <h3>這 3 個內建開關各是什麼？</h3>
+  <table class="lg">
+    <tr><th>Profile Code</th><th>系統顯示全名（模組）</th><th>它在控制什麼（白話）</th><th>何時才需要</th></tr>
+    <tr><td><code>MSP_DEFAULT_ASSIGNMENT_SET</code></td><td>Order Promising Sourcing Assignment Set（Global Order Promising）</td><td><b>GOP 的「預設找貨地圖」</b>——做 ATP 可用量檢查、供應分配時，預設用哪一套 Sourcing Assignment Set。指向 ⑰ 你建的指派集</td><td>用 GOP 承諾/找貨就要；沒設 ATP 找不到供應來源</td></tr>
+    <tr><td><code>MSC_SRC_ASSIGNMENT_CATALOG</code></td><td>Catalog for Sourcing Assignments（Planning Common）</td><td>來源指派用<b>「品項類別 Category」層級</b>時，要靠哪一本<b>型錄</b>才認得類別</td><td>只有在 ⑰ 用 Category 層級指派才需要</td></tr>
+    <tr><td><code>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</code></td><td>SCM Common: Default Service Duration Class（UOM）</td><td><b>「服務/保固期間」預設用哪個 UOM Class</b>（單位類別）。例：保固 12 個月，系統用它決定期間單位；通常設 <code>Time</code>（含日/月/年）</td><td>有賣保固/服務（Coverage ⑨）才需要</td></tr>
+  </table>
+  <p class="leg">字首＝Oracle 內部模組碼：<b>MSP</b>=Global Order Promising、<b>MSC</b>=Supply Chain Planning、<b>RCS</b>=SCM Common。三個都是出廠內建，用搜尋找出來設值。</p>
+
+  <!-- ===================== ② Drop Ship ===================== -->
+  <h2><span class="num">②</span>Drop Ship Financial Flows 代運財務流程</h2>
+  <div class="navp">📍 設定與維護 ▸ Order Management ▸ Manage Drop Ship Financial Flows（沒做代運可跳過）</div>
+  <h3>① Flow（流程主檔）</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B</th><th class="col">C</th><th class="col">D</th><th class="col">E</th><th class="col">F</th><th class="col">H</th></tr>
+    <tr><td class="rn">8</td><td class="hd">Name</td><td class="hd">Description</td><td class="hd">Supplier Ownership Change Event</td><td class="hd">Priority</td><td class="hd">Start Date</td><td class="hd">Status</td></tr>
+    <tr><td class="rn">9</td><td class="fill"><span class="bdg">1</span>FG Drop Ship Flow</td><td class="fill"><span class="bdg">1</span>深圳 ODM 直送</td><td class="fill"><span class="bdg">2</span>ASN From Supplier</td><td class="fill"><span class="bdg">3</span>1</td><td class="fill"><span class="bdg">4</span>2026-01-01</td><td class="fill"><span class="bdg">5</span>Active</td></tr>
+  </table></div>
+  <h3>② Qualifier（限定條件） · ③ Selling→Receiving 關係</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B</th><th class="col">C</th><th class="col">D</th><th class="col">E</th><th class="col">F</th><th class="col">G</th><th class="col">H</th></tr>
+    <tr><td class="rn">13</td><td>Supplier</td><td>Supplier Based Qualifier</td><td class="fill"><span class="bdg">6</span>Supplier = FG_Supplier_SZ</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">16</td><td class="hd">Line</td><td class="hd">Selling BU</td><td class="hd">Selling LE</td><td class="hd">Receiving Trade Org</td><td class="hd">Receiving BU</td><td class="hd">Receiving LE</td><td class="hd">Requisition BU</td></tr>
+    <tr><td class="rn">17</td><td>1</td><td class="fill"><span class="bdg">7</span>FG_TW_BU1</td><td class="fill"><span class="bdg">8</span>FG_TW_LE1</td><td class="fill"><span class="bdg">9</span>TPE1 台北倉</td><td class="auto">FG_TW_BU1</td><td class="auto">FG_TW_LE1</td><td class="fill"><span class="bdg">10</span>FG_TW_BU1</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>B9/C9 Name·Description</td><td><span class="tag t-type">打字</span></td><td>自訂流程名稱與說明,例 <code>FG Drop Ship Flow</code></td></tr>
+    <tr><td><span class="n">2</span></td><td>D9 Ownership Change Event</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>ASN From Supplier</b> <span class="pick">←選</span>：供應商送出貨通知時就轉移所有權(最即時最常用)</div><div class="opt"><b>AP Invoice Match</b>：等供應商寄來應付發票、比對後才轉(較晚)</div></td></tr>
+    <tr><td><span class="n">3</span></td><td>E9 Priority</td><td><span class="tag t-type">打字</span></td><td>數字,多流程時越小越優先。只有一條 → <code>1</code></td></tr>
+    <tr><td><span class="n">4</span></td><td>F9 Start Date</td><td><span class="tag t-type">日期</span></td><td>生效起日</td></tr>
+    <tr><td><span class="n">5</span></td><td>H9 Status</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Active</b> <span class="pick">←選</span>：啟用</div><div class="opt"><b>Inactive</b>：停用(保留不作用)</div></td></tr>
+    <tr><td><span class="n">6</span></td><td>D13 Qualifier 規則</td><td><span class="tag t-lov">搜尋</span></td><td>選哪個供應商才走這條：<code>Supplier = FG_Supplier_SZ</code>(深圳 ODM)。供應商要先建主檔</td></tr>
+    <tr><td><span class="n">7</span></td><td>C17 Selling BU</td><td><span class="tag t-lov">搜尋</span></td><td>對客戶開單的 BU <code>FG_TW_BU1</code>(BU 要先在企業結構建好)</td></tr>
+    <tr><td><span class="n">8</span></td><td>D17 Selling LE</td><td><span class="tag t-lov">搜尋</span></td><td>開發票的法人 <code>FG_TW_LE1</code>(LE 要先建)</td></tr>
+    <tr><td><span class="n">9</span></td><td>E17 Receiving Trade Org</td><td><span class="tag t-lov">搜尋</span></td><td>★向供應商下單做帳的庫存組織 <code>TPE1</code>(庫存組織要先建)</td></tr>
+    <tr><td><span class="n">10</span></td><td>H17 Requisition BU</td><td><span class="tag t-lov">搜尋</span></td><td>發採購申請的 BU <code>FG_TW_BU1</code></td></tr>
+    <tr><td colspan="4" class="leg">綠底的 <b>F17 Receiving BU / G17 Receiving LE</b> 系統依你選的 Receiving Trade Org <b>自動帶出</b>,不用填。</td></tr>
+  </table>
+
+  <!-- ===================== ③ OM Parameters ===================== -->
+  <h2><span class="num">③</span>Order Management Parameters 訂單管理參數</h2>
+  <div class="navp">📍 設定與維護 ▸ Order Management ▸ Manage Order Management Parameters（地基，必填）</div>
+  <div class="note"><b>讀法：</b>這張是矩陣——上方每一欄是一個「參數」,左側每列是「屬性」。要填的值散在交叉格(往右可捲動)。</div>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B（屬性）</th><th class="col">C</th><th class="col">D</th><th class="col">E</th><th class="col">F</th><th class="col">G</th><th class="col">H</th><th class="col">I</th><th class="col">J</th><th class="col">K</th></tr>
+    <tr><td class="rn">9</td><td class="sec">Parameter Name →</td><td class="hd">Item Validation Org</td><td class="hd">Preparer for Procurement</td><td class="hd">Start Approval Process</td><td class="hd">Coverage Start Date</td><td class="hd">Credit Check Failure</td><td class="hd">Activate Credit Check</td><td class="hd">Trade Compliance</td><td class="hd">Default Price Periodicity UOM</td><td class="hd">Product Catalogs</td></tr>
+    <tr><td class="rn">11</td><td class="lbl">Business Units</td><td class="fill"><span class="bdg">1</span>All Business Units</td><td>All</td><td></td><td>All</td><td>All</td><td>All</td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">12</td><td class="lbl">Value for Organization</td><td class="fill"><span class="bdg">1</span>FG_IMO</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">14</td><td class="lbl">Start Approval…(值)</td><td></td><td></td><td class="fill"><span class="bdg">3</span>Yes</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">15</td><td class="lbl">Preparer Name</td><td></td><td class="fill"><span class="bdg">2</span>#FG_BUYER01</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">16</td><td class="lbl">Coverage 起始日(值)</td><td></td><td></td><td></td><td class="fill"><span class="bdg">4</span>Shipment Date</td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">17</td><td class="lbl">Credit Fail(值)</td><td></td><td></td><td></td><td></td><td class="fill"><span class="bdg">5</span>Submit With Hold</td><td></td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">18</td><td class="lbl">Activate Credit(值)</td><td></td><td></td><td></td><td></td><td></td><td class="fill"><span class="bdg">6</span>Yes</td><td></td><td></td><td></td></tr>
+    <tr><td class="rn">19</td><td class="lbl">Trade Compliance(值)</td><td></td><td></td><td></td><td></td><td></td><td></td><td class="fill"><span class="bdg">7</span>No</td><td></td><td></td></tr>
+    <tr><td class="rn">20</td><td class="lbl">Value（Pricing）</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="fill"><span class="bdg">8</span>Time</td><td class="fill"><span class="bdg">9</span>FG_Items_Catalog</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>C11+C12 Item Validation Org</td><td><span class="tag t-dd">下拉</span><span class="tag t-lov">搜尋</span></td><td>Business Units 下拉選 <b>All Business Units</b>(全公司)或指定 BU;Value 搜尋庫存組織 <code>FG_IMO</code>。★沒填訂單建不起來</td></tr>
+    <tr><td><span class="n">2</span></td><td>D15 Preparer Name</td><td><span class="tag t-lov">搜尋</span></td><td>採購代理人 <code>#FG_BUYER01</code>(使用者要先存在)</td></tr>
+    <tr><td><span class="n">3</span></td><td>E14 Start Approval Process</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Yes</b> <span class="pick">←選</span>：啟用核准,送出時查核准規則(④)</div><div class="opt"><b>No</b>：不啟用,訂單直接放行</div></td></tr>
+    <tr><td><span class="n">4</span></td><td>F16 Coverage Start Date</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Shipment Date</b> <span class="pick">←選</span>：保固從出貨日起算</div><div class="opt"><b>Delivery Date</b>：從送達客戶日起算</div></td></tr>
+    <tr><td><span class="n">5</span></td><td>G17 Credit Check Failure</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Save the order in draft</b>：檢查沒過 → 整單存草稿不送</div><div class="opt"><b>Submit With Hold</b> <span class="pick">←選</span>：照送但對問題明細掛 Hold 擋出貨</div></td></tr>
+    <tr><td><span class="n">6</span></td><td>H18 Activate Credit Check</td><td><span class="tag t-dd">下拉</span></td><td><b>Yes</b> <span class="pick">←選</span>(送出時做信用檢查) / <b>No</b>(不做)</td></tr>
+    <tr><td><span class="n">7</span></td><td>I19 Trade Compliance</td><td><span class="tag t-dd">下拉</span></td><td><b>Yes</b>(送出時驗貿易合規) / <b>No</b> <span class="pick">←選</span>(只做台灣,不驗)</td></tr>
+    <tr><td><span class="n">8</span></td><td>J20 Default Price Periodicity UOM</td><td><span class="tag t-lov">搜尋</span></td><td>UOM 類別 <code>Time</code>(週期/訂閱計費用)</td></tr>
+    <tr><td><span class="n">9</span></td><td>K20 Product Catalogs</td><td><span class="tag t-lov">搜尋</span></td><td>產品型錄 <code>FG_Items_Catalog</code>。⚠️ 原範本誤填成 Time,要選真正的型錄</td></tr>
+  </table>
+
+  <!-- ===================== ④ Sales Order Approval ===================== -->
+  <h2><span class="num">④</span>Sales Order Approval 訂單核准規則</h2>
+  <div class="navp">📍 設定與維護 ▸ Order Management ▸ Manage Order Approval Rules（要核准才填；前置 ③ 已設 Yes）</div>
+  <h3>規則層級 + IF 條件</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B（標籤）</th><th class="col">C（值）</th></tr>
+    <tr><td class="rn">9</td><td class="lbl">Rule Name</td><td class="fill"><span class="bdg">1</span>FG High Value Order Approval</td></tr>
+    <tr><td class="rn">10</td><td class="lbl">Priority</td><td class="fill"><span class="bdg">2</span>Medium</td></tr>
+    <tr><td class="rn">11</td><td class="lbl">Activate Rule</td><td class="fill"><span class="bdg">3</span>☑ Checked</td></tr>
+    <tr><td class="rn">12</td><td class="lbl">Effective Start Date</td><td class="fill"><span class="bdg">4</span>2026-01-01</td></tr>
+    <tr><td class="rn">17</td><td class="lbl">Create Condition Attribute</td><td class="fill"><span class="bdg">5</span>Order Total Amount</td></tr>
+    <tr><td class="rn">18</td><td class="lbl">Operator</td><td class="fill"><span class="bdg">6</span>&gt;</td></tr>
+    <tr><td class="rn">19</td><td class="lbl">Value</td><td class="fill"><span class="bdg">7</span>100000</td></tr>
+    <tr><td class="rn">20</td><td class="lbl">Logic Operator</td><td class="fill"><span class="bdg">8</span>AND</td></tr>
+    <tr><td class="rn">21</td><td class="lbl">Create Condition Attribute</td><td class="fill"><span class="bdg">9</span>Primary</td></tr>
+    <tr><td class="rn">22</td><td class="lbl">Operator</td><td class="fill"><span class="bdg">9</span>is equal to</td></tr>
+    <tr><td class="rn">23</td><td class="lbl">Value</td><td class="fill"><span class="bdg">9</span>Yes</td></tr>
+  </table></div>
+  <h3>THEN（成立時）／ ELSE（不成立時）動作</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">E（標籤）</th><th class="col">F（值）</th></tr>
+    <tr><td class="rn">19</td><td class="lbl">Action</td><td class="fill"><span class="bdg">10</span>Assign to individual</td></tr>
+    <tr><td class="rn">20</td><td class="lbl">Required Action</td><td class="fill"><span class="bdg">11</span>Approval required</td></tr>
+    <tr><td class="rn">21</td><td class="lbl">Assigned To</td><td class="fill"><span class="bdg">12</span>Specific Worker</td></tr>
+    <tr><td class="rn">22</td><td class="lbl">User Name</td><td class="fill"><span class="bdg">13</span>#FG_MGR01</td></tr>
+    <tr><td class="rn">32</td><td class="lbl">ELSE → User Name</td><td class="fill"><span class="bdg">14</span>#FG_LEAD01</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>C9 Rule Name</td><td><span class="tag t-type">打字</span></td><td>自訂規則名 <code>FG High Value Order Approval</code></td></tr>
+    <tr><td><span class="n">2</span></td><td>C10 Priority</td><td><span class="tag t-dd">下拉</span></td><td><b>High / Medium / Low</b>：多條規則衝突時誰先套用。一條 → Medium。⚠️ 三值依環境</td></tr>
+    <tr><td><span class="n">3</span></td><td>C11 Activate Rule</td><td><span class="tag t-type">勾選</span></td><td>打勾啟用(還要按 Publish 才生效)</td></tr>
+    <tr><td><span class="n">4</span></td><td>C12 Effective Start</td><td><span class="tag t-type">日期</span></td><td>生效起日</td></tr>
+    <tr><td><span class="n">5</span></td><td>C17 Condition Attribute</td><td><span class="tag t-dd">下拉</span></td><td>用哪個欄位判斷,常用：<div class="opt"><b>Order Total Amount</b> <span class="pick">←選</span>(訂單總額)</div><div class="opt"><b>Primary</b>(主要金額) / <b>Customer</b>(客戶) / <b>Item</b>·<b>Product Category</b>(品項/品類) / <b>Ordered Quantity</b>(數量) / <b>Business Unit</b>·<b>Order Type</b></div></td></tr>
+    <tr><td><span class="n">6</span></td><td>C18 Operator</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>&gt;</b> 大於 <span class="pick">←選</span> / <b>&lt;</b> 小於 / <b>&gt;=</b>·<b>&lt;=</b></div><div class="opt"><b>is equal to</b> 等於 / <b>is not equal to</b> 不等於</div><div class="opt"><b>between</b> 區間 / <b>is blank·is not blank</b> 空·非空 / <b>contains</b> 包含</div></td></tr>
+    <tr><td><span class="n">7</span></td><td>C19 Value</td><td><span class="tag t-type">打字</span></td><td>門檻值 <code>100000</code>(NT$10 萬)</td></tr>
+    <tr><td><span class="n">8</span></td><td>C20 Logic Operator</td><td><span class="tag t-dd">下拉</span></td><td><b>AND</b> 都要成立 <span class="pick">←選</span> / <b>OR</b> 成立其一</td></tr>
+    <tr><td><span class="n">9</span></td><td>C21–C23 第二條件</td><td><span class="tag t-dd">下拉</span></td><td>★防重複核准：Attribute=<b>Primary</b>、Operator=<b>is equal to</b>、Value=<b>Yes</b></td></tr>
+    <tr><td><span class="n">10</span></td><td>F19 Action(指派方式)</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Assign to individual</b> <span class="pick">←選</span>：指定某一個人</div><div class="opt"><b>Assign to approval group</b>：派給核准群組(要先建群組)</div><div class="opt"><b>Assign to job level</b>：沿職級往上簽(要先設職級)</div><div class="opt"><b>Assign to supervisory hierarchy</b>：沿主管鏈(要先維護主管關係)</div><div class="opt"><b>Assign to position hierarchy</b>：沿職位鏈(要先建職位階層)</div></td></tr>
+    <tr><td><span class="n">11</span></td><td>F20 Required Action</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Approval required</b> <span class="pick">←選</span>：必須核准才放行</div><div class="opt"><b>Information only (FYI)</b>：只通知不擋單</div><div class="opt"><b>Automatic</b>：系統自動核准/駁回</div></td></tr>
+    <tr><td><span class="n">12</span></td><td>F21 Assigned To</td><td><span class="tag t-dd">下拉</span></td><td><b>Specific Worker</b> <span class="pick">←選</span>：指定某員工(接著 #13 填人)</td></tr>
+    <tr><td><span class="n">13</span></td><td>F22 User Name</td><td><span class="tag t-lov">搜尋</span></td><td>核准者 <code>#FG_MGR01</code>。★這個人要存在且有核准權限,否則訂單卡住</td></tr>
+    <tr><td><span class="n">14</span></td><td>C32 ELSE User Name</td><td><span class="tag t-lov">搜尋</span></td><td>不符條件(≤10萬)改派 <code>#FG_LEAD01</code>(組長);ELSE 區其餘欄與 THEN 同結構</td></tr>
+  </table>
+
+  <footer>
+    格子座標(A9、C17…)依原始 <code>業務_OM_036_..._PRECONFIG.xlsx</code> 實際版面重現,值用 FORESIGHT GROUP 範例。<br>
+    搭配看：native 對照版 xlsx（填好的真實檔）、新手零基礎教學（操作步驟）。本頁＝群組一；群組二三可比照再出。
+  </footer>
+</div>
+</body>
+</html>

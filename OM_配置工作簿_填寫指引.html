@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle Order Management 配置工作簿 — 填寫說明與指引</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --sidebar:#1b2733;
+    --sidebar-ink:#cdd6e0; --accent:#2b6cb0; --code:#0b5394;
+    --seeded:#d9ead3; --prepop:#fff2cc; --customer:#cfe2f3; --notscope:#efefef;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* layout */
+  .wrap{display:flex;min-height:100vh}
+  aside{width:300px;background:var(--sidebar);color:var(--sidebar-ink);position:fixed;
+    top:0;bottom:0;left:0;overflow-y:auto;padding:0 0 40px}
+  aside .brand{padding:20px 22px 14px;border-bottom:1px solid #2b3947;position:sticky;top:0;background:var(--sidebar);z-index:5}
+  aside .brand h1{font-size:16px;margin:0 0 4px;color:#fff;font-weight:700}
+  aside .brand p{margin:0;font-size:12px;color:#8fa3b5}
+  .search{padding:12px 16px}
+  .search input{width:100%;padding:9px 12px;border-radius:8px;border:1px solid #34465a;
+    background:#11202d;color:#e7eef5;font-size:13px}
+  .search input::placeholder{color:#6f8398}
+  nav ul{list-style:none;margin:0;padding:0}
+  nav .grp{padding:12px 22px 5px;font-size:11px;letter-spacing:.08em;color:#6f8398;text-transform:uppercase}
+  nav li a{display:flex;gap:9px;align-items:flex-start;padding:7px 18px 7px 22px;color:var(--sidebar-ink);font-size:13.5px;border-left:3px solid transparent}
+  nav li a:hover{background:#22303d;text-decoration:none}
+  nav li a.active{background:#22303d;border-left-color:var(--oracle);color:#fff}
+  nav li a .n{flex:0 0 22px;font-variant-numeric:tabular-nums;color:#7d93a8;font-size:12px;padding-top:1px}
+  .tagdot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:auto;margin-top:6px;flex:0 0 8px}
+
+  main{margin-left:300px;flex:1;padding:0;max-width:calc(100% - 300px)}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:40px 48px 34px}
+  .hero h1{margin:0 0 8px;font-size:27px;font-weight:700}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14px;max-width:780px}
+  .hero .meta{margin-top:16px;display:flex;flex-wrap:wrap;gap:10px}
+  .hero .meta span{background:rgba(255,255,255,.15);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  .container{padding:34px 48px 80px;max-width:1080px}
+
+  /* legend */
+  .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 8px}
+  .legend .item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:13px 15px;font-size:13px}
+  .legend .swatch{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:7px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
+  .sw-seeded{background:var(--seeded)} .sw-prepop{background:var(--prepop)}
+  .sw-customer{background:var(--customer)} .sw-notscope{background:var(--notscope)}
+
+  section.sheet{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:26px 30px;margin-bottom:30px;scroll-margin-top:18px;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  section.sheet h2{margin:0 0 4px;font-size:21px;color:var(--oracle-dark);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  section.sheet h2 .num{background:var(--oracle);color:#fff;font-size:13px;width:28px;height:28px;
+    border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px}
+  .en{color:var(--muted);font-weight:500;font-size:15px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 6px}
+  .pill{font-size:12px;padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:#fafbfc}
+  .pill.type{background:#eef5ff;border-color:#cfe0f5;color:#26527d}
+  .pill b{font-weight:600}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:3px solid var(--accent);
+    padding:9px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:14px 0;font-family:"Consolas",monospace;color:var(--code)}
+  .purpose{font-size:14.5px;margin:6px 0 4px}
+  h3.sub{font-size:14px;color:var(--ink);margin:22px 0 8px;padding-bottom:5px;border-bottom:2px solid var(--line);
+    display:flex;align-items:center;gap:8px}
+  h3.sub::before{content:"";width:4px;height:15px;background:var(--oracle);border-radius:2px;display:inline-block}
+
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:4px 0 6px;background:#fff}
+  table.fields th{background:#f0f3f7;text-align:left;padding:9px 11px;border:1px solid var(--line);font-weight:600;white-space:nowrap}
+  table.fields td{padding:8px 11px;border:1px solid var(--line);vertical-align:top}
+  table.fields td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:"Consolas",monospace;font-size:12.5px}
+  table.fields tr:nth-child(even) td{background:#fafbfc}
+  .req{color:var(--oracle);font-weight:700}
+  .ex-wrap{overflow-x:auto;margin-bottom:10px}
+  .blk-title{font-size:13px;font-weight:600;color:#8a5b00;margin:14px 0 5px;padding:3px 10px;
+    background:#fff7e6;border-left:3px solid #e0a800;border-radius:0 5px 5px 0;display:inline-block}
+  table.ex{font-size:12.5px}
+  /* Excel 原貌網格 */
+  table.grid{border-collapse:collapse;font-size:11.5px}
+  table.grid th,table.grid td{border:1px solid #c9ced6;padding:6px 8px;vertical-align:top;min-width:120px}
+  table.grid th{background:#f0f3f7;text-align:center;font-weight:600;color:#1f2933;white-space:nowrap}
+  table.grid th.g-gen{background:#d9ead3;color:#38601f}
+  table.grid th.g-pri{background:#fce5cd;color:#9c4a00}
+  table.grid td.rowlab,table.grid th.rowlab{position:sticky;left:0;z-index:2;background:#eef1f5;
+    font-weight:600;white-space:nowrap;min-width:auto;border-right:2px solid #b9923a}
+  table.grid tr.pname td{background:#fff2cc;font-weight:600}
+  table.grid tr.pname td.rowlab{background:#eef1f5}
+  table.grid td.fill{background:#cfe2f3}
+  table.grid .zh{display:block;color:#5b6770;font-size:10px;margin-top:2px;font-weight:400}
+  table.grid td.empty{background:#fafbfc}
+  table.ex th{background:#fff7e6;border:1px solid #f0d9a8;padding:7px 10px;text-align:left;white-space:nowrap;font-weight:600;color:#8a5b00}
+  table.ex td{border:1px solid #f0d9a8;padding:6px 10px;white-space:nowrap}
+  table.ex tr:nth-child(even) td{background:#fffdf6}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:8px;padding:11px 14px;font-size:13px;margin:12px 0}
+  .note b{color:#8a5b00}
+  .tip{background:#eef7ee;border:1px solid #cfe6cf;border-radius:8px;padding:11px 14px;font-size:13px;margin:12px 0}
+  .tip b{color:#2f6b2f}
+  /* 何時需要設定 區塊 */
+  details.timing{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;margin:14px 0 4px}
+  details.timing summary{cursor:pointer;padding:11px 16px;font-weight:700;color:#26527d;font-size:14px;list-style:none}
+  details.timing summary::-webkit-details-marker{display:none}
+  details.timing summary::before{content:"▸ ";color:#2b6cb0}
+  details.timing[open] summary::before{content:"▾ "}
+  .timing-body{padding:2px 18px 16px;font-size:13.5px}
+  .timing-body p{margin:8px 0}
+  .timing-body ul{margin:6px 0;padding-left:20px}
+  .timing-body li{margin:3px 0}
+  .timing-body table{border-collapse:collapse;width:100%;margin:8px 0;font-size:12.5px;background:#fff}
+  .timing-body th{background:#dce8f5;text-align:left;padding:6px 9px;border:1px solid #cfe0f2;font-weight:600}
+  .timing-body td{padding:6px 9px;border:1px solid #e3e8ee;vertical-align:top}
+  .timing-body td:first-child{font-weight:600;color:#26527d;white-space:nowrap}
+  .timing-flow{background:#fff;border:1px solid #cfe0f2;border-radius:8px;padding:9px 13px;
+    font-family:Consolas,monospace;font-size:12px;color:#26527d;margin-top:8px;line-height:1.9}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:"Consolas",monospace;font-size:12.5px;color:var(--code)}
+  .type-foot{margin:16px 0 4px;padding:10px 14px;border-radius:8px;font-size:13px;border:1px solid var(--line)}
+  .type-foot.type-customer{background:#eef5ff;border-color:#cfe0f5}
+  .type-foot.type-customer b{color:#26527d}
+  .type-foot.type-prepop{background:#fff8e6;border-color:#f3e0a8}
+  .type-foot.type-prepop b{color:#8a5b00}
+  .type-foot.type-seeded{background:#eef7ee;border-color:#cfe6cf}
+  .type-foot.type-seeded b{color:#2f6b2f}
+  .backtop{display:inline-block;margin-top:10px;font-size:12px;color:var(--muted)}
+  footer{padding:24px 48px 60px;color:var(--muted);font-size:12.5px;border-top:1px solid var(--line);margin-left:300px}
+
+  @media(max-width:900px){
+    aside{transform:translateX(-100%);transition:.25s;z-index:50;box-shadow:2px 0 20px rgba(0,0,0,.3)}
+    aside.open{transform:none}
+    main,footer{margin-left:0;max-width:100%}
+    .hamburger{display:flex !important}
+    .container,.hero{padding-left:20px;padding-right:20px}
+  }
+  .hamburger{display:none;position:fixed;top:14px;left:14px;z-index:60;background:var(--oracle);color:#fff;
+    border:none;border-radius:9px;width:42px;height:42px;font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<button class="hamburger" id="ham">☰</button>
+<div class="wrap">
+  <aside id="aside">
+    <div class="brand">
+      <h1>OM 配置工作簿填寫指引</h1>
+      <p>OM_036_Configuration_Workbook<br>PRECONFIG · Fusion Release 13+</p>
+    </div>
+    <div class="search"><input id="q" type="text" placeholder="🔍 搜尋工作表或欄位…"></div>
+    <nav id="nav"></nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>Oracle Order Management — 配置工作簿填寫說明</h1>
+      <p>本指引對應 <b>OM_036_Configuration_Workbook_PRECONFIG.xlsx</b>，逐一說明每一張設定工作表的<b>用途、導覽路徑、欄位意義與填寫範例</b>。</p>
+      <p>所有技術名詞保留英文（如 ATP、Drop Ship、Sourcing Rule、Pricing Strategy），說明以繁體中文呈現。</p>
+      <div class="meta">
+        <span>📘 17 張設定工作表</span>
+        <span>🌐 Functional Setup Manager（設定與維護）</span>
+        <span>💶 範例情境：荷蘭 BU（AANL_BU1 / BU2，幣別 EUR）</span>
+      </div>
+      <a href="OM_配置問卷.html" style="display:inline-block;margin-top:14px;background:rgba(255,255,255,.18);padding:9px 18px;border-radius:8px;color:#fff;font-size:14px;font-weight:600">📝 不確定要填哪些？先做「配置需求問卷」自動產生建議 →</a>
+    </div>
+
+    <div class="container">
+      <section class="sheet" id="intro">
+        <h2>使用前必讀：填寫流程與範例情境</h2>
+        <p class="purpose">配置工作簿（Configuration Workbook）是 Oracle 導入專案中用來<b>記錄 Fusion 應用實際設定值</b>的標準文件。它同時作為功能雛型（prototype）的資料表、設定完整性檢核表、以及 Oracle 與客戶之間的交接文件。</p>
+        <div class="note"><b>填寫流程：</b>① 標為 <b>Customer Input Required</b>（客戶必填）的工作表逐欄填值；② 標為 <b>Pre Populated Value</b>（預填）的工作表，範本已帶好值，僅需與客戶確認；③ 設定值須與工作坊（workshop）中議定的流程與設計決策一致。<br>每一節的<b>末尾</b>都標示了該表的配置類型（Pre Populated / Customer Input Required）。本工作簿僅 <b>Profile Option、Manage Pricing Parameter、Manage Pricing Strategy Assignment、Collect Planning Data</b> 這 4 張為 Pre Populated Value，其餘 13 張皆為 Customer Input Required。</div>
+        <div class="tip"><b>本範例工作簿的情境：</b>一家在荷蘭營運的公司，含兩個 Business Unit（<code>AANL_BU1</code>、<code>AANL_BU2</code>）與對應 Legal Entity（<code>AANL_LE1/LE2</code>）、兩個庫存組織（<code>NL1</code>、<code>NL2</code>），幣別為 EUR，並示範 Drop Ship、Back-to-Back（B2B）與一般出貨三種履約流程。</div>
+      </section>
+
+      <div id="sheets"></div>
+    </div>
+    <footer>
+      本指引由設定工作簿內容與 Oracle 官方文件（Implementing Order Management、Administering Pricing、Using Order Promising）整理而成，供 1Z0-1077-26 導入與學習參考。技術名詞以英文呈現，解釋為繁體中文。
+    </footer>
+  </main>
+</div>
+
+<script>
+/* ---------- 資料：每張工作表的說明 ---------- */
+const TYPE = {
+  customer:{label:"Customer Input Required（客戶必填）",cls:"customer",desc:"必須由客戶逐欄提供或選取實際值。"},
+  prepop:{label:"Pre Populated Value（預填）",cls:"prepop",desc:"範本已預先帶好值，僅需與客戶確認，不必重填。"},
+  seeded:{label:"Seeded Values（內建種子值）",cls:"seeded",desc:"Cloud 內建值，通常照抄即可、不需修改。"}
+};
+const SHEETS = [
+{
+  id:"profile", num:1, group:"通用設定 General",
+  title:"Profile Options", zh:"設定檔選項",
+  type:"prepop", scope:"Generic",
+  nav:"設定與維護 (Setup and Maintenance) > 搜尋任務 > Manage Administrator Profile Values",
+  purpose:"Profile Options 是 Oracle <b>內建好的「系統設定開關」</b>，用來集中管理使用者介面設定與應用程式行為。<br><b>⚠️ 最重要的觀念：這張表不是讓你「建立新東西」，而是去「找出 Oracle 既有的開關，設定它的值與影響範圍」。</b><br>把系統想成一台有上百個開關的機器：① Oracle 出廠時已把每個開關和名牌（<b>Profile Display Code</b>）都做好 → 你不能自己發明；② 你只決定兩件事——這個開關<b>轉到哪一格（Profile Value）</b>、以及它<b>影響多大範圍（Profile Level）</b>。因此本表大部分欄位是淺色 Seeded（照抄），僅 Level 與 Value 需要你決定。",
+  timing:`<p><b>一句話定位：</b>多為 <b>Site 層級的一次性設定</b>，且常是「啟用某功能前的<b>最後綁定</b>」——先建好被指向的東西，再回來這裡設為預設值。</p>
+    <p><b>三個 profile 各自的時機：</b></p>
+    <ul>
+      <li><b>MSP_DEFAULT_ASSIGNMENT_SET</b>：在 Sourcing Rules（第16張）與 Assignment Set（第17張）<b>建好之後</b>才設，Value 指向那個 Assignment Set。沒設 GOP/ATP 會找不到供應來源。</li>
+      <li><b>MSC_SRC_ASSIGNMENT_CATALOG</b>：當你要用<b>品項類別（Category）</b>做 Sourcing 指派時才需要。</li>
+      <li><b>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</b>：當業務有<b>服務合約／保固（Coverage Item）</b>時才需要。</li>
+    </ul>
+    <p><b>口訣：</b>先建好被指向的東西（Assignment Set／Catalog／UOM Class），再回到這張表把它們設為預設。</p>`,
+  fields:[
+    ["Profile Display Code","<b>系統內建代碼，不是自己取的！</b>你是在 <code>Manage Administrator Profile Values</code> 頁面用「搜尋」把既有 profile 找出來（如 <code>MSP_DEFAULT_ASSIGNMENT_SET</code>）。自己發明的 Code 系統不認得。","否（內建）"],
+    ["Profile Display Name","該 Code 對應的中／英文顯示名稱，由系統帶出。","否（內建）"],
+    ["Application / Module","此 Profile 所屬的應用與模組（如 Global Order Promising / Order Promising），系統帶出。","否"],
+    ["Start Date / End Date","生效起／迄日。內建值通常不需更動。","否"],
+    ["Description","Profile 用途說明，系統帶出。","否"],
+    ["Profile Level","<b>這個設定的生效範圍（階層），有優先序：User ＞ Product ＞ Site（越具體越優先，會覆蓋較廣層級）。</b>Site＝整個環境的全域預設、所有人一致；Product＝只對某應用；User＝只對某使用者。系統判值時先找 User→沒有再找 Product→再沒有用 Site。<b>這三個 OM/GOP profile 都設 Site</b>（全環境共用）。","是 ✱"],
+    ["Profile Value","<b>你真正要「決定並填入」的值——開關轉到哪一格。</b>型態依 profile 而定：可能是 Assignment Set 名稱、Catalog 名稱、UOM Class 或 Yes/No。","是 ✱"]
+  ],
+  exHeaders:["Profile Display Code","它在控制什麼（白話）","Profile Level","Profile Value（範例）"],
+  exRows:[
+    ["MSP_DEFAULT_ASSIGNMENT_SET","ATP 檢查可用量、做供應分配時，預設用哪一套 Sourcing 指派集","Site","GlobalOrderPromising（應指向第17張的 AA Assignment Set）"],
+    ["MSC_SRC_ASSIGNMENT_CATALOG","Sourcing 用「品項類別」指派時，參照哪一本 Catalog 認得類別","Site","Planning Catalog"],
+    ["RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS","服務／保固「期間」的預設計量單位類別","Site","Time"]
+  ],
+  note:"<b>什麼時候設？依賴關係的「最後一步綁定」：</b><br>• <b>MSP_DEFAULT_ASSIGNMENT_SET</b> — 必須在第 16、17 張表（Sourcing Rules、Assignment Set）建好<u>之後</u>才填，Value 要指向那個已存在的 Assignment Set（本工作簿情境＝<code>AA Assignment Set</code>）。沒設這個，GOP/ATP 會找不到供應來源。<br>• <b>MSC_SRC_ASSIGNMENT_CATALOG</b> — 當你打算用「類別層級」做 Sourcing 指派（對應第 17 張的 Category and Organization 層級）時才需要。<br>• <b>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</b> — 當業務有服務合約／保固（Coverage Item，對應第 9 張表）時才需要。<br><b>口訣：先建好被指向的東西（Assignment Set／Catalog／UOM Class），再回到這張表把它們設為預設。</b>"
+},
+{
+  id:"dropship", num:2, group:"通用設定 General",
+  title:"Manage Drop Ship Financial Flows", zh:"代運出貨財務流程",
+  type:"customer", scope:"Generic",
+  nav:"設定與維護 > Order Management > Manage Drop Ship Financial Flows",
+  purpose:"Drop Ship（代運出貨）是一種「賣方不持有庫存」的履約策略：由供應商或委外製造商直接製造、儲存並出貨給最終客戶，貨物直接從供應商流向客戶。本表定義代運出貨的<b>財務協作流程（Financial Orchestration Flow）</b>，亦即賣方 BU 與收貨 BU 之間的內部交易關係與所有權轉移事件。",
+  timing:`<p><b>一句話定位：</b>這是「<b>啟用某履約模式</b>」的設定——<b>只有要實作 Drop Ship（代運出貨）時才需要</b>，沒有代運業務就完全跳過。</p>
+    <p><b>何時需要設定：</b></p>
+    <ul>
+      <li>導入 <b>Drop Ship</b> 流程時（賣方不持有庫存、由供應商直送客戶）。</li>
+      <li>需要建立<b>賣方 BU 與收貨 BU 的財務關係</b>時（尤其跨 BU 代運，會牽涉採購／出貨財務流程）。</li>
+    </ul>
+    <p><b>前置條件與搭配設定：</b></p>
+    <ul>
+      <li>須先建好 BU／Legal Entity／Inventory Org／Supplier。</li>
+      <li>通常與下列一起完成：Order Management Parameters 設好 <b>Preparer for Procurement</b>、定義 <b>Buy 類型 Sourcing Rule（含 Supplier）</b>、Procurement Offering 勾選 <b>Customer Sales Order Fulfillment</b>。</li>
+    </ul>`,
+  fields:[
+    ["① Flow › Name","財務流程名稱（可自訂任意文字）。","是 ✱"],
+    ["① Flow › Description","流程說明。","是"],
+    ["① Supplier Ownership Change Event","<b>所有權何時從供應商轉移</b>，官方僅兩個選項：<br>• <code>ASN From Supplier</code>＝供應商在 Supplier Portal 送出 ASN（出貨通知）時轉移（最常用）<br>• <code>AP Invoice Match</code>＝供應商送出應付帳款發票、Financial Orchestration 收到後才轉移","是 ✱"],
+    ["① Priority","當有多條流程符合時的選用優先序（數字，越小越優先）。","是 ✱"],
+    ["① Effective Start / End Date","流程生效起迄日。","是"],
+    ["① Status","狀態：Active / Inactive。","是 ✱"],
+    ["② Qualifier › Name / Description","限定條件名稱與說明：決定<b>這條流程套用在哪些 drop ship 交易</b>。","是"],
+    ["② Qualifier › Rule text preview","限定規則內容，可依 Supplier、Item Category 等維度。範例 <code>Supplier = 1343</code>（只對 1343 號供應商套用）。","是"],
+    ["③ Selling BU","<b>銷售業務單位</b>＝對客戶開立銷售訂單、賣這筆貨的 BU。","是 ✱"],
+    ["③ Selling Legal Entity","Selling BU 所屬<b>法律個體</b>＝對客戶開發票、負法律財務責任的公司實體。","是 ✱"],
+    ["③ Receiving Trade Organization","<b>收貨交易組織（最關鍵的選擇）</b>。負責：① 開立採購申請向供應商要貨；② 接收 drop ship 採購單(PO)；③ 做收貨會計與出貨會計。貨雖直送客戶，系統仍在此組織建立「邏輯收貨」。","是 ✱"],
+    ["③ Receiving BU / Receiving Legal Entity","收貨方的業務單位與法律個體。<b>系統會依你選的 Receiving Trade Organization 自動帶出</b>，採購端視為「買方」。","自動帶出"],
+    ["③ Requisition BU","<b>採購申請業務單位</b>＝實際建立採購申請(requisition)的 BU；OM 從它為每筆 drop ship 建立的申請取得此值。","是 ✱"]
+  ],
+  exBlocks:[
+    {title:"① Flow（財務流程主檔）",
+     headers:["Name","Description","Supplier Ownership Change Event","Priority","Start Date","Status"],
+     rows:[["NL Drop Ship Flow","NL Drop Ship Financial Flow","ASN From Supplier","2","2018-01-01","Active"]]},
+    {title:"② Financial Orchestration Qualifier（限定條件）",
+     headers:["Name","Description","Rule text preview"],
+     rows:[["Supplier","Supplier Based Qualifier","Supplier = 1343"]]},
+    {title:"③ Selling BU to Receiving BU Relationships（賣方→收貨方關係）",
+     headers:["Line","Selling BU","Selling LE","Receiving Trade Org","Receiving BU","Receiving LE","Requisition BU","Start Date"],
+     rows:[
+       ["1","AANL_BU1","AANL_LE1","NL 1 Inventory Org","AANL_BU1","AANL_LE1","AANL_BU1","2018-01-01"],
+       ["2","AANL_BU2","AANL_LE2","NL 2 Inventory Org","AANL_BU2","AANL_LE2","AANL_BU2","2018-01-01"]
+     ]}
+  ],
+  note:"原 Excel 分<b>三個區塊</b>填寫：① Flow、② Qualifier、③ BU 關係（如上）。<br><b>單一 BU vs 多 BU：</b>本範例 Selling BU = Receiving BU（同一個荷蘭 BU），Financial Orchestration 只跑<b>一條</b>財務流程，最單純；若 Selling BU ≠ Receiving BU，則需額外的採購財務流程(procurement flow)與出貨財務流程(shipment flow)，且兩 BU 間必須已存在 shipment financial flow，否則系統報錯。<br><b>白話記法：</b>Selling 端=對客戶賣貨開發票的人；Receiving 端=向供應商下單、收（邏輯）貨、做帳的人；Requisition BU=發出採購申請的人。<br><i>（來源：Oracle Implementing Order Management, Ch.3 Integrate, pp.848–861）</i>"
+},
+{
+  id:"omparam", num:3, group:"通用設定 General",
+  title:"Manage Order Management Parameters", zh:"訂單管理參數",
+  type:"customer", scope:"Generic",
+  nav:"設定與維護 > Order Management > Manage Order Management Parameters",
+  purpose:"控制 Order Management 應用程式的整體行為。<br><b>表格結構：</b>最<b>左側直欄(B 欄)</b>由上往下列出你要填的<b>列標籤(屬性)</b>——Parameter Name、Parameter Description、Business Units、Value for Organization、Source Order System、Start Approval Process for Sales Order、Preparer Name、Start Date for Coverage Item、Credit Check Failure at Order Submit、Activate Credit Check on Order Submit、Check For Trade Compliance、Value;<b>往右延伸的儲存格</b>就是每個參數在該列的「值」。<br>欄位上方再分成 <b>General(一般)</b> 與 <b>Pricing(價格)</b> 兩大群組。下方「欄位說明」逐一解釋這些<b>左側列標籤</b>,「填寫範例」則以「列標籤(參數) → 對應參數欄 → 填入值(中譯)」呈現所有已填內容。",
+  timing:`<p><b>一句話定位：</b>這是 OM 的<b>基礎(foundation)設定任務</b>，通常在<b>初次導入時設定一次</b>，之後只有在「啟用新功能／新履約模式」或「建立新環境」時才回來調整——它不是每筆訂單要動的東西。</p>
+    <p><b>整體時機：</b></p>
+    <ul>
+      <li><b>① 初次導入（必做、最早期）</b>：屬 OM 核心設定。尤其 <b>Item Validation Organization</b> 幾乎是強制的——沒設它，訂單行的品項無法驗證，訂單根本建不起來。</li>
+      <li><b>② 啟用某個新功能／履約模式時</b>：多數參數是「功能開關」，用到該功能才需設對應參數（見下表）。</li>
+      <li><b>③ 建立新環境／環境移轉時</b>：設定不會跟著資料走，新 Pod（測試→正式）要重新帶入這些值——這正是「配置工作簿」存在的目的。</li>
+      <li><b>④ 業務需求變更時</b>：例如原本不做訂單核准後來要加、或開始販售保固服務。</li>
+    </ul>
+    <p><b>逐參數的觸發時機（對應 9 個參數）：</b></p>
+    <table><thead><tr><th>參數</th><th>何時需要設定</th></tr></thead><tbody>
+      <tr><td>Item Validation Organization</td><td><b>永遠要設、且最早設（實質必填）</b>，否則無法下單</td></tr>
+      <tr><td>Preparer for Procurement</td><td>導入 <b>Drop Ship</b> 或 <b>Back-to-Back</b> 時（這兩種流程要產生採購申請）</td></tr>
+      <tr><td>Start Approval Process for Sales Orders</td><td>要啟用<b>訂單核准流程</b>時（搭配第 4 張 Order Approval Rules）；預設 No</td></tr>
+      <tr><td>Coverage Start Date</td><td>販售<b>保固／服務（Coverage Item）</b>時</td></tr>
+      <tr><td>Credit Check Failure at Order Submit</td><td>啟用<b>信用檢查（Credit Management）</b>時，決定失敗要存草稿或送出含 Hold</td></tr>
+      <tr><td>Activate Credit Check on Order Submit</td><td>要在送出時<b>執行信用檢查</b>時；預設 No</td></tr>
+      <tr><td>Check for Trade Compliance…</td><td>導入<b>貿易合規（Trade Compliance）</b>篩查時；預設 No</td></tr>
+      <tr><td>Default Price Periodicity UOM Class</td><td>有<b>週期性／用量計費（訂閱、recurring／usage）</b>時</td></tr>
+      <tr><td>Product Catalogs</td><td>使用<b>品項類別（category）為基礎的定價／成本</b>時</td></tr>
+    </tbody></table>
+    <p><b>設定前的前置條件（須先存在）：</b>Item Validation Org 指向的庫存組織、Preparer Name 指向的使用者帳號、（若啟用核准）Order Approval Rules、Default Price Periodicity 指向的 UOM Class。</p>
+    <p><b>放進導入時程的位置：</b></p>
+    <div class="timing-flow">基礎資料（BU／LE／Inventory Org／Items／UOM／User）<br>　↓<br><b>【Manage Order Management Parameters】← 這裡（核心基礎設定，早期一次性）</b><br>　↓<br>依需求啟用的功能設定（核准規則／定價／GOP／Drop Ship 財務流程…）<br>　↓<br>測試 → 上線；新環境則重新帶入這些參數值</div>
+    <p style="margin-top:10px;color:#5b6770;font-size:12.5px"><b>一句話總結：</b>第 1 個參數（Item Validation Organization）是地基、一定要設；其餘 8 個都是「有用到那個功能才設」的開關。本範例工作簿因涵蓋 Drop Ship、B2B、信用檢查、保固、訂閱計費等情境，所以這些參數都填了值。</p>`,
+  fields:[
+    ["Parameter Name","<b>參數名稱列</b>:此列列出本表所有要設定的參數名稱（Item Validation Organization、Preparer for Procurement … Product Catalogs）。由範本帶出。","否（帶出）"],
+    ["Parameter Description","<b>參數說明列</b>:各參數的用途說明文字。由範本帶出。","否（帶出）"],
+    ["Business Units","<b>業務單位列</b>:設定該參數要套用到哪些 BU——可選 All Business Units(所有業務單位)或指定特定 BU。","是 ✱"],
+    ["Value for Organization","<b>組織值列</b>:對應 <code>Item Validation Organization</code> 參數,填入用來驗證品項的庫存組織代碼。","是 ✱"],
+    ["Source Order System","<b>來源訂單系統列</b>:對應 <code>Start Approval Process for Sales Orders</code> 參數,指定要對哪個來源訂單系統的訂單套用。","是"],
+    ["Start Approval Process for Sales Order","<b>是否啟動核准(值)列</b>:對應同名參數,值為 Yes/No。","是 ✱"],
+    ["Preparer Name","<b>Preparer 名稱(值)列</b>:對應 <code>Preparer for Procurement</code> 參數,填採購負責人帳號。","是"],
+    ["Start Date for Coverage Item","<b>Coverage Item 起始日(值)列</b>:對應 <code>Coverage Start Date</code> 參數,值為 Shipment Date(出貨日)或 Delivery Date(交貨日)。<i>(原檔拼字 foe→for)</i>","是"],
+    ["Credit Check Failure at Order Submit","<b>信用檢查失敗處理(值)列</b>:對應同名參數,值＝存草稿或送出含 Hold。","是"],
+    ["Activate Credit Check on Order Submit","<b>是否啟用信用檢查(值)列</b>:對應同名參數,值為 Yes/No。","是 ✱"],
+    ["Check For Trade Compliance When User Submits Sales Order","<b>是否檢查貿易合規(值)列</b>:對應同名參數,值為 Yes/No。","是"],
+    ["Value","<b>通用值列</b>:供 Pricing 群組參數填值——Default Price Periodicity UOM Class 與 Product Catalogs 的值填在此列。","是 ✱"]
+  ],
+  exBlocks:[
+    {title:"Excel 原貌：左欄＝列標籤(參數)，上方＝各參數欄(General / Pricing)，藍底＝已填入的值（→ 可左右捲動）",
+     html:
+      '<table class="ex grid"><thead>'+
+      '<tr><th class="rowlab"></th>'+
+        '<th class="g-gen" colspan="7">General（一般）</th>'+
+        '<th class="g-pri" colspan="2">Pricing（價格）</th></tr>'+
+      '</thead><tbody>'+
+      '<tr class="pname"><td class="rowlab">Parameter Name<span class="zh">參數名稱</span></td>'+
+        '<td>Item Validation Organization</td>'+
+        '<td>Preparer for Procurement</td>'+
+        '<td>Start Approval Process for Sales Orders</td>'+
+        '<td>Coverage Start Date</td>'+
+        '<td>Credit Check Failure at Order Submit</td>'+
+        '<td>Activate Credit Check on Order Submit</td>'+
+        '<td>Check for Trade Compliance When User Submits Sales Order</td>'+
+        '<td>Default Price Periodicity UOM Class</td>'+
+        '<td>Product Catalogs</td></tr>'+
+      '<tr><td class="rowlab">Parameter Description<span class="zh">說明</span></td>'+
+        '<td>Indicates the Oracle Inventory organization that items are validated and viewed against<span class="zh">驗證與檢視品項所依據的 Inventory 組織</span></td>'+
+        '<td>Indicates worker information for Oracle Fusion Procurement, specific to drop ship and back-to-back orders.<span class="zh">Procurement 工作者資訊（drop ship／B2B 專用）</span></td>'+
+        '<td>Indicates whether approvals need to be initiated for orders from a given source order system<span class="zh">是否對來源訂單系統的訂單啟動核准</span></td>'+
+        '<td>Indicates if service start date of a coverage item should be set to the shipment date or delivery date of the covered item<span class="zh">涵蓋品項服務起始日＝出貨日或交貨日</span></td>'+
+        '<td>Indicates whether the order should be saved in draft status or Submitted Status when credit check fails during Order Submission<span class="zh">信用檢查失敗時存草稿或送出</span></td>'+
+        '<td>Indicates whether Credit Checking is executed during Order Submission<span class="zh">送出時是否執行信用檢查</span></td>'+
+        '<td>Indicates whether or not to verify a Sales Order against Trade Compliance Policies when User submits the Order<span class="zh">送出時是否依貿易合規政策驗證</span></td>'+
+        '<td>Indicates the UOM Class for recurring and Usage charges<span class="zh">週期性與用量計費所用的 UOM Class</span></td>'+
+        '<td>Indicates the name of the product catalogs used for item category-based prices, adjustments, and costs.<span class="zh">品項類別定價／調整／成本所用的產品型錄</span></td></tr>'+
+      '<tr><td class="rowlab">Business Units<span class="zh">業務單位</span></td>'+
+        '<td class="fill">All Business Units<span class="zh">所有業務單位</span></td>'+
+        '<td class="fill">All business units</td>'+
+        '<td class="empty"></td>'+
+        '<td class="fill">All business units</td>'+
+        '<td class="fill">All business units</td>'+
+        '<td class="fill">All business units</td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Value for Organization<span class="zh">組織值</span></td>'+
+        '<td class="fill">IMO<span class="zh">項目主檔組織</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Source Order System<span class="zh">來源訂單系統</span></td>'+
+        '<td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">All business units</td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Start Approval Process for Sales Order<span class="zh">是否啟動核准</span></td>'+
+        '<td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">No<span class="zh">否，不啟動核准</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Preparer Name<span class="zh">採購負責人</span></td>'+
+        '<td class="empty"></td>'+
+        '<td class="fill">#USER123<span class="zh">指定使用者帳號</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Start Date for Coverage Item<span class="zh">Coverage 起始日</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">Shipment Date<span class="zh">出貨日</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Credit Check Failure at Order Submit<span class="zh">信用檢查失敗處理</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">Submit the Order With Hold on lines that failed Credit Check<span class="zh">送出訂單，但對信用檢查失敗的明細加上 Hold</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Activate Credit Check on Order Submit<span class="zh">是否啟用信用檢查</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">No<span class="zh">否，不執行信用檢查</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Check For Trade Compliance When User Submits Sales Order<span class="zh">是否檢查貿易合規</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">No<span class="zh">否，不檢查貿易合規</span></td>'+
+        '<td class="empty"></td><td class="empty"></td></tr>'+
+      '<tr><td class="rowlab">Value<span class="zh">值（Pricing 群組）</span></td>'+
+        '<td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td>'+
+        '<td class="fill">Time<span class="zh">時間類別</span></td>'+
+        '<td class="fill">Time<span class="zh">⚠ 疑為合併儲存格溢出，正確應填型錄名 Inv_Items</span></td></tr>'+
+      '</tbody></table>'}
+  ],
+  note:"<b>讀法：</b>左欄(B 欄)＝你要填的「列標籤(屬性)」；同一列往右的儲存格＝各參數在該屬性下的值（藍底為已填）。例如「Value for Organization」這一列、在 Item Validation Organization 參數欄底下填 <code>IMO</code>。<br><b>群組：</b>前 7 個參數屬 General(一般)、後 2 個屬 Pricing(價格)；黃底列(Parameter Name)即各參數名稱本身。<br><b>提醒：</b>原工作簿「Value」列在 Product Catalogs 欄顯示 <code>Time</code>，疑為合併儲存格溢出；其正確值應為產品型錄名稱（如 <code>Inv_Items</code>），請以 Manage Pricing Parameter 表為準。"
+},
+{
+  id:"approval", num:4, group:"通用設定 General",
+  title:"Manage Order Approval Rules", zh:"訂單核准規則",
+  type:"customer", scope:"Generic",
+  nav:"設定與維護 > Order Management > Manage Order Approval Rules",
+  purpose:"Approval Management 透過人工工作流程（human workflow）將任務依預定順序在使用者／群組間傳遞，以自動化審批。本表以 IF / THEN / ELSE 規則描述何種訂單需要核准、由誰核准。",
+  timing:`<p><b>一句話定位：</b>只有當你要對銷售訂單啟用「<b>核准流程</b>」時才需要設定；若所有訂單直接送出、不需核准，可不設（系統預設不啟用）。</p>
+    <p><b>何時需要設定：</b></p>
+    <ul>
+      <li>業務要求某些訂單（如高金額、特定客戶／品項）須經<b>人工核准</b>才放行時。</li>
+      <li>通常在 <b>Order Management Parameters</b> 把 <code>Start Approval Process for Sales Orders</code> 設為 <b>Yes</b> 之後，再來這裡定義規則。</li>
+    </ul>
+    <p><b>前置條件：</b>須先有核准者（Worker／User）帳號與審批層級；並與上述 Start Approval Process = Yes 搭配，否則規則不會被觸發。</p>`,
+  fields:[
+    ["Rule Name","規則名稱。範例：<code>High Value Order Approval</code>。","是 ✱"],
+    ["Priority","規則優先序（High / Medium / Low）。","是"],
+    ["Activate Rule","是否啟用（勾選）。","是 ✱"],
+    ["Effective Start / End Date","生效起迄日。","是"],
+    ["IF — Condition Attribute / Operator / Value","條件：屬性、運算子、值。範例：Order Total Amount > 500。","是 ✱"],
+    ["Logic Operator","多條件間的邏輯（AND / OR）。","視需要"],
+    ["THEN — Action","條件成立時執行的動作。範例：Assign to individual、Approval required、Specific Worker = #USER20。","是 ✱"],
+    ["ELSE — Action","條件不成立時的動作。範例：金額 < 500 仍指派給 #USER12 核准。","視需要"]
+  ],
+  exHeaders:["區段","設定","值"],
+  exRows:[
+    ["規則","Rule Name","High Value Order Approval"],
+    ["規則","Priority / Activate","Medium / Checked"],
+    ["IF 條件","Order Total Amount > 500 (EUR)","若訂單金額超過 500 歐元"],
+    ["THEN 動作","Assign to individual → Approval required","Specific Worker = #USER20"],
+    ["ELSE 動作","Assign to individual → Approval required","Specific Worker = #USER12"]
+  ],
+  note:"範例規則：訂單總額 > 500 EUR 時指派 <code>#USER20</code> 核准；否則指派 <code>#USER12</code>。Operator 支援 <code>&gt;</code>、<code>is equal to</code> 等。"
+},
+{
+  id:"priceparam", num:5, group:"定價 Pricing",
+  title:"Manage Pricing Parameters", zh:"定價參數",
+  type:"prepop", scope:"Generic",
+  nav:"設定與維護 > Order Management > Pricing > Manage Pricing Parameters",
+  purpose:"Pricing Parameter 管理跨 Oracle Pricing 工作區的共通行為。<br><b>⚠️ Parameter Name 不是你自己取的——它是 Oracle 內建(seeded)的固定清單。</b>官方明訂：「每個 pricing parameter 都由 Oracle 預先定義，<b>你無法新增或刪除參數，只能修改它的值(Value)</b>」。<br>因此本表的 <code>Parameter Name</code> 與 <code>Parameter Description</code> 兩欄是範本<b>已帶好</b>的(Pre Populated)，你要做的只是<b>確認並填入 Value</b>。填寫指引有三處：① 本工作簿已預填；② 系統 Manage Pricing Parameters 頁面的固定清單；③ 官方 Administering Pricing「Manage Pricing Parameters」章節。",
+  timing:`<p><b>一句話定位：</b>Pricing 的<b>基礎參數</b>，在導入 Oracle Pricing 之初設定一次（多為內建預填，僅需確認）。是整條定價鏈的起點。</p>
+    <p><b>何時需要設定：</b>開始用 Oracle Pricing 對銷售訂單計價時；有 recurring／usage 計費要確認 <b>Default Price Periodicity UOM Class</b>；用品項類別定價要設 <b>Product Catalogs</b>。</p>
+    <p><b>整條定價鏈的設定順序（⑤→⑬）：</b></p>
+    <div class="timing-flow"><b>⑤ Pricing Parameter（基礎，本表）</b><br>　↓<br>⑥ Customer Pricing Profile → ⑦ Pricing Segment（客戶分群，選用）<br>　↓<br>⑧ Price List ／ ⑨ Coverage ／ ⑩ Discount List ／ ⑪ Guidelines（建各種清單）<br>　↓<br>⑫ Pricing Strategy（把清單綁在一起）<br>　↓<br>⑬ Pricing Strategy Assignment（指派給交易情境）</div>`,
+  fields:[
+    ["Parameter Name","<b>Oracle 內建、不可自訂</b>。是固定清單，無法新增/刪除；你只能從既有清單中選取並設定其值。範本已帶出。","否（內建）"],
+    ["Parameter Description","參數說明，由系統/範本帶出。","否（帶出）"],
+    ["Value","<b>你真正要填的——該參數的值</b>。例如 Default Price Periodicity UOM Class = <code>Time</code>。","是 ✱"],
+    ["Business Unit","適用業務單位。<b>⚠ Item Validation Organization 至少要有一筆設為 All Business Units。</b>","視參數"],
+    ["Organization","適用組織。範例：<code>IMO</code>。","視參數"],
+    ["Name / Catalog","項目主檔組織名稱、產品型錄名稱（如 <code>Inv_Items</code>）。","視參數"]
+  ],
+  exHeaders:["Parameter Name（內建）","Value（要填）","Business Unit","Organization","Catalog"],
+  exRows:[
+    ["Default Price Periodicity UOM Class","Time","—","—","—"],
+    ["Item Validation Organization","Item Master Org","All Business Units","IMO","—"],
+    ["Product Catalogs","—","—","—","Inv_Items"]
+  ],
+  note:"<b>Parameter Name 是 Oracle 內建固定清單（不可自訂）</b>，本表僅列 Preconfig 會用到的 3 個；系統實際還有更多內建參數，例如：<code>Algorithm Exception Details</code>（演算法錯誤訊息詳細度 Summary/Full）、<code>Maximum Number of Child Processes</code>（匯入子程序數，預設 20）、<code>EnableCache</code>（預設 False，勿改）等。<br>此表與第 3 張 Order Management Parameter 的 Pricing 區段相呼應，須保持一致。<br><i>（來源：Oracle Administering Pricing, Ch.6 Administer, p.209「Manage Pricing Parameters」）</i>"
+},
+{
+  id:"custprofile", num:6, group:"定價 Pricing",
+  title:"Manage Customer Pricing Profile", zh:"客戶定價檔案",
+  type:"customer", scope:"Industry",
+  nav:"Pricing Administration > Tasks > Pricing Strategies > Manage Customer Pricing Profile",
+  purpose:"以 Pricing Profile 將具有相似特性的客戶分類。透過收益潛力、服務成本、客戶價值等維度描述客戶輪廓，作為後續 Pricing Segment（定價區隔）分群的依據。",
+  timing:`<p><b>一句話定位：</b>定價鏈的<b>第一步</b>，只有要做「<b>依客戶分群的差別定價</b>」時才需要（Industry／選用）。若全客戶同一套價格，可略過。</p>
+    <p><b>何時需要設定：</b>不同客戶群（依收益潛力、規模、價值等）要套用<b>不同定價策略</b>時。</p>
+    <p><b>在鏈中的位置：</b>是 <b>⑦ Pricing Segment</b> 的前置——先在此描述客戶屬性，Segment 才能依屬性分群。</p>`,
+  fields:[
+    ["Customer Name","客戶名稱。","是 ✱"],
+    ["Revenue Potential","收益潛力（Very High / Medium / Low…）。","是 ✱"],
+    ["Cost To Serve","服務成本。","是"],
+    ["Customer Value","客戶價值。","是"],
+    ["Customer Rating","客戶評等。","是"],
+    ["Customer Size","客戶規模（Large / Medium / Small）。","是"],
+    ["Start / End Date","生效起迄日。","是"]
+  ],
+  exHeaders:["Customer","Revenue Potential","Cost To Serve","Customer Value","Customer Rating","Customer Size"],
+  exRows:[
+    ["AANL_Customer 1","Very High","Low","Very High","Very High","Large"],
+    ["AANL_Customer 2","Medium","Medium","Medium","Medium","Medium"]
+  ],
+  note:"這些維度的組合會在下一張 <b>Pricing Segment</b> 表被對應到實際的定價群組，是「客戶 → 區隔 → 策略」鏈條的第一步。"
+},
+{
+  id:"segment", num:7, group:"定價 Pricing",
+  title:"Manage Pricing Segment", zh:"定價區隔",
+  type:"customer", scope:"Industry",
+  nav:"Pricing Administration > Tasks > Pricing Strategies > Manage Pricing Segments",
+  purpose:"Pricing Segment 用來把客戶分群、理解其業務動機並提供對應的定價方案，同時可追蹤定價績效。本表依客戶屬性組合（收益潛力、規模、服務成本、價值、評等）對應到定價區隔與優先序（Precedence）。",
+  timing:`<p><b>一句話定位：</b>把客戶屬性對應到<b>定價區隔</b>，銜接 ⑥ Customer Pricing Profile 與 ⑬ Strategy Assignment。做客戶分群定價時才需要（選用）。</p>
+    <p><b>何時需要設定：</b>在 <b>⑥ Customer Pricing Profile 之後</b>；要讓系統依客戶屬性自動歸入某定價區隔時。</p>
+    <p><b>在鏈中的位置：</b>⑥ Profile（描述客戶）→ <b>⑦ Segment（分群，本表）</b>→ ⑬ Assignment（把區隔對應到策略）。</p>`,
+  fields:[
+    ["Revenue Potential / Customer Size / Cost To Serve / Customer Value / Customer Rating","與 Customer Pricing Profile 對應的分群條件。","是 ✱"],
+    ["Pricing Segment","符合上述條件時歸入的定價區隔名稱。","是 ✱"],
+    ["Precedence","當多個區隔規則符合時的優先序（數字越大越優先評估，依設定而定）。","是 ✱"],
+    ["Start / End Date","生效起迄日。","是"]
+  ],
+  exHeaders:["Revenue","Size","Cost To Serve","Value","Rating","Pricing Segment","Precedence"],
+  exRows:[
+    ["Very High","Large","Low","Very High","Very High","AA NL BU1 Pricing Group1","20"],
+    ["Medium","Medium","Medium","Medium","Medium","AA NL BU1 Pricing Group2","10"],
+    ["Low","Small","Low","Medium","Medium","AA NL BU2 Pricing Group1","30"]
+  ],
+  note:"Pricing Segment 之後會在 <b>Pricing Strategy Assignment</b>（第 13 張）與 Pricing Strategy 連結，決定每筆交易實際套用哪一組價目表與折扣。"
+},
+{
+  id:"pricelist", num:8, group:"定價 Pricing",
+  title:"Manage Price Lists", zh:"價目表",
+  type:"customer", scope:"Generic",
+  nav:"Pricing Administration > Tasks > Pricing Charges > Manage Price Lists",
+  purpose:"定義 Price List 以設定每個販售品項的價格。原 Excel 分<b>四層</b>填寫，由上而下：<br><b>① 標頭(Price List)</b>＝定義這張價目表的身分(名稱/類型/BU/幣別/狀態/效期);<br><b>② Price List Line Default Values</b>＝新增品項行時的<b>預設值</b>(收費定義/行類型/型錄/計算方式)，省去逐筆重打;<br><b>③ Item(品項明細)</b>＝<b>價目表主體</b>，每個品項的實際定價;<br><b>④ Access Sets</b>＝<b>資料安全</b>，控制哪些 BU/使用者能使用這張價目表。",
+  timing:`<p><b>一句話定位：</b>定價的<b>核心、幾乎必做</b>——只要要用 Oracle Pricing 對客戶報價，就需要至少一張 Price List。</p>
+    <p><b>何時需要設定：</b>任何要計算售價的情境；新增品項、調價、或不同 BU／幣別需要不同價目表時。</p>
+    <p><b>在鏈中的位置：</b>建立後綁進 <b>⑫ Pricing Strategy</b>。前置：品項（Item）與幣別、BU 須已存在。</p>`,
+  fields:[
+    ["① Name / Description","價目表名稱與說明。","是 ✱"],
+    ["① Type","價目表類型。範例 <code>Segment Price List</code>(區隔價目表，透過 Pricing Strategy 依 Pricing Segment 套用)。其他：GSA Price List;<b>Ceiling / Floor 已不建議使用</b>。","是 ✱"],
+    ["① Business Unit / Currency","適用 BU 與幣別（範例 <code>AANL_BU1</code> / <code>EUR</code>）。","是 ✱"],
+    ["① Status","狀態：<code>Approved</code>(已核准、可用) / <code>In Progress</code>(編輯中)。","是 ✱"],
+    ["① Start / End Date","價目表生效起迄日。","是"],
+    ["② Pricing Charge Definition","行預設—收費定義，如 <code>Sale Price</code>(售價)。新增品項行時自動帶入。","是"],
+    ["② Line Type","行預設—行類型：<code>Buy</code>(客戶購買)。","是"],
+    ["② Catalog Name","行預設—型錄名稱(若用品項類別定價時)。","視需要"],
+    ["② Calculation Method","行預設—計算方式：<code>Price</code>(直接以 Base Price 為價)、Cost(成本基礎)等。","是"],
+    ["③ Item / Description","品項編號與說明。","是 ✱"],
+    ["③ Pricing UOM","定價計量單位（EA、DZ…）。","是 ✱"],
+    ["③ Line Type","行類型，<code>Buy</code>。","是"],
+    ["③ Primary Pricing UOM","是否以此 UOM 為<b>主要定價單位</b>(Yes/No)。","是"],
+    ["③ Calculation Method","此品項的計算方式，範例 <code>Price</code>。","是"],
+    ["③ Base Price","<b>基準價格</b>(此品項的價)。","是 ✱"],
+    ["③ Allow Manual Adjustment","是否允許在訂單上<b>手動調整</b>此價(Yes / Not enabled)。","是"],
+    ["③ Start / End Date","此品項定價的生效起迄日。","是"],
+    ["④ Access Set","存取集代碼，控制可見/可用範圍：<code>COMMON</code>(跨組織共用) / <code>ENTERPRISE</code>(企業層級)。","是"],
+    ["④ Set Name / Set Description","存取集名稱與說明，如 Common Set / Enterprise Set。","是"]
+  ],
+  exBlocks:[
+    {title:"① 標頭（Price List）— 定義價目表身分",
+     headers:["Name","Description","Type","Business Unit","Currency","Status","Start Date"],
+     rows:[["NL BU1 Price List 1","AA NL BU1 Segment Price List 1","Segment Price List","AANL_BU1","EUR","Approved","2018-01-01"]]},
+    {title:"② Price List Line Default Values — 新增品項行的預設值",
+     headers:["Pricing Charge Definition","Line Type","Catalog Name","Calculation Method"],
+     rows:[["Sale Price","Buy","（空）","Price"]]},
+    {title:"③ Item（品項明細）— 價目表主體，逐項定價",
+     headers:["Item","Description","Pricing UOM","Line Type","Primary Pricing UOM","Calculation Method","Base Price","Allow Manual Adjustment","Start Date"],
+     rows:[
+       ["AA_FG_Product1","Finished Good Std Item1 (Min-Max) - Buy","EA","Buy","Yes","Price","200","Yes","2018-01-01"],
+       ["AA_FG_Product2","Finished Good Std Item2 (Min-Max) - Buy","EA","Buy","Yes","Price","150.5","Yes","2018-01-01"],
+       ["AA_FG_Product3","Std Item1 - Buy via internal transfer","DZ","Buy","Yes","Price","240","Yes","2018-01-01"],
+       ["AA_FG_B2B_Product1","FG item for Drop Ship Fulfilment","EA","Buy","Yes","Price","100","Yes","2018-01-01"],
+       ["AA_FG_B2B_Product2","FG Transfer type for Back-to-Back","EA","Buy","Yes","Price","150","Yes","2018-01-01"],
+       ["AA_FG_DS_Product2","FG Buy type for Back-to-Back","EA","Buy","Yes","Price","500","Yes","2018-01-01"]
+     ]},
+    {title:"④ Access Sets — 資料安全（誰能使用此價目表）",
+     headers:["Access Set","Set Name","Set Description"],
+     rows:[
+       ["COMMON","Common Set","（空，跨組織共用）"],
+       ["ENTERPRISE","Enterprise Set","（空，企業層級）"]
+     ]}
+  ],
+  note:"<b>四層的具體意義：</b><br><b>① 標頭</b>＝價目表的身分證。<code>Type=Segment Price List</code> 代表它不是直接綁客戶，而是透過 <b>Pricing Strategy(⑫) → 對應到某 Pricing Segment(⑦)</b> 來套用;Status 須 <code>Approved</code> 才會生效。<br><b>② 行預設值</b>＝只是「省輸入」的範本，新增品項時自動帶入 Sale Price / Buy / Price，可逐筆覆寫，非強制。<br><b>③ Item</b>＝真正的定價內容。<code>Calculation Method=Price</code> 表示 Base Price 就是售價;若選 Cost 則依成本計算。<code>Allow Manual Adjustment=Yes</code> 允許業務在訂單上改價。<br><b>④ Access Sets</b>＝資料安全機制，決定哪些 BU/角色能看到並使用這張價目表;<code>Common Set</code> 跨組織共用、<code>Enterprise Set</code> 企業層級。<br><i>（來源：Oracle Administering Pricing, Ch.3 Lists / Ch.7 Import & Export）</i>"
+},
+{
+  id:"coverage", num:9, group:"定價 Pricing",
+  title:"Manage Price List — Coverage Items", zh:"價目表（保固／服務涵蓋品項）",
+  type:"customer", scope:"Industry",
+  nav:"Pricing Administration > Tasks > Pricing Charges > Manage Price List",
+  timing:`<p><b>一句話定位：</b>只有販售<b>保固／服務合約（Coverage Item）</b>時才需要（Industry／選用）；沒賣這類商品就跳過。</p>
+    <p><b>何時需要設定：</b>要對保固、延保、服務合約等 Coverage Item 計價時（常以被保品項價格的百分比計算）。</p>
+    <p><b>在鏈中的位置：</b>同 ⑧ Price List，屬於「建清單」階段，之後綁進 ⑫ Pricing Strategy。可與 Order Management Parameters 的 <b>Coverage Start Date</b> 搭配。</p>`,
+  purpose:"為「涵蓋品項（Covered Item）」設定價格，亦即保固、服務合約等 Coverage Item 的定價。結構與 ⑧ Price List 相同、分<b>三層</b>：<b>① 標頭(所屬價目表)</b>、<b>② 行預設值</b>、<b>③ Item(Coverage 品項明細)</b>;其特別之處在於價格常以「被涵蓋品項價格的<b>百分比</b>」計算。",
+  fields:[
+    ["① Price List Name / Description","所屬價目表名稱與說明（沿用 ⑧ 的 NL BU1 Price List 1）。","是 ✱"],
+    ["① Type / Currency / Business Unit","類型(Segment)、幣別、適用 BU。","是 ✱"],
+    ["① Start / End Date","生效起迄日。","是"],
+    ["② Pricing Charge Definition / Line Type / Calculation Method","行預設值：收費定義(Sale Price)/行類型(Buy)/計算方式(Price)。","是"],
+    ["③ Item / Description","Coverage 品項，例如 <code>Annual Warranty</code>(年度保固)。","是 ✱"],
+    ["③ Access Set","存取集（COMMON）。","是"],
+    ["③ Pricing UOM / Coverage UOM","此 Coverage 的定價單位與涵蓋期間單位（如 Months）。","是 ✱"],
+    ["③ Covered Item Pricing UOM","<b>被涵蓋品項</b>(被保的主商品)的定價單位（如 Ea）。","是"],
+    ["③ Action Type","動作類型：<code>ADD</code>(加價)等。","是"],
+    ["③ Price Charge Definition","收費定義，如 Sale Price。","是"],
+    ["③ Calculation Method","計算方式，範例 <code>Coverage Item Price Percentage</code>(以被保品項價格的百分比計)。","是 ✱"],
+    ["③ Coverage Basis","涵蓋計算基礎，範例 <code>One Time Sale Price Coverage basis</code>(以一次性售價為基礎)。","是"],
+    ["③ Calculation Amount","計算數值（如 <code>30</code> 代表 30%）。","是 ✱"],
+    ["③ Start / End Date","此 Coverage 定價的生效起迄日。","是"]
+  ],
+  exBlocks:[
+    {title:"① 標頭（所屬 Price List）",
+     headers:["Price List Name","Description","Type","Currency","Business Unit","Start Date"],
+     rows:[["NL BU1 Price List 1","AA NL BU1 Segment Price List 1","Segment","EUR","AANL_BU1","2018-01-01"]]},
+    {title:"② Price List Line Default Values（行預設值）",
+     headers:["Pricing Charge Definition","Line Type","Catalog Name","Calculation Method"],
+     rows:[["Sale Price","Buy","（空）","Price"]]},
+    {title:"③ Item（Coverage 品項明細）",
+     headers:["Item","Access Set","Pricing UOM","Primary Pricing UOM","Covered Item Pricing UOM","Coverage UOM","Action Type","Calculation Method","Coverage Basis","Calc Amount","Start Date"],
+     rows:[["Annual Warranty","COMMON","Months","Yes","Ea","Months","ADD","Coverage Item Price Percentage","One Time Sale Price Coverage basis","30","2018-01-01"]]}
+  ],
+  note:"<b>具體意義：</b>範例的年度保固（Annual Warranty）以被保主商品「一次性銷售價(One Time Sale Price)」的 <b>30%</b> 計價，保固期間單位為 Months、被保品項單位為 Ea。<br><b>關鍵差異：</b>一般品項用固定 Base Price；Coverage 品項則用 <code>Calculation Method = Coverage Item Price Percentage</code> + <code>Calculation Amount = 30</code>，價格<b>連動於被保品項的售價</b>。可與 OM Parameters 的 <b>Coverage Start Date</b> 搭配決定服務起算日。"
+},
+{
+  id:"discount", num:10, group:"定價 Pricing",
+  title:"Manage Discount List", zh:"折扣清單",
+  type:"customer", scope:"Industry",
+  nav:"Pricing Administration > Tasks > Pricing Charges > Manage Discount List",
+  purpose:"建立 Discount List 以定義折扣、利潤率與價格覆寫。原 Excel 分<b>四層</b>：<b>① 標頭</b>(折扣清單身分)、<b>② Discount Line Default Values</b>(折扣行預設值)、<b>③ Item Level</b>(套用到哪個品項)、<b>④ Discount Rules / Tiered Pricing Rules</b>(實際的折扣規則，可做階梯定價)。",
+  timing:`<p><b>一句話定位：</b>要做<b>折扣或階梯定價（量大折扣）</b>時才需要（選用）；不打折就跳過。</p>
+    <p><b>何時需要設定：</b>有促銷折扣、客戶專屬折扣、或依購買數量分級給折扣（Tiered）時。</p>
+    <p><b>在鏈中的位置：</b>屬「建清單」階段，建立後綁進 <b>⑫ Pricing Strategy</b>。</p>`,
+  fields:[
+    ["① Discount List Name / Description","折扣清單名稱與說明。","是 ✱"],
+    ["① Currency / Business Unit","幣別與適用 BU。","是 ✱"],
+    ["① Start / End Date","折扣清單生效起迄日。","是"],
+    ["② Price Type","折扣行預設—價格型態：<code>One Time</code>(一次性)/Recurring(週期性)。","是"],
+    ["② Line Type / Charge Type / Charge Sub Type","折扣行預設—行類型(Buy)/收費類型(Sale)/收費子類型(Price)。","是"],
+    ["③ Item Level","折扣套用層級：<code>Item</code>(單一品項)/All Items/Category 等。","是 ✱"],
+    ["③ Name / Description","套用的品項編號與說明（範例 <code>AA_FG_Product3</code>）。","是 ✱"],
+    ["③ Pricing UOM / Line Type / Access Set","品項的定價單位(DZ)/行類型(Buy)/存取集(COMMON)。","是"],
+    ["④ Rule Name","折扣規則名稱。","是 ✱"],
+    ["④ Tier Basis Type","階梯依據：<code>Item Quantity</code>(數量)等。","是"],
+    ["④ Apply To","階梯套用方式：<code>Higher Tier</code>(超出部分套較高階)等。","是"],
+    ["④ Application Method","套用方法：<code>Per Unit</code>(每單位)。","是"],
+    ["④ Aggregation Method","彙總方式：<code>On line</code>(以訂單行彙總)。","是"],
+    ["④ Adjustment Type","調整類型：<code>Discount Amount</code>(折扣金額)/Discount Percent 等。","是 ✱"],
+    ["④ Minimum / Maximum","階梯區間的數量下／上限。","是 ✱"],
+    ["④ Adjustment Amount","該區間的折扣金額。","是 ✱"]
+  ],
+  exBlocks:[
+    {title:"① 標頭（Discount List）",
+     headers:["Discount List Name","Description","Currency","Business Unit","Start Date"],
+     rows:[["NL BU1 Discount List","NL BU1 Discount List","EUR","AANL_BU1","2018-01-01"]]},
+    {title:"② Discount Line Default Values（折扣行預設值）",
+     headers:["Price Type","Line Type","Charge Type","Charge Sub Type"],
+     rows:[["One Time","Buy","Sale","Price"]]},
+    {title:"③ Item Level（套用品項）",
+     headers:["Item Level","Name","Description","Pricing UOM","Line Type","Access Set"],
+     rows:[["Item","AA_FG_Product3","Std Item1 - Buy via internal transfer","DZ","Buy","COMMON"]]},
+    {title:"④ Discount Rules / Tiered Pricing Rules（階梯折扣規則）",
+     headers:["Rule Name","Tier Basis Type","Apply To","Application Method","Aggregation Method","Adjustment Type","Minimum","Maximum","Adjustment Amount"],
+     rows:[
+       ["AA NL Tier Discount Rule1","Item Quantity","Higher Tier","Per Unit","On line","Discount Amount","20","50","20"],
+       ["AA NL Tier Discount Rule1","Item Quantity","Higher Tier","Per Unit","On line","Discount Amount","50","100","40"],
+       ["AA NL Tier Discount Rule1","Item Quantity","Higher Tier","Per Unit","On line","Discount Amount","100","（無上限）","60"]
+     ]}
+  ],
+  note:"<b>具體意義：</b>範例對品項 <code>AA_FG_Product3</code>（DZ）做<b>數量階梯折扣</b>：買 20–50 件每件折 20、50–100 件每件折 40、100 件以上每件折 60。<br><b>Apply To = Higher Tier</b> 代表「超出門檻的數量」才套用較高階折扣（而非全部數量重算）；<b>Application Method = Per Unit</b> 表示折扣以每單位計。買越多、單位折扣越大，鼓勵大量採購。"
+},
+{
+  id:"guidelines", num:11, group:"定價 Pricing",
+  title:"Manage Pricing Guidelines", zh:"定價準則",
+  type:"customer", scope:"Industry",
+  nav:"Pricing Administration > Tasks > Pricing Rules > Manage Guidelines",
+  purpose:"Pricing Guideline 是用以「<b>控制</b>」價格、淨價、利潤等修改幅度的規則，超出限制時發出 Warning 或 Error。原 Excel 分<b>四層</b>：<b>① 標頭</b>(準則身分)、<b>② Charge Guideline Component</b>(要管控什麼計算成分)、<b>③ Item Level</b>(套用到哪些品項/條件)、<b>④ Charge Guideline Rules</b>(限制值與違反處理)。",
+  timing:`<p><b>一句話定位：</b>要<b>控管折扣／利潤的上下限</b>（超過就警告或阻擋）時才需要（選用）；不需管控就跳過。</p>
+    <p><b>何時需要設定：</b>要防止業務給出過低價格／過高折扣、或維持最低利潤率時。</p>
+    <p><b>在鏈中的位置：</b>屬「建清單」階段，建立後綁進 <b>⑫ Pricing Strategy</b>。</p>`,
+  fields:[
+    ["① Guideline Name / Description","準則名稱與說明。","是 ✱"],
+    ["① Currency / Business Unit","幣別與適用 BU。","是 ✱"],
+    ["① Start / End Date","生效起迄日。","是"],
+    ["② Component","要管控的準則元件，如 <code>Custom Adjustment</code>(自訂調整)。","是 ✱"],
+    ["② Calculation Type","計算類型，如 <code>Discount Percent</code>(折扣百分比)。","是 ✱"],
+    ["② Operator","運算子，如 <code>Less Than or Equal To</code>(≤)。","是 ✱"],
+    ["② Calculation Component","計算依據（基準），如 <code>List Price</code>。","是"],
+    ["③ Item Level / Applies To","套用層級(<code>All Items</code> 所有品項)與對象(<code>Price</code>)。","是"],
+    ["③ Line Type / Pricing UOM / Price Type / Charge Type / Charge Subtype","行條件：Buy / EA / All / Sale / Price。","是"],
+    ["③ Access Set","存取集（COMMON）。","是"],
+    ["④ Constraining Value","<b>限制值</b>，如折扣百分比上限 <code>80</code>。","是 ✱"],
+    ["④ Violation Type","違反時的處理：<code>Warning</code>(警告但放行) 或 <code>Error</code>(阻擋)。","是 ✱"],
+    ["④ Start / End Date","規則生效起迄日。","是"]
+  ],
+  exBlocks:[
+    {title:"① 標頭（Guideline）",
+     headers:["Guideline Name","Description","Currency","Business Unit","Start Date"],
+     rows:[["NL BU1 Pricing Guidelines","NL BU1 Pricing Guidelines","EUR","AANL_BU1","2018-01-01"]]},
+    {title:"② Charge Guideline Component（管控什麼計算成分）",
+     headers:["Component","Calculation Type","Operator","Calculation Component"],
+     rows:[["Custom Adjustment","Discount Percent","Less Than or Equal To","List Price"]]},
+    {title:"③ Item Level（套用品項與條件）",
+     headers:["Item Level","Line Type","Applies To","Pricing UOM","Price Type","Charge Type","Charge Subtype","Access Set"],
+     rows:[["All Items","Buy","Price","EA","All","Sale","Price","COMMON"]]},
+    {title:"④ Charge Guideline Rules（限制值與違反處理）",
+     headers:["Constraining Value","Violation Type","Start Date"],
+     rows:[["80","Warning","2018-01-01"]]}
+  ],
+  note:"<b>具體意義：</b>範例對<b>所有品項</b>設定「折扣百分比(相對 List Price)<b>≤ 80%</b>」的準則;一旦業務給的折扣超過 80%，系統跳 <b>Warning</b>(警告但仍可放行)。<br>若把 Violation Type 改成 <b>Error</b>，則會直接<b>阻擋</b>無法送出。Guideline 是「護欄」——防止價格被改得太離譜，但不參與正常計價。"
+},
+{
+  id:"strategies", num:12, group:"定價 Pricing",
+  title:"Manage Pricing Strategies", zh:"定價策略",
+  type:"customer", scope:"Generic",
+  nav:"Pricing Administration > Tasks > Pricing Strategies > Manage Pricing Strategies",
+  timing:`<p><b>一句話定位：</b>把 Price／Discount／Cost／Guidelines／Shipping 等清單<b>綁在一起的中樞</b>——用 Oracle Pricing 就需要。</p>
+    <p><b>何時需要設定：</b>各種清單（⑧～⑪）<b>建好之後</b>，要把它們組成一套可運作的定價方案時。</p>
+    <p><b>在鏈中的位置：</b>清單階段之後、Strategy Assignment 之前。<b>前置：</b>要綁的 Price List／Discount List／Guidelines 等須已存在。</p>`,
+  purpose:"Pricing Strategy（定價策略）是把達成獲利目標所需的各項清單<b>綁在一起的中樞</b>，Oracle Fusion Pricing 依此計算最終價格。原 Excel 分<b>兩層</b>：<b>① 標頭</b>(策略身分與覆寫權限)、<b>② 綁定的清單</b>(把 Price List / Discount List / Cost List / Guidelines / Shipping Rules 掛上去)。",
+  fields:[
+    ["① Name / Description","策略名稱與說明。","是 ✱"],
+    ["① Status","狀態：<code>Approved</code>(可用) / In Progress。","是 ✱"],
+    ["① Default Currency","預設幣別（EUR）。","是 ✱"],
+    ["① Conversion Type","幣別換算類型（如 <code>CORPORATE</code>）。","是"],
+    ["① Business Unit","適用 BU。","是 ✱"],
+    ["① Start / End Date","生效起迄日。","是"],
+    ["① Allow Price List Override","是否允許在交易上<b>覆寫價目表</b>（Y/N）。","是"],
+    ["① Allow Currency Override","是否允許<b>覆寫幣別</b>（Y/N）。","是"],
+    ["② Price List","綁定的價目表（對應 ⑧）。","是 ✱"],
+    ["② Discount List","綁定的折扣清單（對應 ⑩）。","是"],
+    ["② Cost List","綁定的成本清單（用於成本基礎定價/毛利計算）。","是"],
+    ["② Guidelines","綁定的定價準則（對應 ⑪）。","是"],
+    ["② Shipping Rules","綁定的運費規則。","是"]
+  ],
+  exBlocks:[
+    {title:"① 標頭（Pricing Strategy）",
+     headers:["Name","Status","Default Currency","Conversion Type","Business Unit","Start Date","Allow Price List Override","Allow Currency Override"],
+     rows:[["AA NL BU1 Pricing Strategy Group1","Approved","EUR","CORPORATE","AANL_BU1","2018-01-01","Y","Y"]]},
+    {title:"② 綁定的清單（這套策略包含哪些清單）",
+     headers:["清單類型","綁定的名稱"],
+     rows:[
+       ["Price List","NL BU1 Price List 1"],
+       ["Discount List","NL BU1 Discount List"],
+       ["Cost List","NL BU1 Cost List1"],
+       ["Guidelines","NL BU1 Pricing Guidelines"],
+       ["Shipping Rules","NL BU1 Shipping Rules1"]
+     ]}
+  ],
+  note:"<b>具體意義：</b>策略 <b>AA NL BU1 Pricing Strategy Group1</b> 把前面建好的 Price List(報價)、Discount List(折扣)、Cost List(成本)、Guidelines(護欄)、Shipping Rules(運費)<b>整合成一套</b>。<br>計價時 Oracle Pricing 依此策略：用 Price List 取基準價 → 套 Discount → 受 Guidelines 約束 → 加 Shipping → 算出最終價。<br><b>Allow…Override = Y</b> 表示允許在個別交易上臨時改用其他價目表/幣別。建好後由 ⑬ Strategy Assignment 指派給交易情境才會生效。"
+},
+{
+  id:"strategyassign", num:13, group:"定價 Pricing",
+  title:"Manage Pricing Strategy Assignment", zh:"定價策略指派",
+  type:"prepop", scope:"Generic",
+  nav:"Pricing Administration > Tasks > Pricing Strategies > Manage Pricing Strategy Assignments",
+  purpose:"將 Pricing Strategy 指派給客戶／交易情境。透過「Channel Method × Pricing Segment × Transaction Type」的組合，決定符合條件的交易要套用哪一個 Pricing Strategy。",
+  timing:`<p><b>一句話定位：</b>定價鏈的<b>最後一環</b>——把 Pricing Strategy 指派給交易情境，缺它前面所有設定都不會被套用。</p>
+    <p><b>何時需要設定：</b>在 <b>⑫ Pricing Strategy 與 ⑦ Pricing Segment 都建好之後</b>，作為定價設定的收尾。</p>
+    <p><b>完整鏈條（必照順序）：</b></p>
+    <div class="timing-flow">⑤ Parameter → ⑥ Customer Profile → ⑦ Segment → ⑧⑨⑩⑪ 各清單 → ⑫ Strategy → <b>⑬ Strategy Assignment（本表，收尾）</b></div>`,
+  fields:[
+    ["Channel Method","通路方式，如 <code>Direct</code>。","是 ✱"],
+    ["Pricing Segment","定價區隔（對應第 7 張表）。","是 ✱"],
+    ["Transaction Type","交易類型，如 <code>Sales Order</code>。","是 ✱"],
+    ["Pricing Strategy","要套用的定價策略（對應第 12 張表）。","是 ✱"]
+  ],
+  exHeaders:["Channel Method","Pricing Segment","Transaction Type","Pricing Strategy"],
+  exRows:[
+    ["Direct","AA NL BU1 Pricing Group1","Sales Order","AA NL BU1 Pricing Strategy Group1"],
+    ["Direct","AA NL BU1 Pricing Group2","Sales Order","AA NL BU1 Pricing Strategy Group2"],
+    ["Direct","AA NL BU2 Pricing Group1","Sales Order","AA NL BU2 Pricing Strategy Group"]
+  ],
+  note:"這是定價鏈條的最後一環：客戶 →（Profile）→ Segment →（此指派）→ Strategy → 實際 Price/Discount。Pricing Segment 名稱須與第 7 張表一致。"
+},
+{
+  id:"collect", num:14, group:"訂單承諾 GOP",
+  title:"Collect Order Reference Data", zh:"收集訂單參考資料",
+  type:"prepop", scope:"Generic",
+  nav:"Supply Chain Planning > Plan Inputs > Tasks > Collect Planning Data",
+  purpose:"Planning Data Repository 提供 Order Orchestration 與 Order Promising 所需資料的統一視圖。本作業把來源系統的參考資料（組織、品項、供應鏈等）收集到規劃資料儲存庫，ATP／Sourcing 才能運作。",
+  timing:`<p><b>一句話定位：</b>GOP 運作的<b>資料前置作業</b>——把組織／品項／供應鏈資料收進規劃儲存庫，ATP/Sourcing 有資料才能算。它是<b>排程作業（scheduled process）</b>，不是一次性靜態設定。</p>
+    <p><b>何時需要執行：</b></p>
+    <ul>
+      <li>導入 GOP、首次設定 Sourcing Rules／ATP Rules <b>之後</b>。</li>
+      <li>每當<b>組織、品項、供應鏈基礎資料有變動</b>時重跑（可用 Net Change／Targeted 增量收集）。</li>
+    </ul>
+    <p><b>在 GOP 順序中的位置：</b></p>
+    <div class="timing-flow">Sourcing Rules → Assignment Set → 設 Profile 預設<br>　↓<br><b>⑭ Collect Planning Data（本作業，收集資料）</b><br>　↓<br>⑮ ATP Rules → 開始對訂單承諾</div>`,
+  fields:[
+    ["Source System","來源系統，如 <code>OPS</code>（Oracle 自身）。","是 ✱"],
+    ["Collection Type","收集類型：<code>Targeted</code>（指定變更）／Net Change／Complete Refresh。","是 ✱"],
+    ["Collection Template","收集範本（可空白）。","視需要"],
+    ["Reference Data","要收集的參考資料範圍，範例 <code>All Reference entities</code>。","是"],
+    ["Schedule / Run","排程方式，範例 <code>As soon as possible</code>。","是"]
+  ],
+  exHeaders:["Parameter","Value"],
+  exRows:[
+    ["Source System","OPS"],
+    ["Collection Type","Targeted Change"],
+    ["Reference Data","All Reference entities"],
+    ["Run","As soon as possible"]
+  ],
+  note:"此作業須在 ATP Rules、Sourcing Rules 設定<b>之後或搭配執行</b>，確保 Order Promising 引擎拿到最新的組織、品項與供應鏈資料。"
+},
+{
+  id:"atp", num:15, group:"訂單承諾 GOP",
+  title:"Manage ATP Rules", zh:"ATP 可承諾規則",
+  type:"customer", scope:"Generic",
+  nav:"Supply Chain Planning > Order Promising > Tasks > Manage ATP Rules",
+  purpose:"建立 Available-to-Promise（ATP）規則，定義 Order Promising 引擎如何對履約行（fulfillment line）上的品項做出承諾。原 Excel 分<b>多層</b>：<b>① Define ATP Rule</b>(規則本體與承諾邏輯)、<b>② ATP Rule Assignments</b>(指派到哪個組織)、<b>③ Supply Types</b>(納入哪些供應來源)、<b>④ Demand Types</b>(納入哪些需求)、<b>⑤ Time Fences</b>(各種時間圍籬)。",
+  timing:`<p><b>一句話定位：</b>當你要用 <b>Global Order Promising（GOP）</b>對訂單做可用量承諾（自動回覆交期／可承諾數量）時才需要——屬 GOP 設定群組。不用 GOP 承諾則不需。</p>
+    <p><b>何時需要設定：</b></p>
+    <ul>
+      <li>導入 GOP、希望系統依供應鏈狀況自動 promise 交期時。</li>
+      <li>不同組織需要不同承諾邏輯時，各建一條 ATP Rule 並<b>指派到組織</b>。</li>
+    </ul>
+    <p><b>GOP 設定順序（重要）：</b></p>
+    <div class="timing-flow">Sourcing Rules（來源）→ Assignment Set（指派集）→ 設 Profile <b>MSP_DEFAULT_ASSIGNMENT_SET</b><br>　↓<br><b>ATP Rules（本表，指派到組織）</b><br>　↓<br>Collect Planning Data（收集規劃資料，引擎才有資料可算）→ 開始承諾</div>`,
+  fields:[
+    ["① ATP Rule Name / Description","規則名稱與說明（範例 AA ATP Rule NL1）。","是 ✱"],
+    ["① Promising Mode","承諾模式，範例 <code>Supply Chain Availability Search</code>(供應鏈可用性搜尋);其他如 Lead Time、Infinite Availability。","是 ✱"],
+    ["① Search Components and Resources","是否往下搜尋元件與產能資源（Yes/No）。","是"],
+    ["① Enable Profitable to Promise Search","是否啟用可獲利承諾搜尋（Yes/No）。","是"],
+    ["① Respect Allocation Constraint","是否遵守供應分配限制（Yes/No）。","是"],
+    ["① Lead Time Considered","承諾時是否納入前置時間（此範例 N/A）。","視需要"],
+    ["② Assignment Basis","指派基礎，範例 <code>Assigned to Organization</code>。","是 ✱"],
+    ["② Organization","套用此規則的組織（NL1 / NL2）。","是 ✱"],
+    ["③ Supply Types","納入承諾的<b>供應來源</b>(各設 Y/N)：On Hand、Purchase Orders、Supplier/Internal Requisitions、In-Transit、Standard/Non-Standard Work Orders、Planned Supply。","是 ✱"],
+    ["④ Demand Types","納入的<b>需求類型</b>(Y/N)：Fulfillment Lines、Dependent Work Order Demands。","是"],
+    ["⑤ Infinite Availability Fence","<b>無限可用圍籬</b>：超過此天數視為無限供應(範例 User-defined 50 天)。","是"],
+    ["⑤ Past-Due Demand / Supply Considered (Days)","<b>過期</b>需求／供應納入考量的天數。","是"],
+    ["⑤ ATP Time Fence Specification / Days","<b>ATP 時間圍籬</b>：此範圍內才做 ATP 計算(範例 50 天)。","是"]
+  ],
+  exBlocks:[
+    {title:"① Define ATP Rule + ② Assignment（規則本體與指派）— 範例建兩條：NL1、NL2",
+     headers:["設定項目","AA ATP Rule NL1","AA ATP Rule NL2"],
+     rows:[
+       ["Description","AA ATP Rule for NL1 org","AA ATP Rule for NL2 org"],
+       ["Promising Mode","Supply Chain Availability Search","Supply Chain Availability Search"],
+       ["Search Components and Resources","No","No"],
+       ["Enable Profitable to Promise Search","No","No"],
+       ["Respect Allocation Constraint","No","No"],
+       ["Lead Time Considered","N/A","N/A"],
+       ["② Assignment Basis","Assigned to Organization","Assigned to Organization"],
+       ["② Organization","NL1","NL2"]
+     ]},
+    {title:"③ Supply Types（納入哪些供應來源）",
+     headers:["供應類型 Supply Type","納入"],
+     rows:[
+       ["On Hand（現有庫存）","Y"],["Purchase Orders（採購單）","Y"],["Supplier Requisitions（供應商採購申請）","Y"],
+       ["Internal Requisitions（內部申請）","Y"],["In-Transit Supplies（在途供應）","Y"],
+       ["Standard Work Orders（標準工單）","Y"],["Non-Standard Work Orders（非標準工單）","Y"],["Planned Supply（規劃供應）","Y"]
+     ]},
+    {title:"④ Demand Types（納入哪些需求）",
+     headers:["需求類型 Demand Type","納入"],
+     rows:[["Fulfillment Lines（履約行）","Y"],["Dependent Work Order Demands（相依工單需求）","Y"]]},
+    {title:"⑤ Time Fences（時間圍籬，NL1／NL2 相同）",
+     headers:["圍籬","規格","天數"],
+     rows:[
+       ["Infinite Availability Fence","User-defined lead time","50"],
+       ["Past-Due Demand Considered","User defined days","—"],
+       ["Past-Due Supply Considered","User defined days","—"],
+       ["ATP Time Fence","User-defined lead time","50"]
+     ]}
+  ],
+  note:"<b>具體意義：</b>範例建兩條規則 <b>AA ATP Rule NL1／NL2</b>，分別指派給組織 NL1、NL2。<br><b>Promising Mode = Supply Chain Availability Search</b>：承諾時實際搜尋整條供應鏈的可用量(而非只看現貨)。<br><b>Supply Types 全開</b>：現貨、採購單、在途、工單、規劃供應都納入計算，承諾較積極。<br><b>Time Fence（時間圍籬）</b>：① <i>ATP Time Fence 50 天</i>＝只在 50 天內做精算;② <i>Infinite Availability 50 天</i>＝超過 50 天一律視為「可無限供應」(不卡交期);③ <i>Past-Due</i>＝過期的供需仍納入考量。"
+},
+{
+  id:"sourcing", num:16, group:"訂單承諾 GOP",
+  title:"Manage Sourcing Rules", zh:"來源規則",
+  type:"customer", scope:"Industry",
+  nav:"Supply Chain Planning > Order Promising > Tasks > Create Sourcing Rule",
+  purpose:"當 Order Promising 進行供應鏈可用性搜尋時，Sourcing Rules 提供「要搜尋哪條供應鏈」的細節。每一條規則分<b>兩層</b>：<b>① Create Sourcing Rule(規則標頭)</b>＝規則身分與 Global/Local 範圍;<b>② Sources(來源明細)</b>＝實際的 Make／Buy／Transfer 來源、供應商/組織、分配比例與排名。本表範例建立 5 條規則。",
+  timing:`<p><b>一句話定位：</b>當你要讓 GOP 決定「<b>去哪條供應鏈找貨</b>」（Make／Buy／Transfer 來源）時才需要；同時也是 <b>Drop Ship 與 Back-to-Back 的必要設定之一</b>。</p>
+    <p><b>何時需要設定：</b></p>
+    <ul>
+      <li>導入 GOP，需定義供應來源（內部組織轉撥、向供應商採購）時。</li>
+      <li>導入 <b>Drop Ship</b>（需 Buy 類型、含 Supplier 的 Sourcing Rule）或 <b>Back-to-Back</b>（Buy／Make／Transfer）時。</li>
+    </ul>
+    <p><b>前置條件與順序：</b>須先有 Organization／Supplier／Supplier Site；<b>建好後必須放進 Assignment Set（第 17 張）才會生效</b>。</p>`,
+  fields:[
+    ["① Name / Description","來源規則名稱與說明。","是 ✱"],
+    ["① Organization Assignment Type","指派類型：<code>Global</code>(全域，所有組織通用) 或 <code>Local</code>(僅特定組織)。","是 ✱"],
+    ["① Organization","Local 時指定的組織（Global 則為 N/A 或留空）。","視類型"],
+    ["① Planning Active","是否啟用於規劃（Yes/No）。","是 ✱"],
+    ["① Start / End Date","規則生效起迄日。","是"],
+    ["② Type","來源類型：<code>Transfer From</code>(由內部組織轉撥)、<code>Buy From</code>(向供應商採購)、Make At(自製)。","是 ✱"],
+    ["② Organization","Transfer 的<b>來源組織</b>（如 NL1 / NL2）。","視類型"],
+    ["② Supplier / Supplier Site","Buy 的<b>供應商與供應商地點</b>。","視類型"],
+    ["② Allocation Percent / Rank","多來源時的<b>分配百分比與排名</b>(Rank 1 為優先)。","是"],
+    ["② Shipping Method / Carrier / Mode / Service Level / Transit Time","出貨方式、承運商、運輸模式、服務水準、運送天數。","視需要"]
+  ],
+  exBlocks:[
+    {title:"① Create Sourcing Rule（5 條規則的標頭）",
+     headers:["Name","Org Assignment Type","Organization","Planning Active","Start Date"],
+     rows:[
+       ["AA Global Sourcing Rule NL1","Global","N/A","Yes","2018-01-01"],
+       ["AA Global Sourcing Rule NL2","Global","（空）","Yes","2018-01-01"],
+       ["AA Local Sourcing Rule - Transfer - B2B","Local","NL1","Yes","2018-01-01"],
+       ["AA Local Sourcing Rule - Buy - B2B","Local","NL1","Yes","2018-01-01"],
+       ["AA Global Sourcing Rule - Buy - DS","Global","（空）","Yes","2018-01-01"]
+     ]},
+    {title:"② Sources（各規則的來源明細）",
+     headers:["所屬規則","Type","Organization","Supplier","Supplier Site","Alloc %","Rank"],
+     rows:[
+       ["AA Global Sourcing Rule NL1","Transfer From","NL1","N/A","N/A","1","1"],
+       ["AA Global Sourcing Rule NL2","Transfer From","NL2","N/A","N/A","1","1"],
+       ["AA Local Sourcing Rule - Transfer - B2B","Transfer From","NL2","N/A","N/A","1","1"],
+       ["AA Local Sourcing Rule - Buy - B2B","Buy From","N/A","AANL_Supplier2","AANL_Suppier2","1","1"],
+       ["AA Global Sourcing Rule - Buy - DS","Buy From","N/A","AANL_Supplier1","AANL_Supplier1","1","1"]
+     ]}
+  ],
+  note:"<b>具體意義：</b>範例 5 條規則涵蓋三種履約模式：<br>• <b>一般 Transfer</b>（NL1、NL2）：Global，由該組織內部轉撥供貨。<br>• <b>Back-to-Back（B2B）</b>：Local 指定 NL1——可走 Transfer(自 NL2 轉入) 或 Buy(向 AANL_Supplier2 採購)。<br>• <b>Drop Ship（DS）</b>：Global，Buy 自 AANL_Supplier1 直送客戶。<br><b>Global vs Local：</b>Global 規則 Organization 留空(所有組織通用);Local 規則必須填組織(只對該組織生效，優先於 Global)。建好後須在 ⑰ Assignment Set 指派才會生效。"
+},
+{
+  id:"assignset", num:17, group:"訂單承諾 GOP",
+  title:"Manage Sourcing Assignment Set", zh:"來源指派集",
+  type:"customer", scope:"Industry",
+  nav:"Supply Chain Planning > Order Promising > Tasks > Create Assignment Set",
+  purpose:"建立 Assignment Set 以實作供應鏈網路。分<b>兩層</b>：<b>① Create Assignment Set(指派集標頭)</b>＝指派集的名稱;<b>② Assignment(指派明細)</b>＝透過選擇「指派層級(Assignment Level)」把 Sourcing Rule 指派給不同的 組織／類別／品項，組合出完整的採購來源策略。",
+  timing:`<p><b>一句話定位：</b>把 Sourcing Rules <b>指派到 組織／類別／品項</b> 的集合——是 Sourcing Rules 建好後的「<b>組裝與啟用</b>」步驟。導入 GOP（含 Drop Ship／B2B）就需要。</p>
+    <p><b>何時需要設定：</b></p>
+    <ul>
+      <li>導入 GOP、<b>Sourcing Rules（第 16 張）建好之後</b>。</li>
+      <li>需要不同品項／組織走<b>不同來源</b>時（用指派層級的優先序：Item＞Category＞Organization＞Global）。</li>
+    </ul>
+    <p><b>前置條件與完整順序：</b></p>
+    <div class="timing-flow"><b>Sourcing Rules（第16張，先建）</b><br>　↓<br><b>Assignment Set（本表，把規則指派到組織／類別／品項）</b><br>　↓<br>設為 Profile <b>MSP_DEFAULT_ASSIGNMENT_SET</b>（第1張）的值，GOP 才會採用<br>　↓<br>Collect Planning Data → ATP Rules 承諾</div>`,
+  fields:[
+    ["① Name / Description","指派集名稱與說明。範例 <code>AA Assignment Set</code>。","是 ✱"],
+    ["② Assignment Level","<b>指派層級</b>：Item and Organization、Item、Category and Organization、Category、Organization、Global 等。<b>層級越具體越優先</b>。","是 ✱"],
+    ["② Organization","該指派適用的組織（視層級而填）。","視層級"],
+    ["② Category","品項類別（視層級），如 <code>AAINV.Category2</code>。","視層級"],
+    ["② Item","品項（視層級）。","視層級"],
+    ["② Description","該指派的說明。","視需要"],
+    ["② Sourcing Type","來源類型：<code>Sourcing Rule</code> 或 <code>Bill of Distribution</code>。","是 ✱"],
+    ["② Sourcing Rule or Bill of Distribution","指派的來源規則名稱（對應 ⑯）。","是 ✱"]
+  ],
+  exBlocks:[
+    {title:"① Create Assignment Set（指派集標頭）",
+     headers:["Name","Description"],
+     rows:[["AA Assignment Set","AA Assignment Set"]]},
+    {title:"② Assignment（指派明細：把哪條規則指派到哪個層級）",
+     headers:["Assignment Level","Organization","Category","Item","Sourcing Type","Sourcing Rule"],
+     rows:[
+       ["Organization","NL1","N/A","N/A","Sourcing Rule","AA Global Sourcing Rule NL1"],
+       ["Organization","NL2","N/A","N/A","Sourcing Rule","AA Global Sourcing Rule NL2"],
+       ["Category and Organization","NL1","AAINV.Category2","N/A","Sourcing Rule","AA Local Sourcing Rule - Transfer - B2B"],
+       ["Item and Organization","NL1","N/A","AA_FG_B2B_Product1","Sourcing Rule","AA Local Sourcing Rule - Buy - B2B"],
+       ["Item","N/A","N/A","AA_FG_DS_Product1","Sourcing Rule","AA Global Sourcing Rule - Buy - DS"]
+     ]}
+  ],
+  note:"<b>具體意義：</b>同一個 <code>AA Assignment Set</code> 內，用<b>不同層級</b>把規則指派下去：組織層級(NL1/NL2 走各自的 Global 規則)、類別+組織層級(NL1 的 Category2 走 B2B Transfer)、品項+組織層級(B2B 品項走 Buy)、品項層級(DS 品項走 Drop Ship Buy)。<br><b>優先序（越具體越優先）：</b> Item+Organization ＞ Item ＞ Category+Organization ＞ Category ＞ Organization ＞ Global。同一品項若同時符合多個層級，系統採用最具體的那一條。<br><b>最後一步：</b>此 Assignment Set 需設為 Profile <b>MSP_DEFAULT_ASSIGNMENT_SET</b>(①) 的值，Order Promising 才會採用。"
+}
+];
+
+/* ---------- 渲染 ---------- */
+function dot(type){
+  const c={customer:"var(--customer)",prepop:"var(--prepop)",seeded:"var(--seeded)"}[type];
+  return `<span class="tagdot" style="background:${c}"></span>`;
+}
+const groups=[...new Set(SHEETS.map(s=>s.group))];
+let navHtml="";
+navHtml+=`<div class="grp">總覽</div><ul><li><a href="#intro"><span class="n">★</span>使用前必讀</a></li></ul>`;
+groups.forEach(g=>{
+  navHtml+=`<div class="grp">${g}</div><ul>`;
+  SHEETS.filter(s=>s.group===g).forEach(s=>{
+    navHtml+=`<li><a href="#${s.id}" data-id="${s.id}"><span class="n">${s.num}</span><span class="t">${s.zh}</span>${dot(s.type)}</a></li>`;
+  });
+  navHtml+=`</ul>`;
+});
+document.getElementById("nav").innerHTML=navHtml;
+
+/* 每張表 → 對應「逐欄完整選項確認」詳細頁 */
+const DETAIL={
+  profile:"OM_01_Profile_Options_選項.html",
+  dropship:"OM_02_Drop_Ship_Financial_Flows_選項.html",
+  omparam:"OM_03_Order_Management_Parameters_選項.html",
+  approval:"Sales_Order_Approval_教學.html",
+  priceparam:"OM_05_Pricing_Parameters_選項.html",
+  custprofile:"OM_06_Customer_Pricing_Profile_選項.html",
+  segment:"OM_07_Pricing_Segment_選項.html",
+  pricelist:"OM_08_Price_Lists_選項.html",
+  coverage:"OM_09_Price_List_Coverage_Items_選項.html",
+  discount:"OM_10_Discount_List_選項.html",
+  guidelines:"OM_11_Pricing_Guidelines_選項.html",
+  strategies:"OM_12_Pricing_Strategies_選項.html",
+  strategyassign:"OM_13_Pricing_Strategy_Assignment_選項.html",
+  collect:"OM_14_Collect_Order_Reference_Data_選項.html",
+  atp:"OM_15_ATP_Rules_選項.html",
+  sourcing:"OM_16_Sourcing_Rules_選項.html",
+  assignset:"OM_17_Sourcing_Assignment_Set_選項.html"
+};
+
+let html="";
+SHEETS.forEach(s=>{
+  const t=TYPE[s.type];
+  const fieldsRows=s.fields.map(f=>`<tr><td class="f">${f[0]}</td><td>${f[1]}</td><td style="text-align:center">${f[2].includes("✱")?'<span class="req">'+f[2]+'</span>':f[2]}</td></tr>`).join("");
+  // 範例：支援單一表 (exHeaders/exRows) 或多區塊 (exBlocks:[{title,headers,rows}])
+  const blocks = s.exBlocks || [{title:"", headers:s.exHeaders, rows:s.exRows}];
+  const exHtml = blocks.map(b=>{
+    if(b.html){ return `${b.title?`<p class="blk-title">${b.title}</p>`:""}<div class="ex-wrap">${b.html}</div>`; }
+    const head=b.headers.map(h=>`<th>${h}</th>`).join("");
+    const body=b.rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("");
+    return `${b.title?`<p class="blk-title">${b.title}</p>`:""}<div class="ex-wrap"><table class="ex"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
+  }).join("");
+  html+=`<section class="sheet" id="${s.id}">
+    <h2><span class="num">${s.num}</span>${s.title} <span class="en">${s.zh}</span></h2>
+    <div class="pills">
+      <span class="pill">Configuration Type：${s.scope}</span>
+    </div>
+    <div class="type-foot type-${s.type}">📋 本表配置類型：<b>${t.label}</b> — ${t.desc}</div>
+    <div class="nav-path">📍 導覽路徑：${s.nav}</div>
+    ${DETAIL[s.id]?`<div style="margin:13px 0"><a href="${DETAIL[s.id]}" style="display:inline-block;background:var(--oracle);color:#fff;padding:10px 17px;border-radius:8px;font-size:14px;font-weight:600">🔎 開啟本表「逐欄完整選項確認」詳細頁（實際環境每個下拉選項 ✅/⚠️）→</a></div>`:""}
+    <p class="purpose"><b>用途：</b>${s.purpose}</p>
+    ${s.timing?`<details class="timing" open><summary>🕒 何時需要設定？（導入時機）</summary><div class="timing-body">${s.timing}</div></details>`:""}
+    <h3 class="sub">欄位說明</h3>
+    <table class="fields"><thead><tr><th>欄位 (Field)</th><th>說明</th><th>客戶填寫</th></tr></thead><tbody>${fieldsRows}</tbody></table>
+    <h3 class="sub">填寫範例</h3>
+    ${exHtml}
+    ${s.note?`<div class="note"><b>💡 重點提示：</b>${s.note}</div>`:""}
+    <a class="backtop" href="#intro">↑ 回頂端</a>
+  </section>`;
+});
+document.getElementById("sheets").innerHTML=html;
+
+/* 導覽 active 高亮 */
+const links=[...document.querySelectorAll('#nav a[data-id]')];
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(l=>l.classList.toggle('active',l.dataset.id===e.target.id));
+    }
+  });
+},{rootMargin:"-20% 0px -70% 0px"});
+SHEETS.forEach(s=>{const el=document.getElementById(s.id);if(el)obs.observe(el);});
+
+/* 搜尋過濾 */
+const q=document.getElementById('q');
+q.addEventListener('input',()=>{
+  const v=q.value.trim().toLowerCase();
+  document.querySelectorAll('#nav li').forEach(li=>{
+    const txt=li.innerText.toLowerCase();
+    li.style.display=(!v||txt.includes(v))?"":"none";
+  });
+  document.querySelectorAll('section.sheet').forEach(sec=>{
+    if(sec.id==='intro'){return;}
+    const txt=sec.innerText.toLowerCase();
+    sec.style.display=(!v||txt.includes(v))?"":"none";
+  });
+});
+
+/* 手機選單 */
+const ham=document.getElementById('ham'),aside=document.getElementById('aside');
+ham.addEventListener('click',()=>aside.classList.toggle('open'));
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{if(window.innerWidth<=900)aside.classList.remove('open');}));
+</script>
+</body>
+</html>

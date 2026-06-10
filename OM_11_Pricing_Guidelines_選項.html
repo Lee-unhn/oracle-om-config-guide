@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing Guidelines 定價準則 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Pricing Guidelines · 定價準則（Manage Guidelines）</h1>
+    <p>這張分頁定義「<b>業務在訂單上手動調價時，可以調多少</b>」的上限規則。超過上限就跳警告或擋下送出。本頁逐一列出 Fusion 實際表單裡<b>每一個控制項的完整選項</b>，並標註是否經官方文件確認。</p>
+    <p>對應工作簿分頁 <code>Pricing Guidelines</code>（= <b>Manage Guidelines</b> / Create Guideline）。屬「定價設定 Pricing」。</p>
+    <div class="meta">
+      <span>🧩 範例：NL BU1 · Custom Adjustment 折扣 ≤ 80</span>
+      <span>🏷️ 配置類型：Customer Input Required</span>
+      <span>🎯 對應認證 1Z0-1065 / Administering Pricing</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Navigation：Pricing Administration &gt; Tasks &gt; Pricing Rules &gt; Manage Guidelines（Window：Create Guideline）</div>
+
+  <div class="toc">
+    <b>本頁結構</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心，分四層）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️ 彙整）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑫（被策略綁定）<br><b>被指向 / 依賴 ←：</b>↔ ⑧（管它 Allow Manual Adjustment 的改價幅度）<br><b>關鍵連動理由：</b>⑧ 開放改價、⑪ 設上限（如 ≤70%），兩者搭配當護欄。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">Pricing Guideline 是一條「<b>調價護欄</b>」：它不是把價格訂死，而是限制使用者在訂單上能做的調整幅度（例如「折扣不得超過定價的 80%」）。每一條 Guideline 由四層組成：</p>
+  <div class="rule">
+    <div class="band if"><span class="tag">① 標頭 Header</span><br><b>誰、哪個幣別、哪個 BU、何時生效</b> — Guideline Name / Currency / Business Unit / Start–End Date。</div>
+    <div class="arrow">▼ 底下掛</div>
+    <div class="band then"><span class="tag">② Charge Guideline Component</span><br><b>管哪一種調整、用什麼運算、比什麼基準</b> — Component / Calculation Type / Operator / Calculation Component。</div>
+    <div class="arrow">▼ 套用到哪些品項</div>
+    <div class="band then"><span class="tag">③ Item Level（明細）</span><br><b>套到哪些品項、哪種收費</b> — Item Level / Line Type / Applies To / Pricing UOM / Price Type / Charge Type / Charge Subtype / Access Set。</div>
+    <div class="arrow">▼ 真正的數字門檻</div>
+    <div class="band else"><span class="tag">④ Charge Guideline Rules</span><br><b>上限值是多少、違反時警告還是擋下</b> — Constraining Value / Violation Type / Start–End Date。</div>
+  </div>
+  <div class="note"><b>心智模型一句話：</b>「對 <b>②的調整類型</b>、套在 <b>③的品項</b>上，當數值<b>違反 ④的門檻</b>時，依 Violation Type 跳 <b>Warning</b>（提醒可繼續）或 <b>Error</b>（擋住不能送）。」Excel 範例 = NL BU1，Custom Adjustment 的 Discount Percent 對 List Price 必須 ≤ 80，違反僅 Warning。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p>Excel <code>Pricing Guidelines</code> 分頁已填的儲存格，照四層整理：</p>
+
+  <h3>① 標頭 Header</h3>
+  <table>
+    <tr><th>Guideline Name</th><th>Description</th><th>Currency</th><th>Business Unit</th><th>Start Date</th><th>End Date</th></tr>
+    <tr><td>NL BU1Pricing Guidelines</td><td>NL BU1Pricing Guidelines</td><td>EUR</td><td>AANL_BU1</td><td>2018-01-01</td><td>（空白）</td></tr>
+  </table>
+
+  <h3>② Charge Guideline Component</h3>
+  <table>
+    <tr><th>Component</th><th>Calculation Type</th><th>Operator</th><th>Calculation Component</th></tr>
+    <tr><td>Custom Adjustment</td><td>Discount Percent</td><td>Less Than or Equal To</td><td>List Price</td></tr>
+  </table>
+
+  <h3>③ Item Level（明細）</h3>
+  <table>
+    <tr><th>Item Level</th><th>Line Type</th><th>Applies To</th><th>Pricing UOM</th><th>Price Type</th><th>Charge Type</th><th>Charge Subtype</th><th>Access Set</th></tr>
+    <tr><td>All Items</td><td>Buy</td><td>Price</td><td>EA</td><td>All</td><td>Sale</td><td>Price</td><td>COMMON</td></tr>
+  </table>
+
+  <h3>④ Charge Guideline Rules</h3>
+  <table>
+    <tr><th>Constraining Value</th><th>Violation Type</th><th>Start Date</th><th>End Date</th></tr>
+    <tr><td>80</td><td>Warning</td><td>2018-01-01</td><td>（空白）</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">把 Excel 每一個儲存格對到實際 Fusion 控制項，逐一確認控制項類型、<b>真實環境的完整選項</b>、Excel 值是否合法。<b>✅</b>＝官方文件已確認；<b>⚠️</b>＝文件未逐字列出，需在你的 pod 下拉確認（絕不編造）。</p>
+  <div class="note"><b>先講結論：</b>Excel 只是「把選好的值記下來」的紀錄表，本身沒有內嵌下拉清單；真正的選項只存在於系統。下面四張表 = 把系統的完整清單補齊。Excel 範例填的值經比對<b>皆為合法選項之一</b>。</div>
+
+  <h3>3-1 ① 標頭 Header（6 格）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Guideline Name</td><td>自由輸入</td><td>任意文字（準則名稱）</td><td>NL BU1Pricing Guidelines</td><td>✅ 自由值 — Manage Pricing Guidelines（Name 為自填欄）</td></tr>
+    <tr><td class="f">Description</td><td>自由輸入</td><td>任意文字（說明）</td><td>NL BU1Pricing Guidelines</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Currency</td><td>LOV 動態查詢</td><td>依系統已啟用幣別主檔（ISO 幣別碼）；範例 <code>EUR</code>、<code>USD</code></td><td>EUR</td><td>✅ 依主檔（啟用的 Currency LOV）</td></tr>
+    <tr><td class="f">Business Unit</td><td>LOV 動態查詢</td><td>依組織主檔已建立、且有 Pricing 權限的 BU；範例 <code>AANL_BU1</code> / <code>Vision Operations</code></td><td>AANL_BU1</td><td>✅ 依主檔（BU LOV）</td></tr>
+    <tr><td class="f">Start Date</td><td>日期選擇</td><td>任意日期（生效起日）</td><td>2018-01-01</td><td>✅</td></tr>
+    <tr><td class="f">End Date</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>（空白）</td><td>✅</td></tr>
+  </table>
+
+  <h3>3-2 ② Charge Guideline Component（4 格 — 本表核心下拉所在）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Component</td><td>下拉固定清單</td><td><b>Custom Adjustment</b>（自訂調整 ←Excel）· <b>Manual Adjustment</b>（手動調整）。<i>此為定價護欄要監控的「價格組成元素」；兩值皆見於官方範例。</i></td><td>Custom Adjustment</td><td>✅ Administering Pricing — Create Your Own Condition for a Pricing Guideline（範例用 Manual Adjustment）+ Overview（Custom Adjustment 違規範例）</td></tr>
+    <tr><td class="f">Calculation Type</td><td>下拉固定清單</td><td><b>Discount Percent</b>（折扣百分比 ←Excel）· <b>Discount Amount</b>（折扣金額）· <b>Markup Percent</b>（加價百分比）· <b>Markup Amount</b>（加價金額）· <b>Margin</b>（毛利）。</td><td>Discount Percent</td><td>✅ Overview of Oracle Pricing（逐字列出折/加價之 percent/amount 與 margin）</td></tr>
+    <tr><td class="f">Operator</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>Less Than or Equal To</b>（小於等於 ←Excel）· <b>Greater Than or Equal To</b>（大於等於）。<i>系統下拉通常另含 Equal To / Less Than / Greater Than 等比較運算子，但官方頁未把完整集合逐字列齊。</i></td><td>Less Than or Equal To</td><td>⚠️ 僅 ≤ / ≥ 兩值有官方逐字佐證；其餘運算子需 pod 下拉確認</td></tr>
+    <tr><td class="f">Calculation Component</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>List Price</b>（定價 ←Excel）· <b>Net Price</b>（淨價）· <b>Your Price</b>（你的價）。<i>實際下拉為 Price Element 清單，另可含 Base List Price / Margin 等預定義或自建價格元素。</i></td><td>List Price</td><td>⚠️ List Price / Net Price / Your Price 有官方佐證；完整 Price Element 清單依 pod 預定義與自建元素，需下拉確認</td></tr>
+  </table>
+
+  <h3>3-3 ③ Item Level 明細（8 格）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Item Level</td><td>下拉固定清單</td><td><b>All Items</b>（所有品項 ←Excel）· <b>Item</b>（單一品項）。<i>底層 ITEM_LEVEL_CODE 只有 ALL_ITEMS / ITEM 兩值——此處<b>沒有</b> Category 選項（Category 是 Discount List 層級的概念，不在 Pricing Guideline）。</i></td><td>All Items</td><td>✅ Create Your Own Condition（Item / All Items 兩值）+ Overview（ITEM_LEVEL_CODE = ITEM 或 ALL_ITEMS）</td></tr>
+    <tr><td class="f">Line Type</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>Buy</b>（採購/銷售行 ←Excel）。<i>定價情境主要為 Buy；其他 Line Type 值官方未於本任務頁逐字列出。</i></td><td>Buy</td><td>⚠️ 僅 Buy 有官方佐證；是否另有其他值需 pod 下拉確認</td></tr>
+    <tr><td class="f">Applies To</td><td>下拉固定清單</td><td><b>Price</b>（價格 ←Excel）· <b>Return</b>（退貨）· <b>Shipping</b>（運費）。<i>對應 lookup <code>ORA_QP_CHARGE_DEF_TYPES</code>。</i></td><td>Price</td><td>✅ REST API charge definition（Applies To = Price / Return / Shipping，lookup ORA_QP_CHARGE_DEF_TYPES）</td></tr>
+    <tr><td class="f">Pricing UOM</td><td>LOV 動態查詢</td><td>依 UOM 主檔；範例 <code>EA</code>（Each）。<i>官方範例顯示 Each；完整可選 UOM 依環境主檔。</i></td><td>EA</td><td>⚠️ 依 UOM 主檔（官方僅示範 Each），完整清單需 pod 確認</td></tr>
+    <tr><td class="f">Price Type</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>All</b>（全部 ←Excel）· <b>Charge Type</b>（依收費類型）。<i>此欄控制底下三欄（Charge Type / Subtype）是否需逐一指定；完整集合官方未全列。</i></td><td>All</td><td>⚠️ All / Charge Type 有官方佐證；完整值需 pod 下拉確認</td></tr>
+    <tr><td class="f">Charge Type</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>Sale</b>（銷售 ←Excel）· <b>Service</b>（服務）· <b>Restocking</b>（重新上架費）…等。<i>對應 lookup <code>ORA_QP_CHARGE_TYPES</code>，為可擴充 lookup，完整值依環境設定。</i></td><td>Sale</td><td>⚠️ Sale / Service / Restocking 有官方佐證；lookup ORA_QP_CHARGE_TYPES 可擴充，完整清單需 pod 確認</td></tr>
+    <tr><td class="f">Charge Subtype</td><td>下拉固定清單</td><td>官方逐字佐證者：<b>Price</b>（價格 ←Excel）· <b>Fee</b>（費用）…等。<i>對應 lookup <code>ORA_QP_CHARGE_SUBTYPES</code>，可擴充。</i></td><td>Price</td><td>⚠️ Price / Fee 有官方佐證；lookup ORA_QP_CHARGE_SUBTYPES 可擴充，完整清單需 pod 確認</td></tr>
+    <tr><td class="f">Access Set</td><td>LOV 動態查詢</td><td>依已建立的 Pricing Access Set 主檔；範例 <code>COMMON</code>（Set Code = Common / Set Name = Common Set）。</td><td>COMMON</td><td>✅ 依主檔 — Create Your Own Condition（範例 Set Code = Common）</td></tr>
+  </table>
+  <div class="note"><b>確認：</b>Excel 的 Item Level = <code>All Items</code>、Applies To = <code>Price</code> 兩格均有官方逐字佐證為合法選項 ✅。Charge Type/Subtype/Price Type/Line Type 的 Excel 值雖見於官方範例，但其「完整 LOV 集合」屬可擴充 lookup，故標 ⚠️ 待下拉核對完整清單。</div>
+
+  <h3>3-4 ④ Charge Guideline Rules（4 格 — 真正的數字門檻）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Constraining Value</td><td>數字</td><td>數值輸入（門檻；搭配 ②的 Operator 與 Calculation Type，例如「Discount Percent ≤ 80」即 ≤ 80%）</td><td>80</td><td>✅ Manage Pricing Guidelines（Constraining Value 為數值，範例 10 / 20 / 80）</td></tr>
+    <tr><td class="f">Violation Type</td><td>下拉固定清單</td><td><b>Warning</b>（警告 ←Excel：提醒但仍可送出）· <b>Error</b>（錯誤：擋下、不可送出）。僅此兩值。</td><td>Warning</td><td>✅ Overview / Create Your Own Condition（display a warning or error）</td></tr>
+    <tr><td class="f">Start Date</td><td>日期選擇</td><td>任意日期（規則生效起日）</td><td>2018-01-01</td><td>✅</td></tr>
+    <tr><td class="f">End Date</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>（空白）</td><td>✅</td></tr>
+  </table>
+  <div class="note"><b>確認：</b>Excel 的 Violation Type = <code>Warning</code> 為兩個合法值之一 ✅；Constraining Value = <code>80</code> 為合法數值 ✅。整層 4 格全部對齊系統合法選項。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️ 彙整）</h2>
+  <p>下列欄位官方文件<b>未逐字列出完整選項集合</b>，需在你的 pod 下拉直接核對。其餘欄位皆已對照官方文件確認 ✅。</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr><td class="f">Operator 完整集合</td><td>官方僅逐字佐證 <b>Less Than or Equal To</b> 與 <b>Greater Than or Equal To</b>；是否另含 Equal To / Less Than / Greater Than 等未逐字列出。Excel 用 ≤，屬已佐證值。</td><td>Manage Guidelines → Charge Guideline Components → 點 Operator 下拉，逐一記下所有值</td></tr>
+    <tr><td class="f">Calculation Component 完整集合</td><td>List Price / Net Price / Your Price 有官方佐證；實際下拉為 Price Element 清單，含預定義（如 Base List Price / Margin）與自建元素，因環境而異。</td><td>同上行 → 點 Calculation Component 下拉，比對你的 Price Element 清單</td></tr>
+    <tr><td class="f">Line Type 完整集合</td><td>官方任務頁僅見 <b>Buy</b>；是否另有其他值未逐字列出。</td><td>Item Level 明細 → 點 Line Type 下拉確認</td></tr>
+    <tr><td class="f">Pricing UOM</td><td>LOV，依 UOM 主檔；官方僅示範 Each。</td><td>點 Pricing UOM LOV，依環境主檔取值</td></tr>
+    <tr><td class="f">Price Type 完整集合</td><td>官方逐字見 <b>All</b> 與 <b>Charge Type</b>；完整集合未全列。</td><td>點 Price Type 下拉確認全部值</td></tr>
+    <tr><td class="f">Charge Type 完整集合</td><td>官方逐字見 Sale / Service / Restocking…；lookup <code>ORA_QP_CHARGE_TYPES</code> 可擴充，依環境設定。</td><td>Setup and Maintenance → Manage Standard Lookups → 查 ORA_QP_CHARGE_TYPES，或點下拉</td></tr>
+    <tr><td class="f">Charge Subtype 完整集合</td><td>官方逐字見 Price / Fee…；lookup <code>ORA_QP_CHARGE_SUBTYPES</code> 可擴充。</td><td>查 ORA_QP_CHARGE_SUBTYPES，或點下拉</td></tr>
+  </table>
+  <div class="note"><b>整體確認結論：</b>四層共 <b>22 個欄位</b>。Excel 每一個有填值的儲存格，其值都對應到系統合法選項。需下拉核對「完整選項集合」的有 <b>7 項</b>（上表），其餘皆已對照官方文件確認 ✅。最關鍵的三個固定 enum — <b>Component（Custom Adjustment）/ Calculation Type（Discount Percent…）/ Violation Type（Warning / Error）</b> — 已全數官方確認。</div>
+
+  <footer>
+    來源：① 你的 <code>OM_036_Configuration_Workbook_PRECONFIG.xlsx</code> 之 <code>Pricing Guidelines</code> 分頁；
+    ② Oracle 官方《Administering Pricing》—
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faupr/create-your-own-condition-for-a-pricing-guideline.html">Create Your Own Condition for a Pricing Guideline</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/overview-of-oracle-fusion-pricing.html">Overview of Oracle Pricing</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faupr/manage-pricing-guidelines.html">Manage Pricing Guidelines</a>；
+    ③ Oracle 官方《REST API for Oracle Fusion Cloud SCM》—
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/fasrp/op-chargedefinitionslov-pricingchargedefinitionid-get.html">Get one pricing charge definition</a>（lookup ORA_QP_CHARGE_DEF_TYPES / ORA_QP_CHARGE_TYPES / ORA_QP_CHARGE_SUBTYPES）。
+    技術名詞保留英文，解釋為繁體中文。供 OM / Pricing 設定與 1Z0 認證學習參考。
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM 配置工作簿 — 連動關係與系統指向說明</title>
+<style>
+  :root{--oracle:#c74634;--dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--card:#fff;--accent:#2b6cb0;--code:#0b5394;--gen:#e7f0fb;--pri:#fdeee2;--gop:#eaf6ee;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:36px 38px 28px;border-radius:0 0 16px 16px;margin:0 -22px 24px}
+  .hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:3px 0;color:#ffe2dc;font-size:14px;max-width:840px}
+  h2{font-size:21px;color:var(--dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:10px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:13px;min-width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0 6px}
+  h3{font-size:16px;color:var(--ink);margin:22px 0 6px;padding-left:11px;border-left:4px solid var(--oracle)}
+  .lead{font-size:15px}
+  .flow{background:#fff;border:1px solid #cfe0f2;border-radius:10px;padding:14px 18px;font-family:Consolas,monospace;font-size:12.5px;color:#26527d;margin:12px 0;line-height:2}
+  table{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:8px 10px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12px}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:8px;padding:11px 15px;font-size:13px;margin:12px 0}.note b{color:#8a5b00}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:8px;padding:11px 15px;font-size:13px;margin:12px 0}.analogy b{color:#2f6b2f}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12px;color:var(--code)}
+  .lk{font-weight:700}.l-cross{color:#c0392b}.l-master{color:#9c4a00}.l-self{color:#5b6770}
+  .grp{display:inline-block;font-size:11px;padding:1px 8px;border-radius:10px;border:1px solid rgba(0,0,0,.1)}
+  .g1{background:var(--gen);color:#26527d}.g2{background:var(--pri);color:#9c4a00}.g3{background:var(--gop);color:#2f6b2f}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 20px;margin:0 0 8px}
+  .toc a{color:var(--accent);text-decoration:none}.toc ol{margin:6px 0;padding-left:20px;columns:2}.toc li{margin:3px 0}
+  footer{margin-top:42px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>OM 配置工作簿 — 連動關係與系統指向說明</h1>
+    <p>每一格「指向系統什麼物件、關聯到哪張表、為什麼必須這樣填、不這樣會怎樣」。看懂連動，就懂整本工作簿不是 17 張孤立的表，而是一張互相牽引的網。範例公司 FORESIGHT GROUP。</p>
+  </div>
+
+  <h3 style="border-left-color:#888">怎麼讀 · 連動強度圖例</h3>
+  <table>
+    <tr><th>標記</th><th>意思</th></tr>
+    <tr><td><span class="lk l-cross">🔗 跨表連動</span></td><td>這格的值<b>指向另一張設定表</b>建立的東西，或<b>開啟/影響另一張表</b>的運作。填錯/沒填會讓另一張表失效。</td></tr>
+    <tr><td><span class="lk l-master">🧩 需先有主檔</span></td><td>這格從<b>主檔資料</b>(BU/LE/組織/客戶/品項/供應商/使用者)搜尋選取。那筆資料要<b>先存在</b>才選得到。</td></tr>
+    <tr><td><span class="lk l-self">⚙️ 純設定值</span></td><td>自己決定的開關/數字/文字，<b>不牽動其他表</b>。</td></tr>
+  </table>
+
+  <!-- 全局地圖 -->
+  <h2><span class="num">圖</span>全局連動地圖（誰指向誰、為什麼）</h2>
+  <p class="lead">整本的連動分四層，由下往上是「地基 → 通用 → 定價 → 承諾」。箭頭＝「指向/依賴」方向。</p>
+  <div class="flow">
+【底座】企業結構主檔：BU / Legal Entity / Inventory Org / 品項 / 客戶 / 供應商 / 使用者<br>
+　　　↑ 幾乎每張表都從這裡「搜尋選取」(🧩)<br>
+<br>
+【通用】③ OM 參數(地基) ──Start Approval=Yes──▶ ④ 訂單核准(被開啟)<br>
+　　　　③ Item Validation Org ──▶ 指向 Inventory Org　│　③ Coverage Start Date ──▶ ⑨ 保固<br>
+　　　　② 代運 ──▶ 需 ⑯ Buy 來源 + ③ Preparer<br>
+<br>
+【定價鏈】⑥ 客戶檔 ──屬性──▶ ⑦ 分群 ──┐<br>
+　　　　　⑧價目表 ⑨保固 ⑩折扣 ⑪護欄 ──綁定──▶ ⑫ 策略 ──┤<br>
+　　　　　　　　　　　　　　　　　　　　　　　　　　　▼<br>
+　　　　　　　　　　　　　　　　　⑬ 策略指派(⑦分群 × ⑫策略 收斂) ◀── 定價鏈終點<br>
+　　　　　③/⑤ Pricing 參數 ◀──必須一致──▶ 彼此<br>
+<br>
+【承諾鏈 GOP】⑯ 來源規則 ──放進──▶ ⑰ 指派集 ──設成──▶ ① Profile MSP_DEFAULT_ASSIGNMENT_SET<br>
+　　　　　　　　　　　　　　　　　　　　　　　　▼<br>
+　　　　　　　　⑭ 收集規劃資料(引擎有料) ──▶ ⑮ ATP 規則(指派到 Inventory Org) ──▶ 開始承諾交期<br>
+　　　　　　　　① MSC ──▶ Catalog(供 ⑰ 用類別指派)　│　① RCS ──▶ UOM Class(供 ⑨ 保固期間)
+  </div>
+  <div class="analogy"><b>一句話：</b>填表順序之所以「先建被指向的東西，再回來綁」，就是因為這張網——下游(⑰、⑫、④)要先存在，上游的指標(①MSP、⑬、③開關)才指得到。</div>
+
+  <div class="toc"><b>逐表連動說明</b>
+    <ol>
+      <li><a href="#s1">① Profile Options</a></li>
+      <li><a href="#s2">② Drop Ship</a></li>
+      <li><a href="#s3">③ OM Parameters</a></li>
+      <li><a href="#s4">④ Sales Order Approval</a></li>
+      <li><a href="#s5">⑤ Pricing Parameters</a></li>
+      <li><a href="#s6">⑥ Customer Pricing Profile</a></li>
+      <li><a href="#s7">⑦ Pricing Segment</a></li>
+      <li><a href="#s8">⑧ Price Lists</a></li>
+      <li><a href="#s9">⑨ Coverage Items</a></li>
+      <li><a href="#s10">⑩ Discount List</a></li>
+      <li><a href="#s11">⑪ Pricing Guidelines</a></li>
+      <li><a href="#s12">⑫ Pricing Strategies</a></li>
+      <li><a href="#s13">⑬ Strategy Assignment</a></li>
+      <li><a href="#s14">⑭ Collect Reference Data</a></li>
+      <li><a href="#s15">⑮ ATP Rules</a></li>
+      <li><a href="#s16">⑯ Sourcing Rules</a></li>
+      <li><a href="#s17">⑰ Sourcing Assignment Set</a></li>
+    </ol>
+  </div>
+
+  <!-- ① -->
+  <h2 id="s1"><span class="num">①</span>Profile Options <span class="grp g1">通用</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼這樣填 / 連動理由</th></tr>
+    <tr><td class="f">Profile Display Code</td><td><span class="lk l-self">⚙️ 內建</span></td><td>Oracle 原廠固定碼，用搜尋找出。不指向你的資料，是「要設哪顆旋鈕」的識別。</td></tr>
+    <tr><td class="f">Profile Level = Site</td><td><span class="lk l-self">⚙️ 純設定值</span></td><td>影響範圍。FORESIGHT 全公司一致 → Site。不牽動其他表。</td></tr>
+    <tr><td class="f">Value · MSP_DEFAULT_ASSIGNMENT_SET</td><td><span class="lk l-cross">🔗 → ⑰</span></td><td><b>指向 ⑰ 的 Sourcing Assignment Set</b>。GOP 做 ATP 承諾/供應分配時用它決定去哪找貨。<b>連動理由：</b>⑰ 沒先建好，這裡的 LOV 搜不到、GOP 找不到供應來源 → 交期承諾失敗。</td></tr>
+    <tr><td class="f">Value · MSC_SRC_ASSIGNMENT_CATALOG</td><td><span class="lk l-cross">🔗 → ⑰(類別)</span></td><td><b>指向一本 Catalog</b>。當 ⑰ 用「品項類別」層級指派來源時，靠這本型錄認得類別。<b>連動理由：</b>沒設，⑰ 的 Category 層級指派無法運作。</td></tr>
+    <tr><td class="f">Value · RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</td><td><span class="lk l-cross">🔗 → ⑨</span></td><td><b>指向一個 UOM Class(Time)</b>。⑨ 保固/服務的「期間」(12 個月)用它表達。<b>連動理由：</b>有賣保固才需要；沒設保固期間單位無法計。</td></tr>
+  </table>
+
+  <!-- ② -->
+  <h2 id="s2"><span class="num">②</span>Drop Ship Financial Flows <span class="grp g1">通用</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Supplier Ownership Change Event</td><td><span class="lk l-self">⚙️</span></td><td>所有權轉移時點(ASN/AP Invoice Match)，影響財務入帳時機。純設定。</td></tr>
+    <tr><td class="f">Qualifier · Supplier</td><td><span class="lk l-master">🧩 供應商主檔</span></td><td>指定哪個供應商走代運。<b>連動理由：</b>該供應商(FG_Supplier_SZ)要先建主檔，且通常同一供應商也出現在 ⑯ 的 Buy DS 來源規則。</td></tr>
+    <tr><td class="f">Selling BU / Selling LE</td><td><span class="lk l-master">🧩 企業結構</span></td><td>對客戶開單/開發票的 BU 與法人，從企業結構主檔選。</td></tr>
+    <tr><td class="f">Receiving Trade Organization</td><td><span class="lk l-master">🧩 Inventory Org</span></td><td>向供應商下單做帳的庫存組織(TPE1)。<b>連動理由：</b>同一組織也用在 ③ Item Validation、⑮ ATP、⑯/⑰ 來源指派——全公司的「組織」是共用主檔。</td></tr>
+    <tr><td class="f">Requisition BU</td><td><span class="lk l-cross">🔗 → ③</span></td><td>發採購申請的 BU。<b>連動理由：</b>代運自動產生的採購申請會掛在 ③ 的 <code>Preparer for Procurement</code> 名下，兩者要搭配。</td></tr>
+  </table>
+
+  <!-- ③ -->
+  <h2 id="s3"><span class="num">③</span>Order Management Parameters <span class="grp g1">通用</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Item Validation Organization</td><td><span class="lk l-master">🧩 Inventory Org</span></td><td>指向項目主檔組織(FG_IMO)。<b>連動理由：</b>訂單行品項對著它驗證；與 ⑤ Pricing 的同名參數必須一致，否則定價/驗證對不上。</td></tr>
+    <tr><td class="f">Preparer for Procurement</td><td><span class="lk l-cross">🔗 → ②⑯</span></td><td>採購代理人。<b>連動理由：</b>只有導入 ② 代運 或 B2B(⑯ Buy)會自動產生採購申請時才需要——沒這兩種流程可不填。</td></tr>
+    <tr><td class="f">Start Approval Process = Yes</td><td><span class="lk l-cross">🔗 → ④(開啟)</span></td><td><b>這是 ④ 訂單核准的總開關</b>。<b>連動理由：</b>設 No，④ 寫的規則永遠不會被觸發；要核准就必須 Yes。</td></tr>
+    <tr><td class="f">Coverage Start Date</td><td><span class="lk l-cross">🔗 → ⑨</span></td><td>保固服務起算日(出貨/交貨)。<b>連動理由：</b>對應 ⑨ 賣的 Coverage 品項；沒賣保固則無意義。</td></tr>
+    <tr><td class="f">Credit Check Failure / Activate Credit Check</td><td><span class="lk l-self">⚙️ + 信用模組</span></td><td>信用檢查行為。連動 Credit Management 設定(本工作簿外)；純行為開關。</td></tr>
+    <tr><td class="f">Default Price Periodicity UOM Class</td><td><span class="lk l-cross">🔗 ↔ ⑤</span></td><td>週期計費 UOM。<b>連動理由：</b>與 ⑤ Pricing Parameters 的 Pricing 區須一致(同一套定價基礎)。</td></tr>
+    <tr><td class="f">Product Catalogs</td><td><span class="lk l-cross">🔗 ↔ ⑤/⑪</span></td><td>品類定價/成本用的型錄。<b>連動理由：</b>與 ⑤ 一致；⑪ 護欄、品類定價都靠同一型錄。⚠️ 別誤填 Time。</td></tr>
+  </table>
+
+  <!-- ④ -->
+  <h2 id="s4"><span class="num">④</span>Sales Order Approval <span class="grp g1">通用</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">(前置) 整張規則</td><td><span class="lk l-cross">🔗 ← ③</span></td><td><b>依賴 ③ Start Approval=Yes</b> 才會被觸發。這是整張表的連動命脈。</td></tr>
+    <tr><td class="f">Condition Attribute</td><td><span class="lk l-cross">🔗 訂單資料</span></td><td>用訂單的欄位(Order Total Amount/Customer/Item…)判斷。<b>連動理由：</b>這些屬性來自實際銷售訂單，條件才有東西可比。</td></tr>
+    <tr><td class="f">Value (Primary = Yes)</td><td><span class="lk l-self">⚙️ 防呆</span></td><td>金額條件必加，否則對每種金額類型重複發核准。設定層防呆，無跨表。</td></tr>
+    <tr><td class="f">User Name (核准者)</td><td><span class="lk l-master">🧩 使用者主檔</span></td><td>指向 Worker/User(#FG_MGR01)。<b>連動理由：</b>該人要存在且有核准權限，否則訂單卡住無人可簽。</td></tr>
+    <tr><td class="f">Action = Assign to job level/group/hierarchy</td><td><span class="lk l-master">🧩 HCM/群組</span></td><td>若不是指定人，指向 Job Level/Approval Group/主管階層——這些要先在 HCM/設定建好。</td></tr>
+  </table>
+
+  <!-- ⑤ -->
+  <h2 id="s5"><span class="num">⑤</span>Pricing Parameters <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Parameter Name</td><td><span class="lk l-self">⚙️ 內建</span></td><td>Oracle 內建固定參數清單，只填值。</td></tr>
+    <tr><td class="f">Item Validation Organization / Product Catalogs / Default Price Periodicity</td><td><span class="lk l-cross">🔗 ↔ ③</span></td><td><b>與 ③ OM 參數的對應值必須一致</b>。<b>連動理由：</b>OM 與 Pricing 是兩個引擎共用同一組基礎(同組織、同型錄、同 UOM)，不一致會算錯。</td></tr>
+  </table>
+
+  <!-- ⑥ -->
+  <h2 id="s6"><span class="num">⑥</span>Customer Pricing Profile <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Customer Name</td><td><span class="lk l-master">🧩 客戶主檔</span></td><td>選要分群的客戶。客戶要先存在。</td></tr>
+    <tr><td class="f">Revenue/Cost/Value/Rating/Size 五維度</td><td><span class="lk l-cross">🔗 → ⑦</span></td><td>給客戶貼的屬性標籤。<b>連動理由：</b>⑦ Pricing Segment 用<b>完全相同的維度組合</b>把客戶歸群——這裡貼的標籤要和 ⑦ 的條件對得起來，否則客戶分不進任何群。</td></tr>
+  </table>
+
+  <!-- ⑦ -->
+  <h2 id="s7"><span class="num">⑦</span>Pricing Segment <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">五維度條件</td><td><span class="lk l-cross">🔗 ← ⑥</span></td><td>對應 ⑥ 客戶貼的標籤。<b>連動理由：</b>系統拿客戶的 ⑥ 屬性比對這裡的條件，符合就歸入下面的 Segment。</td></tr>
+    <tr><td class="f">Pricing Segment(名稱)</td><td><span class="lk l-cross">🔗 → ⑬</span></td><td>定義出來的區隔名(FG Key Account Group)。<b>連動理由：</b>⑬ Strategy Assignment 用這個區隔名把策略掛上去——名稱必須一字不差對得上。</td></tr>
+    <tr><td class="f">Precedence</td><td><span class="lk l-self">⚙️</span></td><td>多區隔符合時的優先序。純數字。</td></tr>
+  </table>
+
+  <!-- ⑧ -->
+  <h2 id="s8"><span class="num">⑧</span>Price Lists <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Type = Segment Price List</td><td><span class="lk l-cross">🔗 → ⑫⑬</span></td><td>選 Segment 型，代表<b>不直接綁客戶</b>，而是透過 ⑫ 策略 → ⑬ 依 Segment 套用。<b>連動理由：</b>這個 Type 決定了它要靠定價鏈(⑫⑬)才會生效。</td></tr>
+    <tr><td class="f">Business Unit / Currency</td><td><span class="lk l-master">🧩 企業結構</span></td><td>FG_TW_BU1 / TWD。要與 ⑫ 策略的 BU/幣別一致。</td></tr>
+    <tr><td class="f">Item</td><td><span class="lk l-master">🧩 品項主檔</span></td><td>逐品項定價。品項要先在品項主檔(同 ③ 驗證組織)存在。</td></tr>
+    <tr><td class="f">Base Price / Status=Approved</td><td><span class="lk l-self">⚙️</span></td><td>價格與狀態。Status 須 Approved 才生效(自身狀態，非跨表)。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ⑫</span></td><td><b>連動理由：</b>建好後要被 ⑫ 策略「綁定」才會被使用。</td></tr>
+  </table>
+
+  <!-- ⑨ -->
+  <h2 id="s9"><span class="num">⑨</span>Coverage Items <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Price List(掛在哪張)</td><td><span class="lk l-cross">🔗 → ⑧</span></td><td>保固掛在 ⑧ 的同一張價目表。連動理由：共用價目表身分。</td></tr>
+    <tr><td class="f">Calculation Method = Coverage Item Price %</td><td><span class="lk l-cross">🔗 被保品項</span></td><td>保固價＝被保商品售價的百分比。<b>連動理由：</b>連動到 ⑧ 被保品項的 Base Price(售價變，保固價跟著變)。</td></tr>
+    <tr><td class="f">Coverage UOM = Months</td><td><span class="lk l-cross">🔗 ← ①RCS / ③</span></td><td>期間單位。<b>連動理由：</b>靠 ① RCS profile 設的 UOM Class(Time)才認得「月」；服務起算日由 ③ Coverage Start Date 決定。</td></tr>
+  </table>
+
+  <!-- ⑩ -->
+  <h2 id="s10"><span class="num">⑩</span>Discount List <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Item Level / Name</td><td><span class="lk l-master">🧩 品項主檔</span></td><td>折扣套用到哪個品項/類別。品項要存在。</td></tr>
+    <tr><td class="f">Tier 區間與折扣</td><td><span class="lk l-self">⚙️</span></td><td>階梯量價數字。純設定。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ⑫</span></td><td><b>連動理由：</b>建好後被 ⑫ 策略綁定才會在計價時套用。</td></tr>
+  </table>
+
+  <!-- ⑪ -->
+  <h2 id="s11"><span class="num">⑪</span>Pricing Guidelines <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Constraining Value=70 / Violation=Warning</td><td><span class="lk l-cross">🔗 ↔ ⑧</span></td><td>折扣上限護欄。<b>連動理由：</b>管控的是業務在 ⑧ 設 <code>Allow Manual Adjustment=Yes</code> 後的改價幅度——⑧ 開放改價、⑪ 設上限，兩者搭配。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ⑫</span></td><td><b>連動理由：</b>建好後被 ⑫ 策略綁定才生效。</td></tr>
+  </table>
+
+  <!-- ⑫ -->
+  <h2 id="s12"><span class="num">⑫</span>Pricing Strategies <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">綁定 Price List/Discount/Guidelines/Cost/Shipping</td><td><span class="lk l-cross">🔗 ← ⑧⑨⑩⑪</span></td><td><b>策略是把各清單綁成一套的中樞</b>。<b>連動理由：</b>這些清單(⑧⑨⑩⑪)要先建好才綁得進來；計價時：價目表取價→折扣→護欄→運費。</td></tr>
+    <tr><td class="f">Business Unit / Currency</td><td><span class="lk l-master">🧩</span></td><td>須與 ⑧ 一致。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ⑬</span></td><td><b>連動理由：</b>策略要被 ⑬ 指派給交易情境才會真正套用。</td></tr>
+  </table>
+
+  <!-- ⑬ -->
+  <h2 id="s13"><span class="num">⑬</span>Pricing Strategy Assignment <span class="grp g2">定價</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Pricing Segment</td><td><span class="lk l-cross">🔗 ← ⑦</span></td><td>指向 ⑦ 建的區隔。</td></tr>
+    <tr><td class="f">Pricing Strategy</td><td><span class="lk l-cross">🔗 ← ⑫</span></td><td>指向 ⑫ 建的策略。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 定價鏈終點</span></td><td><b>連動理由：</b>這是「客戶 →⑥→⑦ 區隔 ×⑫ 策略」收斂之處。少了它，前面 ⑤–⑫ 全部不會被套用——所以是定價鏈最後且關鍵的一環。</td></tr>
+  </table>
+
+  <!-- ⑭ -->
+  <h2 id="s14"><span class="num">⑭</span>Collect Reference Data <span class="grp g3">GOP</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Reference Data / Collection Type</td><td><span class="lk l-cross">🔗 → ⑮⑯⑰</span></td><td>把組織/品項/供應鏈資料收進規劃庫。<b>連動理由：</b>⑮ ATP 與 ⑯⑰ 來源要算，引擎得先有資料。所以順序上 ⑯⑰ 建好後要跑 ⑭，⑮ 才有料。</td></tr>
+    <tr><td class="f">Source System=OPS / Run</td><td><span class="lk l-self">⚙️ 排程</span></td><td>來源與排程。資料變動要重跑。</td></tr>
+  </table>
+
+  <!-- ⑮ -->
+  <h2 id="s15"><span class="num">⑮</span>ATP Rules <span class="grp g3">GOP</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Organization (指派)</td><td><span class="lk l-master">🧩 Inventory Org</span></td><td>規則指派給哪個倉(TPE1/TXG1)。同一組織主檔。</td></tr>
+    <tr><td class="f">Promising Mode / Supply Types</td><td><span class="lk l-cross">🔗 ← ⑭ + ⑰</span></td><td>承諾邏輯與納入的供應來源。<b>連動理由：</b>要靠 ⑭ 收進來的資料算可用量，並依 ⑰ 指派集找供應鏈——三者(⑭⑮⑰)合起來才完成承諾。</td></tr>
+    <tr><td class="f">Time Fence 天數</td><td><span class="lk l-self">⚙️</span></td><td>純數字(30 天)。</td></tr>
+  </table>
+
+  <!-- ⑯ -->
+  <h2 id="s16"><span class="num">⑯</span>Sourcing Rules <span class="grp g3">GOP</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Source Type (Transfer/Buy/Make)</td><td><span class="lk l-cross">🔗 ↔ ②</span></td><td>去哪找貨。<b>連動理由：</b>Buy DS 規則對應 ② 代運的供應商；B2B/一般出貨也各對一種履約模式。</td></tr>
+    <tr><td class="f">Organization / Supplier</td><td><span class="lk l-master">🧩 主檔</span></td><td>來源組織/供應商，要先存在。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ⑰</span></td><td><b>連動理由：</b>規則本身不生效，要被 ⑰ 指派集「指派到組織/類別/品項」才會被 GOP 採用。</td></tr>
+  </table>
+
+  <!-- ⑰ -->
+  <h2 id="s17"><span class="num">⑰</span>Sourcing Assignment Set <span class="grp g3">GOP</span></h2>
+  <table>
+    <tr><th>欄位</th><th>連動</th><th>指向什麼 / 為什麼 / 連動理由</th></tr>
+    <tr><td class="f">Sourcing Rule</td><td><span class="lk l-cross">🔗 ← ⑯</span></td><td>指向 ⑯ 建的規則。⑯ 要先存在。</td></tr>
+    <tr><td class="f">Assignment Level (Item/Category/Org)</td><td><span class="lk l-cross">🔗 ← ①MSC(類別)</span></td><td>指派層級。<b>連動理由：</b>用 Category 層級時要靠 ① MSC profile 指的 Catalog 認得類別；越具體越優先。</td></tr>
+    <tr><td class="f">(整張表)</td><td><span class="lk l-cross">🔗 → ①MSP</span></td><td><b>連動理由：</b>★建好後要回到 ① 設成 <code>MSP_DEFAULT_ASSIGNMENT_SET</code> 的值，GOP 才會採用——這條就是 GOP 鏈的閉環。</td></tr>
+  </table>
+
+  <h2><span class="num">★</span>最關鍵的 5 條連動（記這些就夠）</h2>
+  <table>
+    <tr><th>連動</th><th>為什麼重要</th></tr>
+    <tr><td>③ Start Approval=Yes → ④ 核准</td><td>開關沒開，核准規則永不觸發</td></tr>
+    <tr><td>⑥ 客戶屬性 → ⑦ 分群 → ⑬ 指派 → 套 ⑫ 策略(綁 ⑧⑩⑪)</td><td>定價鏈，斷一節價格就算不出來</td></tr>
+    <tr><td>⑯ 來源 → ⑰ 指派集 → ① MSP → ⑭ 收資料 → ⑮ ATP</td><td>GOP 鏈，順序錯交期承諾失敗</td></tr>
+    <tr><td>③ ↔ ⑤ Pricing 參數一致</td><td>OM 與 Pricing 共用基礎，不一致算錯</td></tr>
+    <tr><td>① RCS → ⑨ 保固期間；① MSC → ⑰ 類別指派</td><td>保固與類別來源各靠一個 profile 指向</td></tr>
+  </table>
+
+  <footer>連動關係依原始工作簿欄位與官方文件的設定依賴整理；值用 FORESIGHT GROUP 範例。搭配:三群組標註圖、逐欄選項頁、native 對照 xlsx。部分連動依 Fusion 版本/pod 而異，以系統實際為準。</footer>
+</div>
+</body>
+</html>

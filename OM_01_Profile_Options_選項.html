@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile Option 設定檔選項 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Profile Option · 設定檔選項</h1>
+    <p>OM 配置工作簿分頁 #01 — 逐欄完整選項確認（每一個控制項的真實 Fusion 選項 + 官方文件對照）</p>
+    <p>視窗：<b>Manage Administrator Profile Values</b>（管理管理員設定檔值）</p>
+    <div class="meta">
+      <span>分頁 #01 Profile Option</span>
+      <span>Pre Populated · 系統預建三個 profile</span>
+      <span>核心控制項：Profile Display Code / Profile Level / Profile Value</span>
+    </div>
+  </div>
+
+  <div class="nav-path">
+    Navigation：Setup and Maintenance &gt; Search for the task &gt; <b>Manage Administrator Profile Values</b>
+  </div>
+
+  <!-- ===================== §1 ===================== -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑰ 指派集（MSP）、Catalog（MSC）、⑨ 保固期間的 UOM（RCS）<br><b>被指向 / 依賴 ←：</b>依賴：⑰／Catalog／UOM Class 需先存在<br><b>關鍵連動理由：</b>三個 Value 是「指路標」，被指向的東西（尤其 ⑰）要先建好才搜得到 → 這張通常最後填。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">Profile Option（設定檔選項）是 Oracle 全系統的<b>中央開關面板</b>：每一個 profile 是一個 Oracle 原廠就定義好的「設定鍵」，你只負責替它<b>填值</b>，不負責建鍵。</p>
+  <div class="analogy"><b>類比：</b>想像一台機器有一排<b>原廠刻好標籤的旋鈕</b>（＝Profile Display Code，固定不可改）。你能做的只有兩件事：① 決定這顆旋鈕<b>影響範圍</b>（＝Profile Level：整站 / 產品 / 單一使用者）；② 把旋鈕<b>轉到某個刻度</b>（＝Profile Value，依該旋鈕型態從清單選）。你不能自己加旋鈕。</div>
+  <p>這張分頁鎖定三個 Order Management / Order Promising 相關的內建 profile：把「預設指派集」「採購來源 catalog」「服務工期 UOM 類別」三顆全域旋鈕設好，後續 ATP 可用量檢查、來源指派、訂閱/服務工期才能運作。三者全部設在 <code>Site</code> 層（全站預設）。</p>
+
+  <h3>1-1 三個內建開關各是什麼？它們「指向的功能」是什麼？</h3>
+  <p>這三顆旋鈕本身不做事——它們是<b>指路標</b>，各自指向一個下游功能。看懂「指向誰」才知道為什麼要設、要先準備什麼。</p>
+  <table>
+    <tr><th>Profile Code（模組）</th><th>這顆開關控制什麼</th><th>它指向／啟用的功能（白話講清楚）</th><th>何時需要</th></tr>
+    <tr>
+      <td class="f">MSP_DEFAULT_ASSIGNMENT_SET<br>（Global Order Promising）</td>
+      <td>設定 GOP 預設用<b>哪一套 Sourcing Assignment Set</b></td>
+      <td><b>指向「Sourcing Assignment Set」</b>（第 ⑰ 張表建的東西）。那是一份「把 Sourcing Rules 指派到 <b>組織／品項類別／品項</b>」的集合。GOP 在做<b>交期承諾（ATP 可用量檢查）</b>與<b>供應分配（supply allocation）</b>時，就靠它決定<b>每個品項該去哪條供應鏈找貨</b>——自製（Make）／向供應商買（Buy）／內部倉轉撥（Transfer）。沒設 → 系統不知道去哪找貨，交期承諾不出來。</td>
+      <td>用 GOP 自動承諾/找貨</td>
+    </tr>
+    <tr>
+      <td class="f">MSC_SRC_ASSIGNMENT_CATALOG<br>（Planning Common）</td>
+      <td>設定來源指派用<b>哪一本 Catalog</b> 來認得「品項類別」</td>
+      <td><b>指向「Catalog（產品型錄／分類樹）」</b>。型錄是一棵把品項歸類的樹（例：把多個品項歸到『攝影機』『感測器』類）。當你想<b>用「類別」一次指派一整批品項的來源</b>（而不是逐品項設），系統要靠這本型錄才認得這些類別。<b>留空</b> → 類別不會出現在指派階層，你只能逐品項／逐組織指派。</td>
+      <td>在 ⑰ 用 Category 層級指派時</td>
+    </tr>
+    <tr>
+      <td class="f">RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS<br>（SCM Common · UOM）</td>
+      <td>設定「服務工期」預設用<b>哪個 UOM Class</b></td>
+      <td><b>指向「UOM Class（計量單位類別）」</b>。UOM Class 是「同性質單位的群組」——例如 <code>Time</code> 類別底下含 秒/分/時/日/週/月/年。當有<b>保固／服務合約／訂閱</b>要表達「期間」（保固 12 個月、訂閱 1 年），系統用這個類別來認得與換算這些時間單位。通常設 <code>Time</code>。</td>
+      <td>有賣保固/服務/訂閱（Coverage ⑨）</td>
+    </tr>
+  </table>
+  <div class="analogy"><b>一句話串起來：</b>三顆旋鈕是<b>指路標</b>，分別指向 ⑰ <b>指派集</b>（去哪找貨）、一本 <b>Catalog</b>（怎麼用類別分貨）、一個 <b>UOM Class</b>（怎麼算服務期間）。所以填它們之前，<b>被指向的東西要先存在</b>（尤其 ⑰ 要先建好）。字首是 Oracle 內部模組碼：<b>MSP</b>=Global Order Promising、<b>MSC</b>=Supply Chain Planning、<b>RCS</b>=SCM Common。</div>
+
+  <!-- ===================== §2 ===================== -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+
+  <h3>2-1 ① Profile Options 區（三個內建 profile 的識別資料）</h3>
+  <table>
+    <tr><th>Profile Display Code</th><th>Profile Display Name</th><th>Application</th><th>Module</th><th>Start Date</th><th>Description</th></tr>
+    <tr><td class="f">MSC_SRC_ASSIGNMENT_CATALOG</td><td>Catalog for Sourcing Assignments</td><td>Planning Common</td><td>Public Entities</td><td>2016-03-16</td><td>Catalog to be used when defining sourcing assignment sets</td></tr>
+    <tr><td class="f">MSP_DEFAULT_ASSIGNMENT_SET</td><td>Order Promising Sourcing Assignment Set</td><td>Global Order Promising</td><td>Order Promising</td><td>1980-01-01</td><td>Sourcing assignment set to be used by ATP check availability and supply allocation features</td></tr>
+    <tr><td class="f">RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</td><td>SCM Common : Default Service Duration Class</td><td>Supply Chain Management</td><td>UOM</td><td>2014-09-15</td><td>Specify the default UOM class for service duration units, and enable other applications to show the units of time assigned with this class</td></tr>
+  </table>
+  <div class="note"><b>注意：</b>這四欄（Code / Name / Application / Module / Start Date / Description）都是 Oracle <b>原廠隨 profile 一起帶出的固定中繼資料</b>，不是你輸入的——你在系統裡搜尋到該 profile 時它們就已存在。Excel 把它們抄下來只是為了識別「要設哪顆旋鈕」。</div>
+
+  <h3>2-2 ② Profile Values 區（你實際要填的值）</h3>
+  <table>
+    <tr><th>對應 Profile（依 Description 對位）</th><th>Profile Level</th><th>Product Name</th><th>User Name</th><th>Profile Value</th></tr>
+    <tr><td>MSC_SRC_ASSIGNMENT_CATALOG（catalog）</td><td>Site</td><td>（空白）</td><td>（空白）</td><td><b>Planning Catalog</b></td></tr>
+    <tr><td>MSP_DEFAULT_ASSIGNMENT_SET（assignment set）</td><td>Site</td><td>（空白）</td><td>（空白）</td><td><b>GlobalOrderPromising</b></td></tr>
+    <tr><td>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS（UOM class）</td><td>Site</td><td>（空白）</td><td>（空白）</td><td><b>Time</b></td></tr>
+  </table>
+  <div class="note"><b>注意：</b>Excel 的 Profile Values 區只列了 Level＝Site 與三個 value（Planning Catalog / GlobalOrderPromising / Time），<b>未標明哪一行對應哪一個 Code</b>。上表的對位是依各 profile 的型態推得：catalog profile → Planning Catalog、assignment set profile → GlobalOrderPromising、UOM class profile → Time。設定時請確認你是在<b>正確的 profile 詳情頁</b>下新增 value。</div>
+
+  <!-- ===================== §3 ===================== -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">把 Excel <code>Profile Option</code> 分頁<b>每一個欄位</b>拿去對實際 Fusion 控制項：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否合法。<b>✅</b>＝官方文件已確認、<b>⚠️</b>＝文件未明列需在你的 pod 下拉確認。</p>
+
+  <h3>3-1 ① Profile Options 區（識別中繼欄位）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Profile Display Code</td>
+      <td>自動帶出（系統內建固定碼）</td>
+      <td><b>不是自訂、不是下拉。</b>這是 Oracle 原廠隨產品 seed 進系統的<b>固定識別碼</b>（如 <code>MSP_DEFAULT_ASSIGNMENT_SET</code>），你<b>無法新增、無法改名</b>。在 Manage Administrator Profile Values 是用「搜尋」找到既有的 profile，不是建立新的。三個值就是 Excel 列的三個 Code。</td>
+      <td>三個內建 code（見 2-1）</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/overview-of-profile-options.html">Overview of Profile Options</a>（profile options 為系統 seed、由 setup user 管理而非建立）</td>
+    </tr>
+    <tr>
+      <td class="f">Profile Display Name</td>
+      <td>自動帶出</td>
+      <td>隨 Code 固定帶出的人類可讀名（如 <code>Order Promising Sourcing Assignment Set</code>），跟著 Code 走，不獨立輸入。</td>
+      <td>三個內建 name（見 2-1）</td>
+      <td>✅ 同上（為 seeded 中繼資料）</td>
+    </tr>
+    <tr>
+      <td class="f">Application</td>
+      <td>自動帶出</td>
+      <td>該 profile 所屬應用，隨 Code 固定（Planning Common / Global Order Promising / Supply Chain Management）。</td>
+      <td>見 2-1</td>
+      <td>✅ 同上</td>
+    </tr>
+    <tr>
+      <td class="f">Module</td>
+      <td>自動帶出</td>
+      <td>該 profile 所屬模組，隨 Code 固定（Public Entities / Order Promising / UOM）。</td>
+      <td>見 2-1</td>
+      <td>✅ 同上</td>
+    </tr>
+    <tr>
+      <td class="f">Start Date</td>
+      <td>日期</td>
+      <td>profile 的生效起日（seeded 帶出，如 1980-01-01 / 2014-09-15 / 2016-03-16）。非你逐欄輸入的下拉。</td>
+      <td>見 2-1</td>
+      <td>✅ 任意日期欄（值由 seed 帶出）</td>
+    </tr>
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期</td>
+      <td>profile 的生效迄日；留空＝永久有效。Excel 三行皆空白。</td>
+      <td>（空白）</td>
+      <td>✅ 任意日期欄；空＝無迄日</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td>
+      <td>自動帶出</td>
+      <td>seeded 說明文字，跟著 Code 固定。</td>
+      <td>見 2-1</td>
+      <td>✅ 同上</td>
+    </tr>
+  </table>
+
+  <h3>3-2 ② Profile Values 區（你實際要填的值）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Profile Level</td>
+      <td>下拉固定清單</td>
+      <td><b>固定 enum，三個值（依優先序由高到低）：</b><br>
+        <b>① User</b>（使用者層）— 只影響目前使用者，優先序最高，蓋過 Product 與 Site。<br>
+        <b>② Product</b>（產品層）— 影響某產品 / 產品家族，優先序高於 Site、低於 User。<br>
+        <b>③ Site</b>（站台層）— 影響整個 implementation 的所有應用，優先序最低，<b>但其他層都沒設時它就是預設值</b>。<br>
+        <i>※ 部分版本文件指出 Product 層已 deprecated（為支援 legacy 值仍可見於清單），新設定請走 Site / User。實務以你 pod 下拉實際出現的值為準。</i></td>
+      <td>三行皆 <b>Site</b></td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/overview-of-profile-options.html">Overview of Profile Options</a>（User / Product / Site 三層 + 優先序）；deprecation 註記見 <a href="https://docs.oracle.com/en/cloud/saas/applications-common/23d/facia/set-profile-option-values.html">Set Profile Option Values</a></td>
+    </tr>
+    <tr>
+      <td class="f">Product Name</td>
+      <td>LOV 動態查詢（僅當 Level＝Product 才需填）</td>
+      <td>依產品主檔查詢；<b>只有 Profile Level 選 Product 時才作用</b>。Excel 三行 Level 皆 Site，故此欄空白＝正確。</td>
+      <td>（空白）</td>
+      <td>✅ Site 層不需此欄；空白為合法</td>
+    </tr>
+    <tr>
+      <td class="f">User Name</td>
+      <td>LOV 動態查詢（僅當 Level＝User 才需填）</td>
+      <td>依使用者主檔查詢有效帳號；<b>只有 Profile Level 選 User 時才作用</b>。Excel 三行 Level 皆 Site，故此欄空白＝正確。</td>
+      <td>（空白）</td>
+      <td>✅ Site 層不需此欄；空白為合法</td>
+    </tr>
+    <tr>
+      <td class="f">Profile Value<br>（對 MSP_DEFAULT_ASSIGNMENT_SET）</td>
+      <td>LOV 動態查詢（查 Assignment Set 主檔）</td>
+      <td><b>依該 profile 型態＝指派集（Assignment Set）名稱的 LOV。</b>可選值＝你環境裡<b>已建立的 sourcing assignment set</b>清單（動態，非固定 enum）。此 profile 指定 ATP / Global Order Promising 預設使用哪個 assignment set。<br><i>範例值：</i> <code>GlobalOrderPromising</code>（須為你環境中真實存在的 assignment set）。</td>
+      <td>GlobalOrderPromising</td>
+      <td>✅ 型態確認：<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/fascp/sourcing-assignment-levels.html">Consider Your Sourcing Hierarchy and Assignment Set Hierarchy</a>（MSP_DEFAULT_ASSIGNMENT_SET 指定 Promising 預設 assignment set）。⚠️ 實際可選清單為動態 LOV，須在 pod 確認 <code>GlobalOrderPromising</code> 確實存在</td>
+    </tr>
+    <tr>
+      <td class="f">Profile Value<br>（對 MSC_SRC_ASSIGNMENT_CATALOG）</td>
+      <td>LOV 動態查詢（查 Catalog 主檔）</td>
+      <td><b>依該 profile 型態＝Catalog 名稱的 LOV。</b>可選值＝環境裡<b>已收集（collected）的 catalog</b>清單（動態）。此 profile 指定定義 sourcing assignment set 時用哪個 catalog 分類品項；<b>留空則 category 不會出現在 assignment 階層</b>。官方典型值為 <i>Planning Catalog</i>。<br><i>範例值：</i> <code>Planning Catalog</code>。</td>
+      <td>Planning Catalog</td>
+      <td>✅ 型態 + 典型值確認：<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25a/faurp/specify-catalogs-for-assignment-sets.html">Specify Catalogs for Assignment Sets</a>（未指定時用 MSC_SRC_ASSIGNMENT_CATALOG，typically Planning Catalog）。⚠️ 實際可選清單為動態 LOV，須在 pod 確認 <code>Planning Catalog</code> 已 collected</td>
+    </tr>
+    <tr>
+      <td class="f">Profile Value<br>（對 RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS）</td>
+      <td>LOV 動態查詢（查 UOM Class 主檔）</td>
+      <td><b>依該 profile 型態＝UOM Class 名稱的 LOV。</b>可選值＝環境裡<b>已定義的 UOM Class</b>清單（動態）。此 profile 指定服務工期（service duration）的預設 UOM 類別，供訂閱 / 服務合約 / 定價驗證收費週期使用，典型設為時間類別。<br><i>範例值：</i> <code>Time</code>（時間 UOM Class）。</td>
+      <td>Time</td>
+      <td>✅ 型態 + 典型值確認：<a href="https://docs.oracle.com/en/cloud/saas/subscription-management/22d/fasim/associate-uom-class-with-duration-profile-options.html">Associate UOM Class with Duration Profile Options</a>（設為 Time UOM Class，訂閱運作必需）。⚠️ 實際可選清單為動態 LOV，須在 pod 確認 <code>Time</code> class 已存在</td>
+    </tr>
+  </table>
+
+  <div class="note"><b>三個 Profile Value 為何都標 LOV 而非「下拉固定清單」：</b>它們不是 Oracle 寫死的 enum，而是<b>查你環境主檔</b>得到的動態清單（assignment set / catalog / UOM class 都是你自己建的資料）。所以「型態與典型值」可由官方文件 ✅ 確認，但「這顆下拉裡到底有哪幾個值」必須在你的 pod 實看 ⚠️。</div>
+
+  <!-- ===================== §4 ===================== -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（所有 ⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>建議驗證方法</th></tr>
+    <tr>
+      <td class="f">MSP_DEFAULT_ASSIGNMENT_SET 的 Profile Value 清單</td>
+      <td>型態＝Assignment Set LOV 已由官方確認 ✅；但「<code>GlobalOrderPromising</code> 這個 assignment set 是否存在於可選清單」屬動態主檔，文件不會列。</td>
+      <td>進該 profile 詳情頁 → Profile Values → New → 點 Profile Value 的 LOV → 確認清單含 <code>GlobalOrderPromising</code></td>
+    </tr>
+    <tr>
+      <td class="f">MSC_SRC_ASSIGNMENT_CATALOG 的 Profile Value 清單</td>
+      <td>型態＝Catalog LOV、典型值 Planning Catalog 已 ✅；但「<code>Planning Catalog</code> 是否已 collected 並出現在 LOV」屬動態。</td>
+      <td>同上路徑，點 LOV 確認清單含 <code>Planning Catalog</code>（若沒有，需先完成 catalog collection）</td>
+    </tr>
+    <tr>
+      <td class="f">RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS 的 Profile Value 清單</td>
+      <td>型態＝UOM Class LOV、典型值 Time 已 ✅；但「<code>Time</code> class 是否已定義並出現在 LOV」屬動態。</td>
+      <td>同上路徑，點 LOV 確認清單含 <code>Time</code> UOM Class</td>
+    </tr>
+    <tr>
+      <td class="f">Profile Level 是否含 Product（deprecation 狀態）</td>
+      <td>核心三值 User / Site 已 ✅；Product 層在部分文件標 deprecated（為 legacy 仍可見）。本案三行皆 Site，不受影響，僅供完整性確認。</td>
+      <td>在 Profile Values 的 Level 下拉直接看實際出現幾個值（確認是否仍列 Product）</td>
+    </tr>
+  </table>
+  <div class="note"><b>整體確認結論：</b>① <b>Profile Display Code</b>（含 Name/Application/Module/Description）為 Oracle 內建固定碼，非自訂、無選項可列——✅ 已說明。② <b>Profile Level</b> 為固定 enum，官方確認三層 User / Product / Site，Excel 用 Site ✅。③ 三個 <b>Profile Value</b> 的型態（Assignment Set / Catalog / UOM Class，皆 LOV）與典型值均 ✅ 對照官方文件；唯「LOV 內實際清單」屬動態主檔，需你在 pod 點開下拉核對（四項 ⚠️）。</div>
+
+  <footer>
+    來源：① 你的 OM 配置工作簿 <code>Profile Option</code> 分頁（dump ground truth）；
+    ② Oracle 官方文件——
+    <a href="https://docs.oracle.com/en/cloud/saas/fusion-service/farhd/overview-of-profile-options.html">Overview of Profile Options</a>（profile 為系統 seed；Profile Level＝User / Product / Site 三層 + 優先序）、
+    <a href="https://docs.oracle.com/en/cloud/saas/applications-common/23d/facia/set-profile-option-values.html">Set Profile Option Values</a>（Product 層 deprecation 註記）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/fascp/sourcing-assignment-levels.html">Consider Your Sourcing Hierarchy and Assignment Set Hierarchy</a>（MSP_DEFAULT_ASSIGNMENT_SET＝指派集 LOV）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25a/faurp/specify-catalogs-for-assignment-sets.html">Specify Catalogs for Assignment Sets</a>（MSC_SRC_ASSIGNMENT_CATALOG＝catalog LOV，typically Planning Catalog）、
+    <a href="https://docs.oracle.com/en/cloud/saas/subscription-management/22d/fasim/associate-uom-class-with-duration-profile-options.html">Associate UOM Class with Duration Profile Options</a>（服務工期 UOM 類別＝Time）。
+    技術名詞保留英文，解釋為繁體中文。
+  </footer>
+</div>
+</body>
+</html>

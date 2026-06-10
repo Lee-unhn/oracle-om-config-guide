@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM 配置工作簿 — 完整白話導覽（從零開始）</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --sidebar:#1b2733; --sidebar-ink:#cdd6e0;
+    --accent:#2b6cb0; --code:#0b5394;
+    --seeded:#d9ead3; --prepop:#fff2cc; --customer:#cfe2f3; --notscope:#efefef;
+    --gen:#e7f0fb; --pri:#fdeee2; --gop:#eaf6ee;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.78;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{display:flex;min-height:100vh}
+  aside{width:280px;background:var(--sidebar);color:var(--sidebar-ink);position:fixed;top:0;bottom:0;left:0;overflow-y:auto;padding-bottom:40px}
+  aside .brand{padding:18px 20px 13px;border-bottom:1px solid #2b3947;position:sticky;top:0;background:var(--sidebar);z-index:5}
+  aside .brand h1{font-size:15px;margin:0 0 3px;color:#fff} aside .brand p{margin:0;font-size:11.5px;color:#8fa3b5}
+  nav ul{list-style:none;margin:0;padding:0}
+  nav .grp{padding:13px 20px 4px;font-size:10.5px;letter-spacing:.08em;color:#6f8398;text-transform:uppercase}
+  nav li a{display:block;padding:6px 18px 6px 20px;color:var(--sidebar-ink);font-size:13px;border-left:3px solid transparent}
+  nav li a:hover{background:#22303d;text-decoration:none}
+  main{margin-left:280px;flex:1;max-width:calc(100% - 280px)}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 46px 30px}
+  .hero h1{margin:0 0 8px;font-size:26px} .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:820px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+  .container{padding:30px 46px 90px;max-width:1080px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:42px 0 8px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center;scroll-margin-top:14px}
+  h2 .num{background:var(--oracle);color:#fff;font-size:14px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:17px;color:var(--ink);margin:26px 0 6px;padding-left:11px;border-left:4px solid var(--oracle)}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:14px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:12px 17px;margin:13px 0} .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:12px 17px;margin:13px 0} .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:12px 17px;margin:13px 0} .warn b{color:#a3372a}
+  .tip{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;padding:12px 17px;margin:13px 0} .tip b{color:#26527d}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.c{text-align:center;white-space:nowrap}
+
+  /* 類型徽章 */
+  .badge{display:inline-block;font-size:11px;padding:2px 9px;border-radius:12px;border:1px solid rgba(0,0,0,.12);white-space:nowrap}
+  .b-cust{background:var(--customer)} .b-pre{background:var(--prepop)} .b-seed{background:var(--seeded)} .b-ns{background:var(--notscope)}
+  .swatch{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:6px;vertical-align:-2px;border:1px solid rgba(0,0,0,.15)}
+
+  /* 群組色條 */
+  .grouphdr{border-radius:10px 10px 0 0;padding:11px 18px;font-weight:700;font-size:15px;margin-top:24px}
+  .gh-gen{background:var(--gen);color:#26527d;border:1px solid #cfe0f2}
+  .gh-pri{background:var(--pri);color:#9c4a00;border:1px solid #f0d4bc}
+  .gh-gop{background:var(--gop);color:#2f6b2f;border:1px solid #cfe6cf}
+
+  /* sheet 卡片 */
+  .sheet{border:1px solid var(--line);border-radius:0 0 10px 10px;border-top:none;padding:16px 20px;margin-bottom:8px;background:#fff}
+  .sheet .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+  .sheet .head .no{background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;flex:0 0 26px}
+  .sheet .head .nm{font-weight:700;font-size:15.5px} .sheet .head .en{color:var(--muted);font-size:13px}
+  .sheet .row{margin:5px 0}
+  .sheet .lbl{display:inline-block;min-width:64px;font-weight:600;color:var(--oracle-dark);font-size:12.5px}
+
+  .flow{background:#fff;border:1px solid #cfe0f2;border-radius:8px;padding:10px 15px;font-family:Consolas,monospace;font-size:12.5px;color:#26527d;margin:10px 0;line-height:2}
+  .pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+  .pipe .node{background:#fff;border:1px solid var(--line);border-radius:8px;padding:7px 12px;font-size:13px}
+  .pipe .arr{color:var(--muted)}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  ol.steps li{position:relative;padding:10px 16px 10px 50px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:13px;top:10px;background:var(--oracle);color:#fff;width:25px;height:25px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700}
+  footer{margin:50px 46px 60px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  @media(max-width:900px){aside{display:none}main{margin-left:0;max-width:100%}.container,.hero{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside>
+    <div class="brand"><h1>OM 配置工作簿 · 完整白話導覽</h1><p>OM_036 · Fusion R13 · 從零開始</p></div>
+    <nav>
+      <div class="grp">基礎概念</div>
+      <ul>
+        <li><a href="#c0">0 · 先搞懂幾個名詞</a></li>
+        <li><a href="#c1">1 · 這份 Excel 是什麼</a></li>
+        <li><a href="#c2">2 · 顏色與 4 張說明分頁</a></li>
+        <li><a href="#c3">3 · 一張訂單的旅程</a></li>
+        <li><a href="#c4">4 · 17 張表總覽地圖</a></li>
+      </ul>
+      <div class="grp">逐表白話講解</div>
+      <ul>
+        <li><a href="#g1">群組一 · 通用設定 (1–4)</a></li>
+        <li><a href="#g2">群組二 · 定價 (5–13)</a></li>
+        <li><a href="#g3">群組三 · 訂單承諾 (14–17)</a></li>
+      </ul>
+      <div class="grp">把表串起來</div>
+      <ul>
+        <li><a href="#s1">5 · 定價鏈故事線</a></li>
+        <li><a href="#s2">6 · 找貨來源(GOP)故事線</a></li>
+        <li><a href="#s3">7 · 三種出貨模式</a></li>
+        <li><a href="#s4">8 · 該從哪張開始填</a></li>
+        <li><a href="#s5">9 · 一頁速查表</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="hero">
+      <h1>Oracle Order Management 配置工作簿 — 完整白話導覽</h1>
+      <p>對應 <b>OM_036_Configuration_Workbook_PRECONFIG.xlsx</b>。這份導覽<b>不是逐欄填寫手冊</b>，而是用最白話的方式，從「這到底是什麼」開始，帶你看懂<b>整份 Excel 的全貌</b>：每張表在幹嘛、彼此怎麼串、該怎麼下手。</p>
+      <div class="meta">
+        <span>📘 17 張設定表 + 4 張說明分頁</span>
+        <span>🎯 對象：完全新手</span>
+        <span>💶 範例：荷蘭公司 AANL_BU1/BU2 · EUR</span>
+      </div>
+    </div>
+
+    <div class="container">
+
+    <!-- 0 -->
+    <h2 id="c0"><span class="num">0</span>先搞懂幾個名詞（30 秒）</h2>
+    <p class="lead">先把幾個一直會出現的詞講清楚，後面就順了。</p>
+    <table>
+      <tr><th>名詞</th><th>白話解釋</th></tr>
+      <tr><td><b>Oracle Fusion</b></td><td>Oracle 的雲端企業系統（ERP/SCM）。公司用它管訂單、庫存、財務等。</td></tr>
+      <tr><td><b>Order Management（OM）</b></td><td>Fusion 裡<b>專門管「銷售訂單」</b>的模組——從客戶下單到出貨的整段。本工作簿就是設定 OM。</td></tr>
+      <tr><td><b>Business Unit（BU）</b></td><td>業務單位＝公司內一個獨立營運／開單的單位。範例有兩個：<code>AANL_BU1</code>、<code>AANL_BU2</code>。</td></tr>
+      <tr><td><b>Legal Entity（LE）</b></td><td>法律個體＝對外負法律與財務責任的公司實體（開發票的那個「公司」）。</td></tr>
+      <tr><td><b>Inventory Organization</b></td><td>庫存組織＝管實體庫存、出貨的倉庫單位。範例：<code>NL1</code>、<code>NL2</code>。</td></tr>
+      <tr><td><b>Pricing</b></td><td>定價。決定一張訂單最後算多少錢（售價、折扣、護欄、運費）。</td></tr>
+      <tr><td><b>GOP / Order Promising</b></td><td>Global Order Promising＝<b>訂單承諾</b>。系統自動回答「這筆貨什麼時候能給、從哪裡給」。</td></tr>
+      <tr><td><b>ATP</b></td><td>Available-to-Promise＝<b>可承諾量</b>。算現在＋未來有多少貨可以答應客戶。</td></tr>
+      <tr><td><b>Drop Ship / Back-to-Back</b></td><td>兩種特殊出貨模式（第 3、7 節細講）。一般出貨＝自己倉庫出；這兩種＝不從自己現貨出。</td></tr>
+    </table>
+    <div class="analogy"><b>一句話定位整份 Excel：</b>它是一本「<b>Oracle OM 的設定值紀錄簿</b>」——把你公司要怎麼跑訂單的所有設定，一格一格寫下來，照著它去系統設定，並當作日後交接與檢核的依據。</div>
+
+    <!-- 1 -->
+    <h2 id="c1"><span class="num">1</span>這份 Excel 到底是什麼？為什麼存在？</h2>
+    <p class="lead">官方在 Excel 的 <code>Usage</code> 分頁寫了它的用途，翻成白話就是這 5 件事：</p>
+    <table>
+      <tr><th>它的用途</th><th>白話</th></tr>
+      <tr><td>Capture configuration values</td><td><b>記錄設定值</b>：把要在 Fusion 裡設定的每個值寫下來。</td></tr>
+      <tr><td>Data sheet for prototypes</td><td><b>雛型資料表</b>：先在紙上談好，再進系統設。</td></tr>
+      <tr><td>Ensure completeness</td><td><b>檢核完整性</b>：確保該設的都設了，不漏項。</td></tr>
+      <tr><td>Additional environment / migration</td><td><b>搬環境用</b>：測試環境 → 正式環境時，照這本重設一次（設定不會自動搬）。</td></tr>
+      <tr><td>Handover & knowledge transfer</td><td><b>交接文件</b>：Oracle 顧問 ↔ 客戶之間的交接與日後維護依據。</td></tr>
+    </table>
+    <div class="note"><b>關鍵心態：</b>這本 Excel <b>不會自己去設定系統</b>。它是「設計圖 + 紀錄」。真正的設定動作要你拿著這些值，到 Fusion 的「設定與維護（Setup and Maintenance）」裡一張一張做。<code>PRECONFIG</code>＝預先配置範本，已用一個荷蘭公司的情境把範例值填好給你參考。</div>
+
+    <!-- 2 -->
+    <h2 id="c2"><span class="num">2</span>顏色代表什麼？4 張「說明分頁」是什麼？</h2>
+    <h3>2-1 四種顏色＝四種「誰要填、要不要動」</h3>
+    <p>Excel 的 <code>Content</code> 分頁定義了顏色圖例。看懂顏色，就知道每張表你要不要動手：</p>
+    <table>
+      <tr><th>顏色</th><th>類型</th><th>白話：你要做什麼</th></tr>
+      <tr><td class="c"><span class="swatch" style="background:var(--seeded)"></span></td><td><b>Seeded Values</b><br>內建種子值</td><td>Oracle 出廠就帶好的值，<b>通常照抄、不用改</b>。</td></tr>
+      <tr><td class="c"><span class="swatch" style="background:var(--prepop)"></span></td><td><b>Pre Populated Value</b><br>預填值</td><td>範本已依業界慣例帶好值，<b>你只要「確認」</b>，不必重填。</td></tr>
+      <tr><td class="c"><span class="swatch" style="background:var(--customer)"></span></td><td><b>Customer Input Required</b><br>客戶必填</td><td><b>你（客戶）一定要逐欄提供／選取實際值</b>。重頭戲在這。</td></tr>
+      <tr><td class="c"><span class="swatch" style="background:var(--notscope)"></span></td><td><b>Not in Scope</b><br>不在範圍</td><td>這次預配置用不到，<b>跳過</b>。</td></tr>
+    </table>
+    <div class="tip"><b>本工作簿的分布：</b>17 張設定表裡，只有 <b>4 張是 Pre Populated（確認即可）</b>：Profile Option、Pricing Parameter、Pricing Strategy Assignment、Collect Planning Data。其餘 <b>13 張是 Customer Input Required（要你填）</b>。</div>
+
+    <h3>2-2 前面 4 張不是設定，是「說明書」</h3>
+    <p>打開 Excel 會先看到 4 張分頁，它們<b>不是設定表</b>，是文件控管用的：</p>
+    <table>
+      <tr><th>分頁</th><th>是什麼</th></tr>
+      <tr><td><code>Cover</code></td><td><b>封面</b>：客戶名、作者（Oracle Consulting）、版本 v1.0、Fusion Release 13、變更紀錄、審閱者、未解議題等。</td></tr>
+      <tr><td><code>Usage</code></td><td><b>使用說明</b>：這本工作簿的用途、前置條件、顏色圖例的文字版（就是第 1、2 節的來源）。</td></tr>
+      <tr><td><code>Change History</code></td><td><b>範本變更史</b>：這個「範本」本身改了什麼（跟你公司無關，是 Oracle 維護範本的紀錄）。</td></tr>
+      <tr><td><code>Content</code></td><td><b>目錄</b>：列出全部 17 張設定表的編號、名稱、對應任務、配置類型、說明。<b>新手從這張看起最快</b>。</td></tr>
+    </table>
+
+    <!-- 3 -->
+    <h2 id="c3"><span class="num">3</span>一張訂單的旅程（這是理解全表的鑰匙）</h2>
+    <p class="lead">17 張表看似很多，但只要想像「<b>一張客戶訂單從進來到出貨會經過什麼</b>」，每張表的位置就清楚了。</p>
+    <div class="pipe">
+      <span class="node">① 客戶下單</span><span class="arr">→</span>
+      <span class="node">② 系統算錢（定價）</span><span class="arr">→</span>
+      <span class="node">③ 要不要簽核（核准）</span><span class="arr">→</span>
+      <span class="node">④ 何時能給貨（承諾）</span><span class="arr">→</span>
+      <span class="node">⑤ 從哪找貨（來源）</span><span class="arr">→</span>
+      <span class="node">⑥ 出貨 / 開發票</span>
+    </div>
+    <table>
+      <tr><th>訂單階段</th><th>系統要先設定好什麼</th><th>對應工作簿的表</th></tr>
+      <tr><td>整體行為地基</td><td>OM 怎麼運作的基本參數、系統開關</td><td>表 1 Profile · 表 3 OM Parameters</td></tr>
+      <tr><td>② 算錢</td><td>售價、折扣、護欄、運費、客戶分群、策略</td><td>表 5–13（定價群組）</td></tr>
+      <tr><td>③ 簽核</td><td>什麼訂單要誰核准</td><td>表 4 Order Approval Rules</td></tr>
+      <tr><td>④ 承諾交期</td><td>怎麼算可承諾量、時間圍籬</td><td>表 14 Collect · 表 15 ATP Rules</td></tr>
+      <tr><td>⑤ 找貨來源</td><td>去哪條供應鏈找貨（自製/採購/轉撥）</td><td>表 16 Sourcing · 表 17 Assignment Set</td></tr>
+      <tr><td>特殊出貨</td><td>代運出貨的財務流程</td><td>表 2 Drop Ship Financial Flows</td></tr>
+    </table>
+    <div class="analogy"><b>記憶法：</b>整本 Excel ＝「<b>地基（通用）＋ 算錢（定價）＋ 找貨給交期（承諾）</b>」三件事。把 17 張表丟進這三個桶子，就不會亂。</div>
+
+    <!-- 4 -->
+    <h2 id="c4"><span class="num">4</span>17 張表總覽地圖</h2>
+    <p class="lead">這是全表一覽。<span class="badge b-cust">藍＝你要填</span> <span class="badge b-pre">黃＝確認即可</span>。「必做？」欄是給新手的優先度提示。</p>
+    <table>
+      <tr><th>#</th><th>工作表</th><th>一句話它在幹嘛</th><th>類型</th><th>必做？</th></tr>
+      <tr><td class="c">1</td><td>Profile Options</td><td>系統開關（指向預設指派集等）</td><td class="c"><span class="badge b-pre">確認</span></td><td>用到 GOP 才綁</td></tr>
+      <tr><td class="c">2</td><td>Drop Ship Financial Flows</td><td>代運出貨的內部財務流程</td><td class="c"><span class="badge b-cust">填</span></td><td>有代運才做</td></tr>
+      <tr><td class="c">3</td><td>Order Management Parameters</td><td>OM 整體行為地基（含驗證組織）</td><td class="c"><span class="badge b-cust">填</span></td><td><b>必做</b></td></tr>
+      <tr><td class="c">4</td><td>Order Approval Rules</td><td>什麼訂單要誰核准</td><td class="c"><span class="badge b-cust">填</span></td><td>要核准才做</td></tr>
+      <tr><td class="c">5</td><td>Pricing Parameters</td><td>定價的基礎參數</td><td class="c"><span class="badge b-pre">確認</span></td><td>用定價就確認</td></tr>
+      <tr><td class="c">6</td><td>Customer Pricing Profile</td><td>幫客戶分群（描述客戶輪廓）</td><td class="c"><span class="badge b-cust">填</span></td><td>差別定價才做</td></tr>
+      <tr><td class="c">7</td><td>Pricing Segment</td><td>把客戶屬性對應到定價區隔</td><td class="c"><span class="badge b-cust">填</span></td><td>差別定價才做</td></tr>
+      <tr><td class="c">8</td><td>Price Lists</td><td>價目表（每個品項賣多少）</td><td class="c"><span class="badge b-cust">填</span></td><td><b>幾乎必做</b></td></tr>
+      <tr><td class="c">9</td><td>Price List – Coverage Items</td><td>保固／服務的定價</td><td class="c"><span class="badge b-cust">填</span></td><td>有賣保固才做</td></tr>
+      <tr><td class="c">10</td><td>Discount List</td><td>折扣／階梯量價</td><td class="c"><span class="badge b-cust">填</span></td><td>有折扣才做</td></tr>
+      <tr><td class="c">11</td><td>Pricing Guidelines</td><td>價格／折扣的護欄（超過警告/擋）</td><td class="c"><span class="badge b-cust">填</span></td><td>要管控才做</td></tr>
+      <tr><td class="c">12</td><td>Pricing Strategies</td><td>把上面各清單綁成一套（中樞）</td><td class="c"><span class="badge b-cust">填</span></td><td>用定價就做</td></tr>
+      <tr><td class="c">13</td><td>Pricing Strategy Assignment</td><td>把策略指派給交易情境（收尾）</td><td class="c"><span class="badge b-pre">確認</span></td><td>用定價就做</td></tr>
+      <tr><td class="c">14</td><td>Collect Order Reference Data</td><td>把資料收進規劃庫，GOP 才有料可算</td><td class="c"><span class="badge b-pre">確認</span></td><td>用 GOP 才做</td></tr>
+      <tr><td class="c">15</td><td>ATP Rules</td><td>怎麼算可承諾量、時間圍籬</td><td class="c"><span class="badge b-cust">填</span></td><td>用 GOP 才做</td></tr>
+      <tr><td class="c">16</td><td>Sourcing Rules</td><td>去哪找貨（自製/採購/轉撥）</td><td class="c"><span class="badge b-cust">填</span></td><td>用 GOP 才做</td></tr>
+      <tr><td class="c">17</td><td>Sourcing Assignment Set</td><td>把來源規則指派到組織/類別/品項</td><td class="c"><span class="badge b-cust">填</span></td><td>用 GOP 才做</td></tr>
+    </table>
+
+    <!-- ===== 群組一 ===== -->
+    <h2 id="g1"><span class="num">G1</span>群組一 · 通用設定 General（表 1–4）</h2>
+    <p class="lead">這群是「<b>地基</b>」——不管你賣什麼、怎麼出貨，OM 要能跑起來的基本盤。</p>
+
+    <div class="grouphdr gh-gen">通用設定 General</div>
+    <div class="sheet">
+      <div class="head"><span class="no">1</span><span class="nm">Profile Options</span><span class="en">設定檔選項</span><span class="badge b-pre">確認</span></div>
+      <div class="row"><span class="lbl">是什麼</span>Oracle <b>內建的「系統開關」</b>清單。你不是去發明開關，而是找出既有開關、設定它的值與影響範圍。</div>
+      <div class="row"><span class="lbl">最簡心智</span>一台有上百個開關的機器；你只決定「轉到哪一格（Value）」和「影響多大（Level：Site/Product/User）」。</div>
+      <div class="row"><span class="lbl">本表重點</span>3 個開關：<code>MSP_DEFAULT_ASSIGNMENT_SET</code>（GOP 預設用哪套來源指派集）、<code>MSC_SRC_ASSIGNMENT_CATALOG</code>、<code>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</code>。</div>
+      <div class="row"><span class="lbl">何時做</span>放最後綁——先建好被指向的東西（表 17 指派集等），再回來這裡設為預設。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">2</span><span class="nm">Manage Drop Ship Financial Flows</span><span class="en">代運出貨財務流程</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>Drop Ship＝賣方不持有庫存，由<b>供應商直接出貨給客戶</b>。本表設定這種模式下「賣方 BU 與收貨 BU 之間的財務／所有權轉移」流程。</div>
+      <div class="row"><span class="lbl">最簡心智</span>貨直接從供應商送到客戶，但帳還是要走過你公司——這張表定義「帳怎麼走」。</div>
+      <div class="row"><span class="lbl">關鍵欄</span>Selling BU（賣貨開發票的人）、Receiving Trade Org（向供應商下單收邏輯貨做帳的人）、所有權轉移時點（ASN From Supplier / AP Invoice Match）。</div>
+      <div class="row"><span class="lbl">何時做</span><b>只有要做代運出貨才做</b>，沒有就整張跳過。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">3</span><span class="nm">Manage Order Management Parameters</span><span class="en">訂單管理參數</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>OM 的<b>總控制台</b>。一堆「功能開關」型參數。</div>
+      <div class="row"><span class="lbl">最簡心智</span>第 1 個參數 <code>Item Validation Organization</code> 是<b>地基、一定要設</b>（沒它訂單行的品項無法驗證，單建不起來）；其餘 8 個都是「有用到那功能才設」。</div>
+      <div class="row"><span class="lbl">含哪些</span>採購代理人(Drop Ship/B2B 用)、<b>是否啟動訂單核准</b>、保固起算日、信用檢查、貿易合規、訂閱計費 UOM、產品型錄…</div>
+      <div class="row"><span class="lbl">何時做</span><b>最早期、必做</b>。新環境也要重設一次。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">4</span><span class="nm">Manage Order Approval Rules</span><span class="en">訂單核准規則</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>用 <b>IF / THEN / ELSE</b> 規則描述：什麼訂單要被攔下來簽核、由誰簽。</div>
+      <div class="row"><span class="lbl">最簡心智</span>「如果金額 &gt; 500 歐 → 找某主管簽；否則 → 找另一人簽」。Oracle 出廠沒有預設規則，要管控就自己建。</div>
+      <div class="row"><span class="lbl">前置</span>要先在表 3 把 <code>Start Approval Process for Sales Orders</code> 設 Yes，規則才會被觸發。</div>
+      <div class="row"><span class="lbl">何時做</span>要核准才做。<i>（這張另有一份專門教學：<code>Sales_Order_Approval_教學.html</code>）</i></div>
+    </div>
+
+    <!-- ===== 群組二 ===== -->
+    <h2 id="g2"><span class="num">G2</span>群組二 · 定價 Pricing（表 5–13）</h2>
+    <p class="lead">這群回答一件事：「<b>一張訂單最後算多少錢？</b>」9 張表其實是一條鏈：先描述客戶 → 分群 → 建各種價/折/護欄清單 → 綁成策略 → 指派給交易。</p>
+
+    <div class="grouphdr gh-pri">定價 Pricing</div>
+    <div class="sheet">
+      <div class="head"><span class="no">5</span><span class="nm">Manage Pricing Parameters</span><span class="en">定價參數</span><span class="badge b-pre">確認</span></div>
+      <div class="row"><span class="lbl">是什麼</span>定價的<b>基礎參數</b>。Parameter Name 是 Oracle 內建固定清單（不能新增/刪除），你只確認值。</div>
+      <div class="row"><span class="lbl">最簡心智</span>整條定價鏈的起點開關，多為預填，確認一下即可。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">6</span><span class="nm">Manage Customer Pricing Profile</span><span class="en">客戶定價檔案</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>用收益潛力、規模、價值等維度<b>描述每個客戶的輪廓</b>。</div>
+      <div class="row"><span class="lbl">最簡心智</span>給客戶貼標籤（大/中/小、高/低價值），是「差別定價」的第一步。全客戶同一套價就可略過。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">7</span><span class="nm">Manage Pricing Segment</span><span class="en">定價區隔</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>把上面客戶的標籤組合，<b>對應到一個「定價區隔」</b>（如 Pricing Group1/2）。</div>
+      <div class="row"><span class="lbl">最簡心智</span>標籤 → 分群。之後策略就掛在「群」上，而不是逐一掛客戶。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">8</span><span class="nm">Manage Price Lists</span><span class="en">價目表</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span><b>每個品項賣多少錢</b>。定價的核心、幾乎必做。</div>
+      <div class="row"><span class="lbl">最簡心智</span>分 4 層：① 標頭(身分/幣別/狀態) ② 行預設值(省輸入) ③ Item 逐項定價(主體) ④ Access Sets(誰能用)。</div>
+      <div class="row"><span class="lbl">範例</span>NL BU1 價目表，幣別 EUR，多個成品各有 Base Price（如 200、150.5…）。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">9</span><span class="nm">Price List – Coverage Items</span><span class="en">保固／服務定價</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>保固、延保、服務合約這類「<b>涵蓋品項</b>」的定價。</div>
+      <div class="row"><span class="lbl">最簡心智</span>跟價目表類似，但價格常是「<b>被保商品售價的百分比</b>」（範例：年度保固＝主商品一次性售價的 30%）。沒賣保固就跳過。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">10</span><span class="nm">Manage Discount List</span><span class="en">折扣清單</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>折扣、利潤率、<b>階梯量價</b>（買越多越便宜）。</div>
+      <div class="row"><span class="lbl">最簡心智</span>範例：買 20–50 件每件折 20、50–100 折 40、100+ 折 60。不打折就跳過。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">11</span><span class="nm">Manage Pricing Guidelines</span><span class="en">定價準則（護欄）</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>價格／折扣的<b>上下限護欄</b>，超過就 Warning（警告）或 Error（阻擋）。</div>
+      <div class="row"><span class="lbl">最簡心智</span>範例：折扣 ≤ List Price 的 80%，超過跳警告。防止業務亂砍價。它不參與正常計價，只當護欄。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">12</span><span class="nm">Manage Pricing Strategies</span><span class="en">定價策略（中樞）</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>把前面建好的 Price List / Discount / Cost / Guidelines / Shipping <b>綁成一套可運作的方案</b>。</div>
+      <div class="row"><span class="lbl">最簡心智</span>計價時：用價目表取基準價 → 套折扣 → 受護欄約束 → 加運費 → 算出最終價。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">13</span><span class="nm">Manage Pricing Strategy Assignment</span><span class="en">定價策略指派（收尾）</span><span class="badge b-pre">確認</span></div>
+      <div class="row"><span class="lbl">是什麼</span>定價鏈<b>最後一環</b>：用「通路 × 定價區隔 × 交易類型」決定某筆交易套哪一個策略。</div>
+      <div class="row"><span class="lbl">最簡心智</span>沒有這步，前面全部白做——它把「策略」真正掛到「會發生的交易」上。</div>
+    </div>
+
+    <!-- ===== 群組三 ===== -->
+    <h2 id="g3"><span class="num">G3</span>群組三 · 訂單承諾 GOP（表 14–17）</h2>
+    <p class="lead">這群回答：「<b>這筆貨什麼時候能給、從哪裡給？</b>」只有要用 Global Order Promising 自動承諾交期時才需要。</p>
+
+    <div class="grouphdr gh-gop">訂單承諾 Global Order Promising</div>
+    <div class="sheet">
+      <div class="head"><span class="no">14</span><span class="nm">Collect Order Reference Data</span><span class="en">收集訂單參考資料</span><span class="badge b-pre">確認</span></div>
+      <div class="row"><span class="lbl">是什麼</span>把組織、品項、供應鏈等資料<b>收進「規劃資料儲存庫」</b>，承諾引擎才有料可算。</div>
+      <div class="row"><span class="lbl">最簡心智</span>它是<b>排程作業</b>（不是靜態設定）：基礎資料一變就要重跑（可增量收集）。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">15</span><span class="nm">Manage ATP Rules</span><span class="en">ATP 可承諾規則</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>定義引擎<b>怎麼算可承諾量</b>：納入哪些供應（現貨/採購單/在途/工單…）、哪些需求、各種<b>時間圍籬</b>。</div>
+      <div class="row"><span class="lbl">最簡心智</span>範例：模式＝供應鏈可用性搜尋；ATP 圍籬 50 天（只在 50 天內精算，超過視為無限供應）。不同組織各建一條並指派。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">16</span><span class="nm">Manage Sourcing Rules</span><span class="en">來源規則</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>告訴系統「<b>去哪條供應鏈找貨</b>」：Make(自製)／Buy(向供應商買)／Transfer(內部組織轉撥)。</div>
+      <div class="row"><span class="lbl">最簡心智</span>每條規則有「來源 + 分配比例 + 排名」。也是 Drop Ship／B2B 的必要設定之一。Global＝所有組織通用；Local＝只對特定組織且優先。</div>
+    </div>
+    <div class="sheet">
+      <div class="head"><span class="no">17</span><span class="nm">Manage Sourcing Assignment Set</span><span class="en">來源指派集</span><span class="badge b-cust">填</span></div>
+      <div class="row"><span class="lbl">是什麼</span>把上面的來源規則，依「<b>指派層級</b>」掛到 組織／類別／品項 上，組成完整供應網。</div>
+      <div class="row"><span class="lbl">最簡心智</span>越具體越優先：Item+Org ＞ Item ＞ Category+Org ＞ Category ＞ Org ＞ Global。建好後要設成表 1 的 <code>MSP_DEFAULT_ASSIGNMENT_SET</code>，GOP 才會採用。</div>
+    </div>
+
+    <!-- ===== 故事線 ===== -->
+    <h2 id="s1"><span class="num">5</span>故事線一：定價鏈（表 5→13 怎麼串）</h2>
+    <p class="lead">定價 9 張表不是各做各的，是一條有順序的鏈：</p>
+    <div class="flow">⑤ Pricing Parameter（基礎）<br>　↓<br>⑥ Customer Profile（描述客戶）→ ⑦ Segment（客戶分群）<br>　↓<br>⑧ Price List ／ ⑨ Coverage ／ ⑩ Discount ／ ⑪ Guidelines（建各種清單）<br>　↓<br>⑫ Pricing Strategy（把清單綁成一套）<br>　↓<br>⑬ Strategy Assignment（指派給交易情境＝收尾，生效）</div>
+    <div class="note"><b>看懂這條鏈，定價群組就懂一半。</b>清單(⑧–⑪)是「素材」，策略(⑫)是「把素材組成餐」，指派(⑬)是「把餐端給對的客人」。客戶分群(⑥⑦)是選用的——要差別定價才需要。</div>
+
+    <h2 id="s2"><span class="num">6</span>故事線二：找貨來源 GOP（表 16→17→1→14→15）</h2>
+    <p class="lead">GOP 群組也有固定順序，順序錯了引擎不會動：</p>
+    <div class="flow">⑯ Sourcing Rules（先定義來源：自製/採購/轉撥）<br>　↓<br>⑰ Assignment Set（把規則指派到 組織/類別/品項）<br>　↓<br>① Profile <code>MSP_DEFAULT_ASSIGNMENT_SET</code> ＝ 指向那個指派集<br>　↓<br>⑭ Collect Planning Data（收集資料，引擎才有料）<br>　↓<br>⑮ ATP Rules（怎麼算可承諾量）→ 開始對訂單承諾交期</div>
+
+    <h2 id="s3"><span class="num">7</span>故事線三：三種出貨模式各用到哪些表</h2>
+    <table>
+      <tr><th>出貨模式</th><th>白話</th><th>主要牽涉的表</th></tr>
+      <tr><td><b>一般出貨</b></td><td>從自己倉庫(NL1/NL2)現貨出</td><td>3 參數 · 8 價目表 · 15 ATP · 16/17 來源(Transfer)</td></tr>
+      <tr><td><b>Drop Ship 代運</b></td><td>供應商<b>直送客戶</b>，你不碰貨</td><td><b>2 財務流程</b> · 3 參數(採購代理人) · 16 來源(Buy+供應商) · 17 指派</td></tr>
+      <tr><td><b>Back-to-Back（B2B）</b></td><td>接到單<b>才去調貨</b>（採購或內部轉撥）綁定這張單</td><td>3 參數(採購代理人) · 16 來源(Buy/Make/Transfer) · 17 指派 · 15 ATP</td></tr>
+    </table>
+    <div class="tip"><b>範例工作簿的設計：</b>因為它要示範這三種模式，所以表 2、16、17 才會出現多條規則與供應商。如果你公司只做一般出貨，這些可以大幅簡化。</div>
+
+    <h2 id="s4"><span class="num">8</span>新手該從哪張開始填？</h2>
+    <ol class="steps">
+      <li><b>先讀 <code>Content</code> 分頁</b>：看 17 張表哪些是你公司用得到的（很多 GOP/特殊出貨可能用不到）。</li>
+      <li><b>地基先做</b>：表 3 OM Parameters（尤其 Item Validation Organization）→ 沒它連單都建不起來。</li>
+      <li><b>能算錢</b>：表 8 Price List → 12 Strategy → 13 Assignment（要分群再加 5/6/7、折扣加 10、護欄加 11、保固加 9）。</li>
+      <li><b>要核准</b>：表 3 開核准開關 → 表 4 寫規則。</li>
+      <li><b>要自動承諾交期</b>：表 16 → 17 → 表 1 綁 Profile → 表 14 收資料 → 表 15 ATP。</li>
+      <li><b>有特殊出貨</b>：代運加表 2；B2B 走 16/17 的 Buy/Transfer。</li>
+      <li><b>確認類(黃色)最後做</b>：1、5、13、14 多是依賴前面建好的東西，等被指向的對象存在了再回來綁。</li>
+    </ol>
+    <div class="warn"><b>最常見的順序錯誤：</b>先去填 Profile(表1) 的預設指派集，但表17的指派集還沒建 → 指不到。<b>口訣：先建被指向的東西，再回來設預設。</b></div>
+
+    <h2 id="s5"><span class="num">9</span>一頁速查表</h2>
+    <table>
+      <tr><th>問題</th><th>一句話答案</th></tr>
+      <tr><td>這份 Excel 是什麼</td><td>OM 設定值的紀錄簿 + 設計圖 + 交接文件，本身不會設定系統</td></tr>
+      <tr><td>幾張表</td><td>4 張說明分頁 + 17 張設定表</td></tr>
+      <tr><td>顏色</td><td>綠=內建照抄 · 黃=預填確認 · 藍=客戶必填 · 灰=不在範圍</td></tr>
+      <tr><td>三大群組</td><td>通用(1–4) · 定價(5–13) · 承諾GOP(14–17)</td></tr>
+      <tr><td>唯一一定要做的</td><td>表 3 的 Item Validation Organization（地基）</td></tr>
+      <tr><td>定價鏈順序</td><td>參數→客戶分群→各清單→策略→指派</td></tr>
+      <tr><td>GOP 順序</td><td>來源規則→指派集→綁Profile→收資料→ATP</td></tr>
+      <tr><td>三種出貨</td><td>一般(自倉) · Drop Ship(供應商直送) · B2B(接單才調貨)</td></tr>
+      <tr><td>黃色表何時做</td><td>最後——等被指向的對象建好再回來綁</td></tr>
+      <tr><td>核准怎麼開</td><td>表3開關設Yes + 表4寫IF/THEN/ELSE規則</td></tr>
+    </table>
+
+    </div>
+    <footer>
+      本導覽由 <code>OM_036_Configuration_Workbook_PRECONFIG.xlsx</code> 的 Cover / Usage / Content 等說明分頁，與 17 張設定表內容，及既有《OM 配置工作簿填寫指引》整理而成，目的為「從零理解整份工作簿」。技術名詞保留英文、解釋為繁體中文。逐欄填寫細節請見《填寫指引》；訂單核准專題請見 <code>Sales_Order_Approval_教學.html</code>。
+    </footer>
+  </main>
+</div>
+</body>
+</html>

@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Pricing Strategies 定價策略 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  /* 補：本頁用到的結論盒（沿用樣板第 9 節 .tip 風格） */
+  .tip{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .tip b{color:#2f6b2f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Manage Pricing Strategies · 定價策略</h1>
+    <p>OM 配置工作簿分頁 <b>#12 Pricing Strategies</b> 的「逐欄完整選項確認」。重點：進到 Fusion 系統後，這張表的<b>每個欄位實際有哪些選項</b>，並逐欄標註是否經官方文件確認（✅／⚠️）。</p>
+    <p>對應工作簿分頁 <code>Pricing Strategies</code>（= Manage Pricing Strategies）。屬「定價 Pricing」群組。Pricing Strategy 是把 Price／Discount／Cost／Guidelines／Shipping 各清單<b>綁在一起的中樞</b>。</p>
+    <div class="meta">
+      <span>📘 對象：完全新手</span>
+      <span>🧩 範例：荷蘭 BU1 · EUR · CORPORATE</span>
+      <span>🏷 配置類型：Customer Input Required（客戶必填）</span>
+      <span>🎯 對應認證 1Z0-1065 Pricing</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁結構</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念：Pricing Strategy 是什麼</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a> — ①標頭 + ②綁定的清單</li>
+      <li><a href="#c4">需上系統確認清單（所有 ⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑬（被指派給交易情境）<br><b>被指向 / 依賴 ←：</b>← ⑧⑨⑩⑪（各清單綁進來）；BU／幣別須與 ⑧ 一致<br><b>關鍵連動理由：</b>策略是把清單綁成一套的中樞；清單要先建好才綁得進，策略要被 ⑬ 指派才套用。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念：Pricing Strategy 是什麼</h2>
+  <p class="lead">Pricing Strategy（定價策略）＝把前面建好的各種清單<b>綁成一套可運作的計價方案</b>的中樞。Oracle Fusion Pricing 計價時依此策略：用 <b>Price List</b> 取基準價 → 套 <b>Discount List</b> 折扣 → 受 <b>Guidelines</b> 護欄約束 → 加 <b>Shipping Rules</b> 運費 → 算出最終價。</p>
+  <div class="analogy"><b>生活比喻：</b>像一份「套餐菜單」。前面各清單是單點食材（價目、折扣、成本、護欄、運費），Pricing Strategy 把它們組成一份完整套餐。建好後還要由下一張 <code>Pricing Strategy Assignment</code>（#13）指派給交易情境（誰、哪種通路、哪種交易）才真正生效。</div>
+  <div class="note"><b>這張表分兩層：</b><br>
+  <b>① 標頭（Header）</b>＝策略的身分證 + 覆寫權限：Name／Description／Status／Default Currency／Conversion Type／Business Unit／Start–End Date／Allow Price List Override／Allow Currency Override。<br>
+  <b>② 綁定的清單（Lists）</b>＝把 Price List／Discount List／Cost List／Guidelines／Shipping Rules 掛上去。這些是 LOV（查已建好的清單），不是固定 enum。</div>
+  <div class="warn"><b>關鍵時序：</b>新建的 Pricing Strategy 預設狀態是 <code>In Progress</code>，<b>必須先 Approve</b> 才能在 Pricing Administration 其他地方使用。而且 Pricing 在執行時<b>只採用已核准（Approved）的清單</b>——你可以先把未核准的清單掛上策略再核准策略，但 run time 只認 Approved。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">dump 區塊 <code>SHEET: Pricing Strategies</code> 已填的範例值（荷蘭 BU1 一筆策略）：</p>
+
+  <h3>① 標頭</h3>
+  <table>
+    <tr><th>欄位</th><th>Excel 值</th></tr>
+    <tr><td class="f">Name</td><td>AA NL BU1 Pricing Strategy Group1</td></tr>
+    <tr><td class="f">Description</td><td>AA NL BU1 Pricing Strategy Group 1</td></tr>
+    <tr><td class="f">Status</td><td>Approved</td></tr>
+    <tr><td class="f">Default Currency</td><td>EUR</td></tr>
+    <tr><td class="f">Conversion Type</td><td>CORPORATE</td></tr>
+    <tr><td class="f">Business Unit</td><td>AANL_BU1</td></tr>
+    <tr><td class="f">Start date</td><td>2018-01-01 00:00:00</td></tr>
+    <tr><td class="f">End Date</td><td>（空白）</td></tr>
+    <tr><td class="f">Allow Price List Override</td><td>Y</td></tr>
+    <tr><td class="f">Allow Currency Override</td><td>Y</td></tr>
+  </table>
+
+  <h3>② 綁定的清單</h3>
+  <table>
+    <tr><th>清單類型</th><th>Excel 綁定的名稱</th></tr>
+    <tr><td class="f">Price List</td><td>NL BU1 Price List 1</td></tr>
+    <tr><td class="f">Discount List</td><td>NL BU1 Discount List</td></tr>
+    <tr><td class="f">Cost List</td><td>NL BU1 Cost List1</td></tr>
+    <tr><td class="f">Guidelines</td><td>NL BU1Pricing Guidelines</td></tr>
+    <tr><td class="f">Shipping Rules</td><td>NL BU1 Shipping Rules1</td></tr>
+  </table>
+  <div class="note"><b>注意：</b>dump 中 <code>Guideines</code>／<code>Allow Curency Override</code> 是 Excel 原始標籤的<b>拼字誤植</b>（少字母），系統正式欄名為 <code>Guidelines</code>／<code>Allow Currency Override</code>。本頁以系統正式名為準。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <div class="note"><b>先講重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，<b>本身沒有內嵌下拉清單</b>。真正的選項只存在系統。下面分 <b>①標頭</b> 與 <b>②綁定的清單</b> 兩區，逐欄補齊系統的完整選項並標 ✅／⚠️。</div>
+
+  <h3>3-1 ① 標頭（Pricing Strategy Header）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Name</td>
+      <td>自由輸入</td>
+      <td>任意文字（策略名稱，必填）</td>
+      <td>AA NL BU1 Pricing Strategy Group1</td>
+      <td>✅ 自由值</td>
+    </tr>
+
+    <tr>
+      <td class="f">Description</td>
+      <td>自由輸入</td>
+      <td>任意文字（說明）</td>
+      <td>AA NL BU1 Pricing Strategy Group 1</td>
+      <td>✅ 自由值</td>
+    </tr>
+
+    <tr>
+      <td class="f">Status</td>
+      <td>下拉固定清單</td>
+      <td><b>Approved</b>（已核准，可被使用）／<b>In Progress</b>（進行中，新建預設值，尚不可用）。<i>※ 官方明示「新建策略預設 In Progress、須 Approve 才能用」，並以 Approved／In Progress 兩值描述狀態；REST 另有底層代碼但 UI 下拉是否還有第三值（如 Rejected）文件未逐字列出。</i></td>
+      <td>Approved</td>
+      <td>⚠️ 兩主值已確認；完整 UI 下拉值需 pod 確認<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricingstrategies-post.html">REST: Create pricing strategies</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Default Currency</td>
+      <td>LOV 動態查詢</td>
+      <td>依環境<b>已啟用的幣別</b>（Manage Currencies）。範例 <code>EUR</code>、<code>USD</code>、<code>GBP</code>…。並非固定 enum，是查幣別主檔。</td>
+      <td>EUR</td>
+      <td>✅ LOV（依幣別主檔）</td>
+    </tr>
+
+    <tr>
+      <td class="f">Conversion Type</td>
+      <td>LOV／下拉（GL 換算類型）</td>
+      <td>Fusion <b>預設四種 daily conversion rate type</b>：<b>Corporate</b>（公司標準率，範例值）／<b>Spot</b>（即期率）／<b>User</b>（輸入時自填）／<b>Fixed</b>（固定率）。<i>※ 這四個是 seeded 值，<b>可確認</b>；但系統允許「自定義額外 rate type」，故實際下拉可能多出客製值——清單長度依環境而定。</i></td>
+      <td>CORPORATE</td>
+      <td>✅ 四個 seeded 值已確認 / ⚠️ 是否含客製值需 pod 確認<br><a href="https://docs.oracle.com/en/cloud/saas/financials/25c/faigl/guidelines-for-creating-conversion-rate-types.html">Guidelines for Creating Conversion Rate Types</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Business Unit</td>
+      <td>LOV 動態查詢</td>
+      <td>依環境<b>已建立的 Business Unit</b>。範例 <code>AANL_BU1</code>。查 BU 主檔，非固定 enum。</td>
+      <td>AANL_BU1</td>
+      <td>✅ LOV（依 BU 主檔）</td>
+    </tr>
+
+    <tr>
+      <td class="f">Start date</td>
+      <td>日期選擇</td>
+      <td>任意日期（生效起日）</td>
+      <td>2018-01-01 00:00:00</td>
+      <td>✅</td>
+    </tr>
+
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期選擇</td>
+      <td>任意日期（生效迄日）；留空＝無迄日（永久有效）</td>
+      <td>（空白）</td>
+      <td>✅</td>
+    </tr>
+
+    <tr>
+      <td class="f">Allow Price List Override</td>
+      <td>下拉固定清單 / 旗標</td>
+      <td><b>Y</b>（允許在交易上覆寫價目表）／<b>N</b>（不允許）。<b>預設 N</b>。<i>UI 上常呈現為勾選框；底層旗標只有 Y／N 兩值。</i></td>
+      <td>Y</td>
+      <td>✅ Y／N 已確認、預設 N<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricingstrategies-post.html">REST: Create pricing strategies</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Allow Currency Override</td>
+      <td>下拉固定清單 / 旗標</td>
+      <td><b>Y</b>（建立銷售訂單時允許覆寫幣別）／<b>N</b>（不允許）。<b>預設 N</b>。<i>UI 上常呈現為勾選框；底層旗標只有 Y／N 兩值。</i></td>
+      <td>Y</td>
+      <td>✅ Y／N 已確認、預設 N<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+  </table>
+
+  <h3>3-2 ② 綁定的清單（Strategy Lists）</h3>
+  <p>這五欄都是 <b>LOV 動態查詢</b>——下拉的內容＝<b>你前面已建好的對應清單</b>，不是固定 enum。每張清單須先存在且（執行時）為 <code>Approved</code> 才會被計價採用。</p>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Price List</td>
+      <td>LOV 動態查詢</td>
+      <td>依已建立的 <b>Price List</b>（對應工作簿 #8）。範例 <code>NL BU1 Price List 1</code>。</td>
+      <td>NL BU1 Price List 1</td>
+      <td>✅ LOV（依已建清單）<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Discount List</td>
+      <td>LOV 動態查詢</td>
+      <td>依已建立的 <b>Discount List</b>（對應 #10）。範例 <code>NL BU1 Discount List</code>。</td>
+      <td>NL BU1 Discount List</td>
+      <td>✅ LOV（依已建清單）<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Cost List</td>
+      <td>LOV 動態查詢</td>
+      <td>依已建立的 <b>Cost List</b>（成本基礎定價／毛利計算用）。範例 <code>NL BU1 Cost List1</code>。</td>
+      <td>NL BU1 Cost List1</td>
+      <td>✅ LOV（依已建清單）<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Guidelines</td>
+      <td>LOV 動態查詢</td>
+      <td>依已建立的 <b>Pricing Guidelines</b>（價格護欄，對應 #11）。範例 <code>NL BU1Pricing Guidelines</code>。</td>
+      <td>NL BU1Pricing Guidelines</td>
+      <td>✅ LOV（依已建清單）<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Shipping Rules</td>
+      <td>LOV 動態查詢</td>
+      <td>依已建立的 <b>Shipping Rules</b>（運費規則）。範例 <code>NL BU1 Shipping Rules1</code>。</td>
+      <td>NL BU1 Shipping Rules1</td>
+      <td>✅ LOV（依已建清單）<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing: Pricing Strategy</a></td>
+    </tr>
+  </table>
+  <div class="tip"><b>整體確認結論：</b>標頭 10 欄 + 綁定清單 5 欄，共 <b>15 欄</b>。其中固定 enum 的核心四項（Status、Conversion Type、Allow Price List Override、Allow Currency Override）<b>主值皆已對照官方文件確認</b>。真正需親自下拉核對的只有兩處邊界：① Status 是否有 Approved／In Progress 之外的第三值；② Conversion Type 下拉是否含環境客製的 rate type。其餘 LOV 欄位的內容依你已建立的主檔／清單而定。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（所有 ⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr>
+      <td class="f">Status 完整下拉值</td>
+      <td>官方逐字確認 <b>Approved</b> 與 <b>In Progress</b>（新建預設 In Progress、須 Approve 才可用）。UI 下拉是否另有第三值（如 Rejected）<b>文件未逐字列出</b>。Excel 實填 Approved。</td>
+      <td>進 Pricing Administration ▸ Manage Pricing Strategies ▸ 開一筆策略，點 Status 下拉，直接看全部值。</td>
+    </tr>
+    <tr>
+      <td class="f">Conversion Type 是否含客製 rate type</td>
+      <td>四個 seeded 值（Corporate／Spot／User／Fixed）<b>已確認</b>；但 Fusion 允許自定義額外 rate type，故該下拉在你環境可能更長。Excel 實填 CORPORATE（屬 seeded）。</td>
+      <td>於策略標頭點 Conversion Type 下拉；或查 Manage Conversion Rate Types 看是否有客製類型。</td>
+    </tr>
+  </table>
+  <div class="note"><b>說明：</b>LOV 欄位（Default Currency／Business Unit／Price List／Discount List／Cost List／Guidelines／Shipping Rules）<b>不列為 ⚠️</b>——它們本質就是「查主檔／已建清單」的動態值，沒有固定 enum 可供文件逐字列舉，其值正確性由「對應主檔／清單是否已建立」決定，非選項缺漏。</div>
+
+  <footer>
+    來源：① 你的 OM 配置工作簿 <code>SHEET: Pricing Strategies</code> dump（ground truth：欄位標籤、範例值、導覽路徑）；
+    ② Oracle 官方文件 ——
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-strategy.html">Administering Pricing — Pricing Strategy</a>（可掛載的清單：price/cost/discount/currency conversion list、shipping rules；Allow Currency Override；只採用 Approved 清單）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricingstrategies-post.html">REST API — Create pricing strategies</a>（Status：新建預設 In Progress、須 Approved 才可用；AllowPriceListOverrideFlag／AllowCurrencyOverrideFlag＝Y／N、預設 N）、
+    <a href="https://docs.oracle.com/en/cloud/saas/financials/25c/faigl/guidelines-for-creating-conversion-rate-types.html">Implementing Enterprise Structures and General Ledger — Guidelines for Creating Conversion Rate Types</a>（seeded daily conversion rate types：Spot／Corporate／User／Fixed，可自定義額外類型）。
+    技術名詞保留英文，解釋為繁體中文。供 OM／Pricing 配置與 1Z0-1065 學習參考。
+  </footer>
+</div>
+</body>
+</html>

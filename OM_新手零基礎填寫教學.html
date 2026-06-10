@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM 配置工作簿 — 完全新手零基礎填寫教學</title>
+<style>
+  :root{--oracle:#c74634;--oracle-dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--card:#fff;--accent:#2b6cb0;--code:#0b5394;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.85;font-size:16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px} .hero p{margin:3px 0;color:#ffe2dc;font-size:15px;max-width:800px}
+  h2{font-size:22px;color:var(--oracle-dark);margin:40px 0 8px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:17px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0} .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0} .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0} .warn b{color:#a3372a}
+  .big{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;padding:13px 18px;margin:14px 0} .big b{color:#26527d}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13.5px;color:var(--code)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:13px;font-family:Consolas,monospace}
+  table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  .q{font-weight:700;color:var(--oracle-dark)}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  ol.steps li{position:relative;padding:12px 16px 12px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;background:var(--oracle);color:#fff;width:27px;height:27px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700}
+  .chip{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 9px;margin:2px;font-size:13px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc a{color:var(--accent);text-decoration:none}.toc ol{margin:6px 0;padding-left:22px}.toc li{margin:4px 0}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>OM 配置工作簿 — 完全新手零基礎填寫教學</h1>
+    <p>假設你<b>從沒碰過 Oracle Fusion</b>。這份從「系統長怎樣、怎麼點」教起,再把每個欄位翻成「系統在問你什麼、你怎麼回答」。看完你就知道每一格要填什麼、在哪裡填。</p>
+    <p>範例公司：FORESIGHT GROUP（台灣智慧家居品牌，幣別 TWD）。先學群組一（通用設定 4 張表）。</p>
+  </div>
+
+  <div class="toc"><b>學習路線</b>
+    <ol>
+      <li><a href="#c1">先搞懂：Excel 和系統是什麼關係</a></li>
+      <li><a href="#c2">系統長怎樣、怎麼進去設定畫面</a></li>
+      <li><a href="#c3">★ 5 種欄位各怎麼點（最重要，學會這個全部都會填）</a></li>
+      <li><a href="#c4">① Profile Options 逐欄問答</a></li>
+      <li><a href="#c5">② Drop Ship 逐欄問答</a></li>
+      <li><a href="#c6">③ Order Management Parameters 逐欄問答</a></li>
+      <li><a href="#c7">④ Sales Order Approval 逐欄問答</a></li>
+      <li><a href="#c8">填完怎麼存、卡住怎麼辦</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="c1"><span class="num">1</span>先搞懂：Excel 和系統是什麼關係</h2>
+  <div class="analogy"><b>比喻：</b>這本 Excel ＝<b>答案紙</b>;Oracle Fusion 系統 ＝<b>考卷</b>。<br>你不是在 Excel 裡操作系統。流程是：① 在 Excel 上想好/記下每格要填什麼 → ② 打開 Fusion 系統,照著答案一格一格輸入進去。<br>Excel 同時是「填之前的草稿」+「填之後的紀錄(交接、搬環境用)」。</div>
+  <div class="big"><b>所以你要做兩件事：</b>(1) 看懂 Excel 每格要填什麼(這份教你);(2) 在系統對應畫面把值打進去(這份也教你畫面怎麼點)。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>系統長怎樣、怎麼進去設定畫面</h2>
+  <p>所有 OM 設定都在一個叫 <b>「設定與維護 Setup and Maintenance」</b>的地方。進去的固定動作：</p>
+  <ol class="steps">
+    <li>登入 Fusion → 左上角點 <span class="kbd">≡</span>(導覽選單 Navigator)。</li>
+    <li>找到並點 <span class="kbd">設定與維護 Setup and Maintenance</span>。</li>
+    <li>畫面右邊有個 <span class="kbd">🔍 搜尋任務 Search Tasks</span>(放大鏡)。<b>每張表都靠這個搜尋進去。</b></li>
+    <li>在搜尋框打那張表的「任務名」(英文),例如 <code>Manage Order Management Parameters</code> → Enter → 點搜尋結果進入。</li>
+  </ol>
+  <div class="note"><b>記住這句：</b>「要填哪張表,就在『搜尋任務』打那張表的英文任務名」。每張表開頭都有寫 📍 導覽路徑,最後一段就是任務名。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 5 種欄位各怎麼點（學會這個，全部表都會填）</h2>
+  <p class="lead">不管哪張表,欄位就這 5 種長相。認得出是哪種、知道怎麼點,就會填了。</p>
+  <table>
+    <tr><th>欄位種類</th><th>畫面長怎樣</th><th>你要做什麼</th><th>例子</th></tr>
+    <tr><td><b>① 自由輸入</b><br>(打字)</td><td>一個空白框,游標可打字</td><td>直接打你要的文字/名稱</td><td>規則名稱打 <code>FG High Value Order Approval</code></td></tr>
+    <tr><td><b>② 下拉選單</b><br>(固定選項)</td><td>框右邊有個小三角 ▾</td><td>點 ▾ → 從<b>固定清單</b>挑一個。不能自己打</td><td>Status 點 ▾ 選 <code>Active</code></td></tr>
+    <tr><td><b>③ LOV 放大鏡</b><br>(查主檔)</td><td>框右邊有 🔍 或「Search…」</td><td>點 🔍 → 跳出搜尋視窗 → 打關鍵字找 → 勾選 → OK。<b>選的是系統裡已存在的東西</b>(客戶/品項/組織/人員)</td><td>核准者 User Name 點 🔍 搜 <code>FG_MGR01</code> 選他</td></tr>
+    <tr><td><b>④ 勾選框</b><br>(是/否)</td><td>一個小方格 ☐</td><td>要啟用就打勾 ☑;不要就留空</td><td>Activate Rule 打勾</td></tr>
+    <tr><td><b>⑤ 日期</b></td><td>框右邊有 📅 月曆圖</td><td>點 📅 選日期,或直接打 2026-01-01</td><td>Effective Start Date 選今天</td></tr>
+  </table>
+  <div class="warn"><b>新手最常搞混 ②下拉 vs ③LOV：</b>下拉是「固定幾個選項挑一個」(像 Yes/No);LOV 是「去資料庫裡找一個已存在的東西」(像找某個客戶)。看框右邊是 ▾(下拉) 還是 🔍(LOV) 就知道。</div>
+  <div class="note"><b>還有兩種特殊：</b>「自動帶出」＝你選了 A,B 欄系統自己填好,你不用動;「內建/唯讀」＝系統已填、不能改,看看就好。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>① Profile Options 逐欄問答</h2>
+  <p>📍 搜尋任務打 <code>Manage Administrator Profile Values</code></p>
+  <div class="big"><b>這張表在做什麼(白話)：</b>Oracle 有上百個「系統開關」,你不是建新的,是<b>把 3 個既有開關找出來、設定它的值</b>。所以你會用很多「搜尋」。</div>
+  <table>
+    <tr><th>系統在問你什麼（白話）</th><th>你怎麼回答（FORESIGHT）</th><th>畫面怎麼操作</th></tr>
+    <tr><td class="q">你要設定哪個開關？</td><td>3 個：MSP_DEFAULT_ASSIGNMENT_SET、MSC_SRC_ASSIGNMENT_CATALOG、RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</td><td>③LOV/搜尋：在 Profile Code 搜尋框打代碼找出來(不能自己打發明的)</td></tr>
+    <tr><td class="q">這個開關影響範圍多大？(Profile Level)</td><td>都選 <code>Site</code>(全公司一致)</td><td>②下拉：點 ▾ 選 Site</td></tr>
+    <tr><td class="q">MSP 開關要指向哪套「找貨來源」？</td><td><code>FG Assignment Set</code>(就是 ⑰ 那張表建的)</td><td>③LOV：搜尋選已建好的指派集</td></tr>
+    <tr><td class="q">MSC 要參照哪本型錄？</td><td><code>FG Planning Catalog</code></td><td>③LOV 搜尋選</td></tr>
+    <tr><td class="q">RCS 服務期間用什麼單位類別？</td><td><code>Time</code>(時間)</td><td>③LOV 選</td></tr>
+  </table>
+  <h3>🔽 下拉選項逐一說明</h3>
+  <table>
+    <tr><th>欄位</th><th>選項</th><th>這個選項是什麼意思</th><th>FORESIGHT 選</th></tr>
+    <tr><td rowspan="3"><b>Profile Level</b><br>(影響範圍)</td><td><code>Site</code></td><td>整個環境的全域預設,所有使用者、所有應用一致</td><td>✅ 三個都選 Site</td></tr>
+    <tr><td><code>Product</code></td><td>只對「某個應用程式」生效(較少用)</td><td>—</td></tr>
+    <tr><td><code>User</code></td><td>只對「某個使用者」生效(個人化)</td><td>—</td></tr>
+  </table>
+  <p style="font-size:13.5px;color:#5b6770">優先序：User ＞ Product ＞ Site(越具體越優先,會蓋過範圍大的)。FORESIGHT 全公司一致 → 用最廣的 Site。</p>
+  <h3>🗂️ 要自己準備的（LOV／搜尋型欄位）</h3>
+  <table>
+    <tr><th>欄位</th><th>你要先設定/準備什麼</th><th>為什麼</th></tr>
+    <tr><td><b>Profile Display Code</b></td><td>不用準備——Oracle <b>內建</b>,用搜尋把 3 個既有 code 找出來</td><td>這些是系統出廠就有的開關,你不能發明新的</td></tr>
+    <tr><td><b>Value（MSP_DEFAULT_ASSIGNMENT_SET）</b></td><td>先在 <b>⑰ Sourcing Assignment Set</b> 建好 <code>FG Assignment Set</code>,這裡才搜得到</td><td>這個開關是在告訴系統「GOP 找貨時用哪一套來源指派」,沒指到就找不到貨</td></tr>
+    <tr><td><b>Value（MSC_SRC_ASSIGNMENT_CATALOG）</b></td><td>先有一本<b>產品型錄(Catalog)</b> <code>FG Planning Catalog</code></td><td>當你用「品項類別」決定來源時,系統要靠型錄認得類別</td></tr>
+    <tr><td><b>Value（RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS）</b></td><td>選內建的 UOM Class <code>Time</code>(通常已存在)</td><td>保固/服務的「期間」要有預設的時間計量單位類別</td></tr>
+  </table>
+  <h3>這 3 個內建開關各是什麼？（先懂它在幹嘛再填）</h3>
+  <table>
+    <tr><th>Profile Code</th><th>系統顯示全名（模組）</th><th>它在控制什麼（白話）</th><th>何時才需要</th></tr>
+    <tr><td><code>MSP_DEFAULT_ASSIGNMENT_SET</code></td><td>Order Promising Sourcing Assignment Set（Global Order Promising）</td><td><b>GOP 的「預設找貨地圖」</b>——系統做交期承諾(ATP)、供應分配時，預設用哪一套 Sourcing Assignment Set。指向 ⑰ 你建的指派集</td><td>用 GOP 承諾/找貨就要；沒設 ATP 找不到供應來源</td></tr>
+    <tr><td><code>MSC_SRC_ASSIGNMENT_CATALOG</code></td><td>Catalog for Sourcing Assignments（Planning Common）</td><td>來源指派用<b>「品項類別 Category」</b>分配時，要靠哪一本<b>型錄</b>才認得這些類別</td><td>只有在 ⑰ 用 Category 層級指派才需要</td></tr>
+    <tr><td><code>RCS_DEFAULT_UOM_SERVICE_DURATION_CLASS</code></td><td>SCM Common: Default Service Duration Class（UOM）</td><td><b>「服務/保固期間」預設用哪個 UOM Class</b>（單位類別）。例：保固 12 個月，用它決定期間單位；通常設 <code>Time</code>（含日/月/年）</td><td>有賣保固/服務（Coverage ⑨）才需要</td></tr>
+  </table>
+  <p style="font-size:13px;color:#5b6770">字首是 Oracle 內部模組碼：<b>MSP</b>=Global Order Promising、<b>MSC</b>=Supply Chain Planning、<b>RCS</b>=SCM Common。三個都是出廠內建，用搜尋找出來、設定它的值。</p>
+  <div class="warn"><b>順序提醒：</b>MSP 要指向的「FG Assignment Set」必須<b>先在 ⑰ 建好</b>,這裡才搜得到。所以這張表通常<b>最後填</b>。</div>
+
+  <!-- 5 -->
+  <h2 id="c5"><span class="num">5</span>② Drop Ship Financial Flows 逐欄問答</h2>
+  <p>📍 搜尋任務打 <code>Manage Drop Ship Financial Flows</code>　(只有要做「供應商直送客戶」才填,沒有就跳過)</p>
+  <div class="big"><b>這張表在做什麼：</b>FORESIGHT 的視訊門鈴由深圳工廠直接寄給客戶,公司自己不碰貨。這張表設定「貨直送、但帳怎麼在公司內部走」。分三段填。</div>
+  <table>
+    <tr><th>系統在問你什麼</th><th>你怎麼回答</th><th>畫面怎麼操作</th></tr>
+    <tr><td class="q">這條財務流程叫什麼？</td><td><code>FG Drop Ship Flow</code></td><td>①自由輸入</td></tr>
+    <tr><td class="q">貨的「所有權」什麼時候從供應商轉到我們？</td><td><code>ASN From Supplier</code>(供應商一送出貨通知就轉)</td><td>②下拉(只有兩個選項)</td></tr>
+    <tr><td class="q">這條流程啟用嗎？</td><td><code>Active</code></td><td>②下拉 Active/Inactive</td></tr>
+    <tr><td class="q">哪些交易才走這條流程？</td><td>只有深圳供應商：<code>Supplier = FG_Supplier_SZ</code></td><td>設定規則(選供應商)</td></tr>
+    <tr><td class="q">誰對客戶開單賣貨？(Selling BU)</td><td><code>FG_TW_BU1</code>(台北 BU)</td><td>③LOV 選 BU</td></tr>
+    <tr><td class="q">哪個組織負責向供應商下單、做帳？(Receiving Trade Org)</td><td><code>TPE1</code>(台北倉)</td><td>③LOV 選庫存組織。★最關鍵一格</td></tr>
+    <tr><td class="q">收貨方 BU / 法人？</td><td>FG_TW_BU1 / FG_TW_LE1（系統自動）</td><td>自動帶出,不用動</td></tr>
+  </table>
+
+  <h3>🔽 下拉選項逐一說明</h3>
+  <table>
+    <tr><th>欄位</th><th>選項</th><th>這個選項是什麼意思</th><th>FORESIGHT 選</th></tr>
+    <tr><td rowspan="2"><b>Supplier Ownership Change Event</b><br>(所有權何時轉移)</td><td><code>ASN From Supplier</code></td><td>供應商在系統送出「出貨通知(ASN)」的當下,貨的所有權就轉到你公司。最即時、最常用</td><td>✅</td></tr>
+    <tr><td><code>AP Invoice Match</code></td><td>等供應商寄來應付帳款發票、且系統比對成功後才轉移。比較晚</td><td>—</td></tr>
+    <tr><td rowspan="2"><b>Status</b></td><td><code>Active</code></td><td>啟用——這條財務流程會被套用</td><td>✅</td></tr>
+    <tr><td><code>Inactive</code></td><td>停用——保留設定但目前不作用</td><td>—</td></tr>
+  </table>
+  <h3>🗂️ 要自己準備的（LOV／搜尋型欄位）</h3>
+  <table>
+    <tr><th>欄位</th><th>你要先設定/準備什麼</th><th>為什麼</th></tr>
+    <tr><td><b>Selling BU</b></td><td>先有業務單位(BU) <code>FG_TW_BU1</code>(企業結構設定)</td><td>決定「誰對客戶開單賣這筆貨」</td></tr>
+    <tr><td><b>Selling Legal Entity</b></td><td>先有法人 <code>FG_TW_LE1</code></td><td>決定「誰對客戶開發票、負法律與財務責任」</td></tr>
+    <tr><td><b>Receiving Trade Organization</b></td><td>先有庫存組織 <code>TPE1</code></td><td>★貨雖直送客戶,系統仍要有個組織「向供應商下採購單、做收貨/出貨會計」</td></tr>
+    <tr><td><b>Requisition BU</b></td><td>先有 BU</td><td>決定「由哪個單位發出採購申請」</td></tr>
+    <tr><td><b>Qualifier 的 Supplier</b></td><td>先建供應商主檔 <code>FG_Supplier_SZ</code></td><td>要指定「哪個供應商的交易」才走這條代運流程</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 id="c6"><span class="num">6</span>③ Order Management Parameters 逐欄問答</h2>
+  <p>📍 搜尋任務打 <code>Manage Order Management Parameters</code>　(這張是地基,<b>一定要填</b>)</p>
+  <div class="big"><b>這張表在做什麼：</b>一堆「OM 的總開關」。最重要的是第一個——沒設它連訂單都建不起來。</div>
+  <table>
+    <tr><th>系統在問你什麼</th><th>你怎麼回答（FORESIGHT）</th><th>畫面怎麼操作</th></tr>
+    <tr><td class="q">用哪個組織來「驗證品項」？(Item Validation Organization)</td><td>範圍 All Business Units;組織 <code>FG_IMO</code></td><td>②下拉選 All BU + ③LOV 選組織。★必填,沒填訂單建不起來</td></tr>
+    <tr><td class="q">代運/B2B 的採購要掛在誰名下？(Preparer)</td><td><code>#FG_BUYER01</code></td><td>③LOV 選使用者</td></tr>
+    <tr><td class="q">銷售訂單要不要走核准流程？</td><td><code>Yes</code>(FORESIGHT 大額單要簽)</td><td>②下拉 Yes/No</td></tr>
+    <tr><td class="q">保固服務從哪天起算？</td><td><code>Shipment Date</code>(出貨日)</td><td>②下拉 出貨日/交貨日</td></tr>
+    <tr><td class="q">送出時要不要做信用檢查？</td><td><code>Yes</code></td><td>②下拉 Yes/No</td></tr>
+    <tr><td class="q">信用檢查沒過怎麼辦？</td><td>送出但對問題明細掛 Hold</td><td>②下拉</td></tr>
+    <tr><td class="q">要不要查貿易合規？</td><td><code>No</code>(只做台灣)</td><td>②下拉 Yes/No</td></tr>
+    <tr><td class="q">(Pricing)週期計費用什麼單位類別？</td><td><code>Time</code></td><td>③LOV</td></tr>
+    <tr><td class="q">(Pricing)品類定價用哪本型錄？</td><td><code>FG_Items_Catalog</code></td><td>③LOV。⚠️ 別像原範本誤填 Time</td></tr>
+  </table>
+
+  <h3>🔽 下拉選項逐一說明</h3>
+  <table>
+    <tr><th>欄位</th><th>選項</th><th>這個選項是什麼意思</th><th>FORESIGHT 選</th></tr>
+    <tr><td rowspan="2"><b>Business Units</b><br>(每個參數都有)</td><td><code>All Business Units</code></td><td>這個參數套用到公司所有 BU</td><td>✅(全公司一致)</td></tr>
+    <tr><td>指定某 BU</td><td>只對你選的那一個 BU 生效</td><td>—</td></tr>
+    <tr><td rowspan="2"><b>Start Approval Process for Sales Orders</b></td><td><code>Yes</code></td><td>啟用訂單核准——送出時系統會去查核准規則(④)</td><td>✅</td></tr>
+    <tr><td><code>No</code></td><td>不啟用——訂單直接放行,不簽核</td><td>—</td></tr>
+    <tr><td rowspan="2"><b>Coverage Start Date</b><br>(保固起算)</td><td><code>Shipment Date</code></td><td>保固從「出貨日」起算</td><td>✅</td></tr>
+    <tr><td><code>Delivery Date</code></td><td>保固從「送達客戶日」起算</td><td>—</td></tr>
+    <tr><td rowspan="2"><b>Credit Check Failure at Order Submit</b><br>(信用檢查沒過怎麼辦)</td><td>Save the order in draft（存草稿）</td><td>檢查沒過 → 整張單存成草稿、不送出</td><td>—</td></tr>
+    <tr><td>Submit the Order With Hold（送出但掛 Hold）</td><td>照樣送出,但對沒過的明細掛 Hold,擋住不出貨直到解除</td><td>✅(維持出貨彈性)</td></tr>
+    <tr><td><b>Activate Credit Check on Order Submit</b></td><td><code>Yes</code> / <code>No</code></td><td>Yes＝送出時執行信用檢查;No＝不檢查</td><td>Yes</td></tr>
+    <tr><td><b>Check for Trade Compliance…</b></td><td><code>Yes</code> / <code>No</code></td><td>Yes＝送出時依貿易合規(出口管制等)驗證;No＝不驗</td><td>No(只做台灣)</td></tr>
+  </table>
+  <h3>🗂️ 要自己準備的（LOV／搜尋型欄位）</h3>
+  <table>
+    <tr><th>欄位</th><th>你要先設定/準備什麼</th><th>為什麼</th></tr>
+    <tr><td><b>Item Validation Organization 的組織</b></td><td>先有庫存組織(通常是項目主檔組織 Item Master Org) <code>FG_IMO</code></td><td>★訂單上的品項要「對著某個組織」驗證它存不存在、能不能賣;沒設訂單建不起來</td></tr>
+    <tr><td><b>Preparer Name</b></td><td>先有使用者/員工帳號 <code>#FG_BUYER01</code></td><td>代運/B2B 會自動產生採購申請,要掛一個人當發起人</td></tr>
+    <tr><td><b>Default Price Periodicity UOM Class</b></td><td>UOM Class <code>Time</code>(內建通常已有)</td><td>訂閱/週期計費要有時間單位類別</td></tr>
+    <tr><td><b>Product Catalogs</b></td><td>先建產品型錄 <code>FG_Items_Catalog</code></td><td>用品項類別做定價/成本時要參照型錄(⚠️ 別誤填成 Time)</td></tr>
+  </table>
+
+  <!-- 7 -->
+  <h2 id="c7"><span class="num">7</span>④ Sales Order Approval 逐欄問答</h2>
+  <p>📍 搜尋任務打 <code>Manage Order Approval Rules</code>　(要訂單核准才填;前置：③ 那題已設 Yes)</p>
+  <div class="big"><b>這張表在做什麼：</b>寫一句「如果…就…否則…」的規則。FORESIGHT 政策：訂單超過 NT$10 萬要經理簽。</div>
+  <table>
+    <tr><th>系統在問你什麼</th><th>你怎麼回答（FORESIGHT）</th><th>畫面怎麼操作</th></tr>
+    <tr><td class="q">這條規則叫什麼？優先序？</td><td>FG High Value Order Approval / Medium</td><td>①自由輸入 + ②下拉</td></tr>
+    <tr><td class="q">啟用嗎？何時生效？</td><td>打勾 / 2026-01-01</td><td>④勾選 + ⑤日期</td></tr>
+    <tr><td class="q">(如果)什麼條件要攔下來簽？</td><td>訂單總額 > 100000</td><td>選屬性 Order Total Amount(②) + 運算子 >(②) + 打 100000(①)</td></tr>
+    <tr><td class="q">還要再加條件嗎？</td><td>而且 Primary = Yes</td><td>點 AND 加第二條件。★防重複核准,一定要加</td></tr>
+    <tr><td class="q">(就)派給誰、要不要簽？</td><td>指定人 / 必須核准</td><td>②下拉 Assign to individual + Approval required</td></tr>
+    <tr><td class="q">那個人是誰？</td><td><code>#FG_MGR01</code>(業務經理)</td><td>②下拉 Specific Worker + ③LOV 搜尋選人</td></tr>
+    <tr><td class="q">(否則)不符條件的單怎麼辦？</td><td>≤10 萬派給組長 <code>#FG_LEAD01</code></td><td>ELSE 區,同上結構</td></tr>
+  </table>
+  <h3>🔽 下拉選項逐一說明</h3>
+  <p><b>Priority（規則優先序）</b></p>
+  <table>
+    <tr><th>選項</th><th>意思</th></tr>
+    <tr><td><code>High</code> / <code>Medium</code> / <code>Low</code></td><td>多條規則同時符合時,誰先被套用(High 最先)。FORESIGHT 只有一條,選 Medium 即可。<br>⚠️ 此三值依環境,進系統點下拉確認實際有哪些。</td></tr>
+  </table>
+  <p><b>Create Condition Attribute（用訂單的哪個欄位來判斷）— 常用選項</b></p>
+  <table>
+    <tr><th>選項</th><th>意思（什麼時候用）</th></tr>
+    <tr><td><code>Order Total Amount</code></td><td>訂單總金額(FORESIGHT 用這個判大額)</td></tr>
+    <tr><td><code>Primary</code></td><td>是否為「主要金額」。★金額條件一定要再加 Primary=Yes,否則重複核准</td></tr>
+    <tr><td><code>Customer</code></td><td>特定客戶才要核准</td></tr>
+    <tr><td><code>Item</code> / <code>Product Category</code></td><td>特定品項/品類才要核准</td></tr>
+    <tr><td><code>Ordered Quantity</code></td><td>數量超過多少才要核准</td></tr>
+    <tr><td><code>Business Unit</code> / <code>Order Type</code></td><td>特定 BU / 訂單型別才要核准</td></tr>
+  </table>
+  <p><b>Operator（比較方式）</b></p>
+  <table>
+    <tr><th>選項</th><th>意思</th></tr>
+    <tr><td><code>greater than (&gt;)</code> / <code>less than (&lt;)</code></td><td>大於 / 小於(FORESIGHT 用 &gt;)</td></tr>
+    <tr><td><code>greater/less than or equal to</code></td><td>大於等於 / 小於等於</td></tr>
+    <tr><td><code>is equal to</code> / <code>is not equal to</code></td><td>等於 / 不等於(Primary=Yes 用 is equal to)</td></tr>
+    <tr><td><code>between</code> / <code>not between</code></td><td>在某區間內 / 外</td></tr>
+    <tr><td><code>is blank</code> / <code>is not blank</code></td><td>空 / 非空(選用欄位常先判 not blank)</td></tr>
+    <tr><td><code>contains</code> / <code>starts with</code></td><td>包含 / 開頭為(文字類)</td></tr>
+  </table>
+  <p style="font-size:13px;color:#5b6770">註：實際出現的運算子會依屬性型別而異(金額類出現 &gt;/&lt;/between,不會出現 contains)。</p>
+  <p><b>Action（要派給誰核准的方式）</b></p>
+  <table>
+    <tr><th>選項</th><th>意思</th><th>還要設定什麼</th></tr>
+    <tr><td><code>Assign to individual</code></td><td>指定某一個人(FORESIGHT 用這個,最直接)</td><td>選 Specific Worker + 填那個人</td></tr>
+    <tr><td><code>Assign to approval group</code></td><td>派給一個「預先建好的核准群組」(一群人)</td><td>要先建 Approval Group</td></tr>
+    <tr><td><code>Assign to job level</code></td><td>沿職級往上簽,直到某職等</td><td>要先設好 Job Level</td></tr>
+    <tr><td><code>Assign to supervisory hierarchy</code></td><td>沿「主管鏈」往上簽(員工→主管→主管的主管)</td><td>要先維護 HCM 主管關係</td></tr>
+    <tr><td><code>Assign to position hierarchy</code></td><td>沿「職位鏈」往上簽</td><td>要先建職位階層</td></tr>
+  </table>
+  <p><b>Required Action（要不要擋單）</b></p>
+  <table>
+    <tr><th>選項</th><th>意思</th><th>FORESIGHT</th></tr>
+    <tr><td><code>Approval required</code></td><td>★必須這個人核准,訂單才會放行</td><td>✅</td></tr>
+    <tr><td><code>Information only (FYI)</code></td><td>只發通知給他知道,不會擋訂單</td><td>—</td></tr>
+    <tr><td><code>Automatic</code></td><td>系統自動核准或駁回(不需人)</td><td>—</td></tr>
+  </table>
+  <p><b>Assigned To（指定人時選誰）</b></p>
+  <table>
+    <tr><th>選項</th><th>意思</th></tr>
+    <tr><td><code>Specific Worker</code></td><td>指定某一位員工(FORESIGHT 用這個,接著在 User Name 填那個人)</td></tr>
+    <tr><td>（其他如 Requester/Preparer…）</td><td>依文件型別出現,OM 訂單核准主要用 Specific Worker</td></tr>
+  </table>
+  <h3>🗂️ 要自己準備的（LOV／搜尋型欄位）</h3>
+  <table>
+    <tr><th>欄位</th><th>你要先設定/準備什麼</th><th>為什麼</th></tr>
+    <tr><td><b>User Name（核准者）</b></td><td>先有員工帳號 <code>#FG_MGR01</code>、<code>#FG_LEAD01</code>,且<b>有核准權限</b></td><td>★沒有這個人、或他沒權限,訂單會卡住沒人能簽</td></tr>
+    <tr><td><b>條件用到的 Customer / Item</b>(若有)</td><td>先有客戶/品項主檔</td><td>條件要指到特定客戶/品項時,得從主檔搜尋選取</td></tr>
+    <tr><td><b>(視 Action)Approval Group / Job Level / 主管階層</b></td><td>若不是用「指定人」,要先建對應的群組/職級/主管關係</td><td>系統要靠這些結構決定往上簽給誰</td></tr>
+  </table>
+  <div class="warn"><b>新手提醒：</b><code>#FG_MGR01</code> 要是系統裡<b>真的存在、且有核准權限</b>的人。隨便打一個不存在的,訂單會卡住沒人能簽。</div>
+
+  <!-- 8 -->
+  <h2 id="c8"><span class="num">8</span>填完怎麼存、卡住怎麼辦</h2>
+  <h3>每張表填完的收尾</h3>
+  <ol class="steps">
+    <li>大部分表：右上角按 <span class="kbd">Save and Close</span> 存檔。</li>
+    <li>核准規則(④)特別：要先勾 <span class="kbd">Activate</span>(燈轉綠) → 再按 <span class="kbd">Publish</span> 才真的生效。</li>
+    <li>Profile(①)：按 <span class="kbd">Save and Close</span>。</li>
+  </ol>
+  <h3>卡住時的自救順序</h3>
+  <table>
+    <tr><th>狀況</th><th>怎麼辦</th></tr>
+    <tr><td>找不到某張表的畫面</td><td>回「設定與維護 → 搜尋任務」,打那張表的英文任務名(每張表開頭 📍 那段)</td></tr>
+    <tr><td>LOV 搜不到要選的東西</td><td>代表那東西還沒建。先去建它(例：找不到 FG Assignment Set → 先做 ⑰)</td></tr>
+    <tr><td>不知道某欄是下拉還是要打字</td><td>看框右邊：▾＝下拉、🔍＝搜尋(LOV)、📅＝日期、☐＝勾選、都沒有＝打字</td></tr>
+    <tr><td>下拉裡沒有我想要的值</td><td>那個值可能依你公司環境才有(⚠️),或拼法不同。問系統管理員或看官方文件</td></tr>
+    <tr><td>不確定填什麼</td><td>對照 <code>OM_036_FORESIGHT_GROUP_模擬填寫.xlsx</code> 的「為什麼這樣填」欄</td></tr>
+  </table>
+
+  <footer>
+    搭配檔案：native 對照版（業務_OM_036_FORESIGHT_native模擬_可對照.xlsx，看填好的真實長相）、模擬填寫版（含「為什麼」）、空白給客戶填版。本頁只涵蓋群組一（通用 4 表）；群組二（定價）、群組三（GOP）欄位的操作方式完全一樣（就是第 3 節那 5 種），需要可再出。
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Pricing Segments 管理定價分群 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Manage Pricing Segments　管理定價分群</h1>
+    <p>分頁 #07 · Oracle Order Management / Pricing 配置工作簿 — 逐欄完整選項確認</p>
+    <p>把客戶依「買方特徵」分群，每群對應一個 <code>Pricing Segment</code>，後續由 Pricing Strategy Assignment 接力決定該群用哪套定價策略。</p>
+    <div class="meta">
+      <span>Window：Manage Pricing Segment</span>
+      <span>配置類型：Customer Input Required</span>
+      <span>分區塊：①分群矩陣（單一區塊）</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Navigation：Pricing Administration &gt; Tasks &gt; Pricing Strategies &gt; Manage Pricing Segments</div>
+
+  <div class="toc">
+    <b>本頁目錄</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單</a></li>
+    </ol>
+  </div>
+
+  <!-- ===================== §1 ===================== -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑬（區隔名被指派）<br><b>被指向 / 依賴 ←：</b>← ⑥（客戶屬性）<br><b>關鍵連動理由：</b>區隔名稱要和 ⑬ 一字不差對上；系統拿客戶的 ⑥ 屬性比對這裡的條件來歸群。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">
+    <b>Pricing Segment（定價分群）＝把買方依特徵分箱的「規則矩陣」。</b>
+    你用 5 個維度（Revenue Potential / Customer Size / Cost To Serve / Customer Value / Customer Rating）描述一群客戶的買方畫像，
+    每一列的 5 個維度組合 → 對應一個你自己命名的 <code>Pricing Segment</code>。
+  </p>
+  <div class="analogy"><b>類比：</b>像把客戶丟進「分類盒」。盒子的標籤（如「大客戶/高價值/低服務成本」）就是 5 個維度的組合；盒子的名字就是 Pricing Segment。一個客戶的 Pricing Profile（#06）拿去比對這張矩陣，落到哪一列、就被歸到哪個 Segment。</div>
+  <div class="note"><b>心智模型：</b>5 維度＝<i>條件</i>，Pricing Segment＝<i>結果（分群名）</i>，Precedence＝<i>多列同時命中時誰先贏</i>。這 5 個維度與 #06 Customer Pricing Profile 的同名欄位是<b>同一組維度值</b>（profile 在客戶身上填值，segment 在這裡定義「值的組合 → 分群」）。</div>
+
+  <!-- ===================== §2 ===================== -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">dump 區塊 <code>Pricing Segment</code> 已填 3 列分群（第 8–10 列）。Start Date 一律 2018-01-01，End Date 留空。</p>
+  <table>
+    <tr>
+      <th>Revenue Potential</th><th>Customer Size</th><th>Cost To Serve</th>
+      <th>Customer Value</th><th>Customer Rating</th><th>Pricing Segment</th>
+      <th>Precedence</th><th>Start Date</th><th>End Date</th>
+    </tr>
+    <tr>
+      <td>Very High</td><td>Large</td><td>Low</td><td>Very High</td><td>Very High</td>
+      <td>AA NL BU1 Pricing Group1</td><td>20</td><td>2018-01-01</td><td>—</td>
+    </tr>
+    <tr>
+      <td>Medium</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Medium</td>
+      <td>AA NL BU1 Pricing Group2</td><td>10</td><td>2018-01-01</td><td>—</td>
+    </tr>
+    <tr>
+      <td>Low</td><td>Small</td><td>Low</td><td>Medium</td><td>Medium</td>
+      <td>AA NL BU2 Pricing Group1</td><td>30</td><td>2018-01-01</td><td>—</td>
+    </tr>
+  </table>
+  <div class="note"><b>觀察：</b>Excel 出現的維度值集合為 <code>Very High / Medium / Low</code>（程度維度）與 <code>Large / Medium / Small</code>（Customer Size）。這些值與 Oracle 官方文件的<i>範例</i>一致，但官方文件未把它們列為「固定封閉清單」（見 §3 說明）。</div>
+
+  <!-- ===================== §3 ===================== -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">
+    把 Excel <code>Pricing Segment</code> 分頁<b>每一欄</b>對到 Manage Pricing Segments 矩陣的實際控制項：是哪種控制項、真實環境的完整選項、Excel 值是否合法。
+    <b>✅＝官方文件已確認；⚠️＝文件未逐字列出固定清單，需在你的 pod 下拉確認。</b>
+  </p>
+
+  <div class="warn"><b>關鍵發現（不可忽略）：</b>5 個分群維度（Revenue Potential / Customer Size / Cost To Serve / Customer Value / Customer Rating）的可選值，Oracle 官方文件<b>只以「範例」形式出現</b>（如 high revenue potential、Large size、medium cost to serve），<b>從未逐字列出一份封閉的固定 enum</b>。實務上這些是定價維度結構（Pricing Dimension Structure / value set）所驅動的值，常為部署可配置。故下表這 5 欄一律標 <b>⚠️</b>，<b>不編造「就是 High/Medium/Low 三值」這種封閉宣稱</b>。</div>
+
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Revenue Potential</td>
+      <td>下拉</td>
+      <td>分群維度之一（買方「營收潛力」程度）。官方文件以範例呈現 <b>High</b> 等程度值，Excel 另出現 <b>Very High / Medium / Low</b>。<i>官方未逐字列出此維度的完整封閉清單；實際可選值由部署的定價維度 value set 決定。</i></td>
+      <td>Very High / Medium / Low</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">文件僅範例，無逐字清單</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Size</td>
+      <td>下拉</td>
+      <td>分群維度之一（客戶規模）。官方範例出現 <b>Large</b>；Excel 出現 <b>Large / Medium / Small</b>。<i>官方未逐字列出完整封閉清單。</i></td>
+      <td>Large / Medium / Small</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">文件僅範例，無逐字清單</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Cost To Serve</td>
+      <td>下拉</td>
+      <td>分群維度之一（服務該客戶的成本程度）。官方範例出現 <b>Low / Medium</b>；Excel 出現 <b>Low / Medium</b>。<i>官方未逐字列出完整封閉清單。</i></td>
+      <td>Low / Medium</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">文件僅範例，無逐字清單</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Value</td>
+      <td>下拉</td>
+      <td>分群維度之一（客戶對你的價值程度）。官方範例出現 <b>High</b>（“highly valued”）；Excel 出現 <b>Very High / Medium</b>。<i>官方未逐字列出完整封閉清單。</i></td>
+      <td>Very High / Medium</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">文件僅範例，無逐字清單</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Rating</td>
+      <td>下拉</td>
+      <td>分群維度之一（客戶評等，依歷史/未來展望/關係而定）。官方範例出現 <b>High / Medium</b>；Excel 出現 <b>Very High / Medium</b>。<i>官方未逐字列出完整封閉清單。</i></td>
+      <td>Very High / Medium</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">文件僅範例，無逐字清單</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Pricing Segment</td>
+      <td>自由輸入</td>
+      <td>任意文字 — 此分群的名稱，由你自訂。<i>非下拉，無固定選項。</i></td>
+      <td>AA NL BU1 Pricing Group1 / Group2 / AA NL BU2 Pricing Group1</td>
+      <td>✅ 自訂名稱<br><span style="color:var(--muted)">Create Pricing Segment Matrix</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Precedence</td>
+      <td>數字</td>
+      <td>數值輸入 — 多列分群同時命中時的<b>優先序</b>。<i>非 enum；官方未逐字定義「數字越小越優先」或「越大越優先」的方向，需在 pod 比對驗證。</i></td>
+      <td>20 / 10 / 30</td>
+      <td>⚠️ 需 pod 確認<br><span style="color:var(--muted)">優先方向文件未明示</span></td>
+    </tr>
+
+    <tr>
+      <td class="f">Start Date</td>
+      <td>日期</td>
+      <td>日期選擇 — 分群矩陣此列生效日。<i>非 enum。</i></td>
+      <td>2018-01-01</td>
+      <td>✅ 日期控制項</td>
+    </tr>
+
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期</td>
+      <td>日期選擇 — 失效日，留空＝無期限。<i>非 enum。</i></td>
+      <td>（空白）</td>
+      <td>✅ 日期控制項</td>
+    </tr>
+  </table>
+
+  <div class="note"><b>整體確認結論：</b>9 欄中，<b>5 欄分群維度</b>＋<b>Precedence</b> 共 6 項需 pod 下拉/方向確認；<code>Pricing Segment</code>（自由輸入）與 <code>Start/End Date</code>（日期）3 項屬非 enum 控制項，無封閉清單需驗。Excel 已填值與官方<i>範例值</i>一致，但「是否為唯一合法值集合」必須在實際環境的下拉確認。</div>
+
+  <!-- ===================== §4 ===================== -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr>
+      <td class="f">Revenue Potential</td>
+      <td>官方僅範例，未逐字列出完整固定清單</td>
+      <td>進 Manage Pricing Segments &gt; Create Pricing Segment Matrix，點該欄下拉，記錄所有可選值；比對 Excel 的 Very High / Medium / Low 是否都在內</td>
+    </tr>
+    <tr>
+      <td class="f">Customer Size</td>
+      <td>官方僅範例（Large），未逐字列出完整清單</td>
+      <td>同上，下拉確認是否含 Large / Medium / Small（及是否有其他值）</td>
+    </tr>
+    <tr>
+      <td class="f">Cost To Serve</td>
+      <td>官方僅範例（Low/Medium），未逐字列出完整清單</td>
+      <td>同上，下拉確認 Low / Medium 是否合法、是否另有 High 等值</td>
+    </tr>
+    <tr>
+      <td class="f">Customer Value</td>
+      <td>官方僅範例（High），未逐字列出完整清單</td>
+      <td>同上，下拉確認 Very High / Medium 是否合法</td>
+    </tr>
+    <tr>
+      <td class="f">Customer Rating</td>
+      <td>官方僅範例（High/Medium），未逐字列出完整清單</td>
+      <td>同上，下拉確認 Very High / Medium 是否合法</td>
+    </tr>
+    <tr>
+      <td class="f">Precedence（優先方向）</td>
+      <td>官方未逐字定義數字大小與優先順序的方向</td>
+      <td>建兩列維度組合重疊的測試分群，分別給不同 Precedence，跑一筆訂單看實際命中哪列，反推「小者優先」或「大者優先」</td>
+    </tr>
+  </table>
+  <div class="warn"><b>提醒：</b>上述 5 個維度在多數部署中表現為「程度標籤」清單，但因 Oracle 官方文件不提供逐字封閉 enum，本頁<b>不宣稱</b>任何一欄「就是某 N 個值」。請以你的 pod 下拉實際值為準，再回填本表。</div>
+
+  <footer>
+    <b>來源（實際使用的官方頁）</b><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/how-profiles-segments-and-strategies-work-together.html">How Profiles, Segments, and Strategies Work Together — Administering Pricing（Oracle Fusion Cloud SCM 25D）</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/21d/faupr/profiles-segments-and-strategies.html">Profiles, Segments, and Strategies（Administering Pricing 21D）</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/faupr/overview-of-oracle-fusion-pricing.html">Overview of Oracle Pricing（24C）</a><br>
+    Ground truth：<code>_OM_sheets_dump.txt</code> &gt; <code>SHEET: Pricing Segment</code>（Navigation：Pricing Administration &gt; Tasks &gt; Pricing Strategies &gt; Manage Pricing Segments）。<br>
+    註：5 個分群維度值在官方文件僅以「範例」出現，無逐字封閉清單；故全標 ⚠️，未編造選項。
+  </footer>
+
+</div>
+</body>
+</html>

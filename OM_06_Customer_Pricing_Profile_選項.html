@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Pricing Profile 客戶定價輪廓 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Customer Pricing Profile · 客戶定價輪廓</h1>
+    <p>把每一個客戶用 5 個維度「貼標籤」（營收潛力、服務成本、客戶價值、客戶評等、客戶規模），系統再用這組標籤把客戶歸到某個 <b>Pricing Segment</b>，最後對應到 <b>Pricing Strategy</b>，決定下單時套哪一套定價。</p>
+    <p>對應工作簿分頁 <code>Customer Pricing Profile</code>（= Manage Customer Pricing Profile）。屬「定價設定 Pricing」。</p>
+    <div class="meta">
+      <span>📘 對象：完全新手</span>
+      <span>🧩 範例：AANL_Customer 1 / 2</span>
+      <span>⚙️ 配置類型：Customer Input Required（需輸入）</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁路線</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑦（客戶屬性供分群）<br><b>被指向 / 依賴 ←：</b>依賴客戶主檔<br><b>關鍵連動理由：</b>這裡貼的標籤要和 ⑦ 的條件對得上，否則客戶分不進任何定價群。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead"><b>Customer Pricing Profile（客戶定價輪廓）</b>＝給每個客戶填一張「特性卡」，用 5 個維度描述這個客戶：<b>Revenue Potential（營收潛力）、Cost to Serve（服務成本）、Customer Value（客戶價值）、Customer Rating（客戶評等）、Customer Size（客戶規模）</b>。</p>
+  <div class="analogy"><b>生活比喻：</b>像銀行給你的「信用評等卡」——把你按收入、往來、風險打成幾個等級。Oracle 這張卡也是把客戶分等級，但目的不是放貸，而是「決定要對這個客戶套哪一套價格策略」。</div>
+  <p>填好的 Profile 不會直接定價。它的下游是 <code>Manage Pricing Segments</code>：系統拿這 5 個維度的組合去比對 Pricing Segment 規則，把客戶歸到一個 Segment，Segment 再連到 Pricing Strategy。所以這張表是「定價分群」的<b>最上游輸入</b>。</p>
+  <div class="note"><b>關鍵限制（官方）：</b>同一個客戶在同一時間區間只能有一張 Profile，不可重疊。<code>Customer Size</code> 是<b>必填</b>。</div>
+  <div class="nav-path">導覽：Pricing Administration &gt; Tasks &gt; Pricing Strategies &gt; Manage Customer Pricing Profile</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p>工作簿這張分頁是一張「客戶 × 5 維度」的清單，已填 2 列範例（單一區塊，無標頭/明細之分）：</p>
+  <table>
+    <tr><th>Customer Name</th><th>Revenue Potential</th><th>Cost To Serve</th><th>Customer Value</th><th>Customer Rating</th><th>Customer Size</th><th>Start Date</th><th>End Date</th></tr>
+    <tr><td>AANL_Customer 1</td><td>Very High</td><td>Low</td><td>Very High</td><td>Very High</td><td>Large</td><td>2018-01-01</td><td>（空白）</td></tr>
+    <tr><td>AANL_Customer 2</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Medium</td><td>Medium</td><td>2018-01-01</td><td>（空白）</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Customer Pricing Profile</code> 分頁<b>每一個欄位</b>拿去對實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否合法。<b>✅＝官方文件已確認、⚠️＝文件未逐字列出完整選項，需在你的 pod 下拉確認。</b></p>
+
+  <div class="warn"><b>先講最重要的結論（決定本頁多數標記）：</b>這 5 個等級維度（Revenue Potential / Cost to Serve / Customer Value / Customer Rating / Customer Size）在系統裡都是<b>可設定的 Pricing Lookup</b>（分別對應 <code>RevenuePotentialCode / CosttoServeCode / CustomerValueCode / CustomerRatingCode / CustomerSizeCode</code>）。官方明文：「<i>While you can't delete a predefined lookup, you can modify some of their attributes</i>」「<i>In the Lookup Codes area, click Actions &gt; New to add new values</i>」——意思是<b>選項清單由你的 pod 在「Manage Pricing Lookups」維護，每家不同</b>。因此官方文件<b>不存在一份「絕對的完整 enum」</b>；官方教學只給「範例值」。下表的「完整選項」欄列出的是 Oracle 官方教學範例中出現過的等級值，但是否就是你 pod 的全部，<b>必須在系統下拉核對 → 全部標 ⚠️</b>。</div>
+
+  <h3>3-1 全部 8 欄（單一區塊）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Customer Name</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（查 Trading Community / 客戶帳戶主檔），非固定清單。範例：<code>AANL_Customer 1</code>、<code>AANL_Customer 2</code>。同一客戶同一時段只能一張 Profile。</td>
+      <td>AANL_Customer 1 / 2</td>
+      <td>⚠️ LOV 動態值，依你的客戶主檔；文件未也不會逐字列。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/22a/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Revenue Potential</td>
+      <td>下拉（可設定 Lookup）</td>
+      <td><b>等級型維度</b>（客戶付費意願）。官方教學範例出現過的值：<b>Very High · High · Medium · Low</b>（部分量表另含 Very Low）。實際全集由 <code>RevenuePotentialCode</code> 對應的 Pricing Lookup 決定，pod 可增刪。</td>
+      <td>Very High / Medium</td>
+      <td>⚠️ 文件僅給範例值、未逐字列完整 enum（值為可設定 Lookup）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Cost To Serve</td>
+      <td>下拉（可設定 Lookup）</td>
+      <td><b>等級型維度</b>（服務該客戶的支援成本，Low＝幾乎不需支援）。官方教學範例出現過的值：<b>High · Medium · Low</b>（依量表可含 Very High / Very Low）。實際全集由 <code>CosttoServeCode</code> 的 Pricing Lookup 決定，pod 可增刪。</td>
+      <td>Low / Medium</td>
+      <td>⚠️ 文件僅給範例值、未逐字列完整 enum（值為可設定 Lookup）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Value</td>
+      <td>下拉（可設定 Lookup）</td>
+      <td><b>等級型維度</b>（與客戶的長期合作關係價值）。官方教學範例出現過的值：<b>Very High · Medium · Low</b>（依量表可含 High / Very Low）。實際全集由 <code>CustomerValueCode</code> 的 Pricing Lookup 決定，pod 可增刪。</td>
+      <td>Very High / Medium</td>
+      <td>⚠️ 文件僅給範例值、未逐字列完整 enum（值為可設定 Lookup）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Rating</td>
+      <td>下拉（可設定 Lookup）</td>
+      <td><b>等級型維度</b>（依歷史、前景、關係綜合評等）。官方教學範例出現過的值：<b>Very High · High · Medium</b>（依量表可含 Low / Very Low）。實際全集由 <code>CustomerRatingCode</code> 的 Pricing Lookup 決定，pod 可增刪。</td>
+      <td>Very High / Medium</td>
+      <td>⚠️ 文件僅給範例值、未逐字列完整 enum（值為可設定 Lookup）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Customer Size</td>
+      <td>下拉（可設定 Lookup）<span class="req"> · 必填</span></td>
+      <td><b>規模型維度</b>（公司大小）。官方教學範例出現過的值：<b>Large · Medium · Small</b>。實際全集由 <code>CustomerSizeCode</code> 的 Pricing Lookup 決定，pod 可增刪。<b>此欄為必填。</b></td>
+      <td>Large / Medium</td>
+      <td>⚠️ 文件僅給範例值、未逐字列完整 enum（值為可設定 Lookup）；「必填」已確認 ✅。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Start Date</td>
+      <td>日期選擇</td>
+      <td>任意日期（Profile 生效起日）。同客戶區間不可重疊。</td>
+      <td>2018-01-01</td>
+      <td>✅ 自由日期（區間不重疊規則已確認）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/22a/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期選擇</td>
+      <td>任意日期（失效日）；留空＝持續有效。同客戶區間不可重疊。</td>
+      <td>（空白）</td>
+      <td>✅ 自由日期（留空＝永久；區間不重疊規則已確認）。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/22a/faupr/manage-pricing-profiles.html">Manage Pricing Profiles</a></td>
+    </tr>
+  </table>
+
+  <div class="note"><b>「範例值」與「合法選項」的差別：</b>Excel 填的 Very High / Medium / Low / Large 等，都是 Oracle 官方教學中真實出現過的等級值，<b>就你的範例而言是合法的</b>。但「你的 pod 完整有哪幾級」取決於 Manage Pricing Lookups 的設定，這部分文件無法替你的環境逐字確認——故上面 5 個等級維度全標 ⚠️。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p>把上表所有 ⚠️ 欄位收成一張表，附驗證方法：</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr><td class="f">Customer Name</td><td>LOV 動態值，依你的客戶主檔，文件不會列。</td><td>進 Manage Customer Pricing Profile → Customer 欄按 Search，看可選客戶。</td></tr>
+    <tr><td class="f">Revenue Potential 完整等級</td><td>值為可設定 Lookup（<code>RevenuePotentialCode</code>）；官方僅給範例 Very High/High/Medium/Low。</td><td>Setup and Maintenance → Manage Pricing Lookups → 找 Revenue Potential 對應 lookup type，看 Lookup Codes 全部；或直接在 Profile 頁點該下拉。</td></tr>
+    <tr><td class="f">Cost To Serve 完整等級</td><td>值為可設定 Lookup（<code>CosttoServeCode</code>）；官方僅給範例 High/Medium/Low。</td><td>Manage Pricing Lookups → Cost to Serve 對應 lookup，看 Lookup Codes；或在 Profile 頁點下拉。</td></tr>
+    <tr><td class="f">Customer Value 完整等級</td><td>值為可設定 Lookup（<code>CustomerValueCode</code>）；官方僅給範例 Very High/Medium/Low。</td><td>Manage Pricing Lookups → Customer Value 對應 lookup，看 Lookup Codes；或在 Profile 頁點下拉。</td></tr>
+    <tr><td class="f">Customer Rating 完整等級</td><td>值為可設定 Lookup（<code>CustomerRatingCode</code>）；官方僅給範例 Very High/High/Medium。</td><td>Manage Pricing Lookups → Customer Rating 對應 lookup，看 Lookup Codes；或在 Profile 頁點下拉。</td></tr>
+    <tr><td class="f">Customer Size 完整等級</td><td>值為可設定 Lookup（<code>CustomerSizeCode</code>）；官方僅給範例 Large/Medium/Small。「必填」已確認。</td><td>Manage Pricing Lookups → Customer Size 對應 lookup，看 Lookup Codes；或在 Profile 頁點下拉。</td></tr>
+  </table>
+
+  <div class="note"><b>整體確認結論：</b>本頁共 <b>8 欄</b>。其中 <b>2 個日期欄（Start/End Date）已 ✅ 對照官方確認</b>；<b>1 個 Customer Name 為 LOV 動態值（⚠️）</b>；<b>5 個等級維度因屬可設定 Pricing Lookup、官方未給絕對完整 enum，全標 ⚠️</b>。需你親自核對的就是「這 5 個下拉在你 pod 的完整等級」＋「Customer Name 可選清單」。</div>
+
+  <footer>
+    <b>來源（實際使用的 docs.oracle.com 頁面）：</b><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/22a/faupr/manage-pricing-profiles.html">Manage Pricing Profiles — Administering Pricing (22A)</a>（Profile 定義、5 維度意義、同客戶不可重疊、Customer Size 必填）<br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-pricing-profiles.html">Manage Pricing Profiles — Administering Pricing (25C)</a>（Vision Corporation 範例：Very High / High / Medium / Low / Large / Medium / Small 等級值）<br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/manage-pricing-lookups.html">Manage Pricing Lookups — Administering Pricing (24D)</a>（5 維度為可設定 Lookup：「can't delete a predefined lookup, you can modify…」「Actions &gt; New to add new values」）<br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/20c/faupr/managing-profiles-segments-and-strategies.html">Managing Profiles, Segments, and Strategies (20C)</a>（Code 屬性對應：RevenuePotentialCode / CosttoServeCode / CustomerValueCode / CustomerRatingCode / CustomerSizeCode）<br>
+    <br>
+    分頁 ground truth：<code>_OM_sheets_dump.txt → SHEET: Customer Pricing Profile</code>。樣式沿用 <code>Sales_Order_Approval_教學.html</code>。
+  </footer>
+</div>
+</body>
+</html>

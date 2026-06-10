@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Pricing Parameter 定價參數 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Manage Pricing Parameter · 定價參數</h1>
+    <p>逐欄對照「實際 Fusion 環境裡每一個控制項的完整選項」，並逐一標註是否經 docs.oracle.com 官方文件確認（✅）或需上系統下拉確認（⚠️）。</p>
+    <p>對應工作簿分頁 <code>Manage Pricing Parameter</code>（= Manage Pricing Parameters）。屬「定價 Pricing」工作區的<b>基礎參數</b>，是整條定價鏈（⑤→⑬）的起點。</p>
+    <div class="meta">
+      <span>🧩 配置類型：Pre Populated Value（預填，僅需確認）</span>
+      <span>🔒 Parameter Name = Oracle 內建固定清單（不可新增/刪除）</span>
+      <span>📘 來源：Administering Pricing「Manage Pricing Parameters」</span>
+    </div>
+  </div>
+
+  <div class="nav-path">導覽路徑：Setup and Maintenance &gt; Order Management &gt; Pricing &gt; Manage Pricing Parameter</div>
+
+  <div class="toc">
+    <b>本頁結構</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>（基礎參數，供定價鏈使用）<br><b>被指向 / 依賴 ←：</b>↔ ③ OM 參數須一致<br><b>關鍵連動理由：</b>OM 與 Pricing 兩引擎共用同組織／型錄／UOM，不一致會算錯。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">Manage Pricing Parameter 管理<b>跨整個 Oracle Pricing 工作區的共通行為</b>——例如計價時用哪個庫存組織驗證品項、用哪個產品型錄算類別價、recurring/usage 計費的預設週期單位類別。</p>
+  <div class="warn"><b>最關鍵一句：Parameter Name 不是你自己取的。</b>每個 pricing parameter 都由 Oracle 預先定義（seeded），官方明訂「<b>你無法新增或刪除參數，只能修改它的值（Value）</b>」。所以本表的 <code>Parameter Name</code> 與 <code>Parameter Description</code> 兩欄是範本<b>已帶好</b>的；你真正要做的只是<b>確認並填入 Value / Business Unit / Organization / Catalog</b>。</p>
+  <div class="analogy"><b>心智模型：</b>像系統的「控制面板」固定那幾個旋鈕——旋鈕名稱（Parameter Name）出廠就刻死了，你只能轉動每個旋鈕的刻度（Value）。多數刻度值是去主檔挑（LOV），不是打字。</div>
+  <div class="note"><b>本表共 8 個欄位</b>（Parameter Name / Parameter Description / Value / Business Unit / Organization / Name / Catalog）。其中只有 <code>Parameter Name</code> 是「下拉固定清單」（Oracle 內建 6 個 seeded 參數）；其餘欄位多為 <b>LOV 動態查詢</b>（依主檔資料），不列舉固定選項。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">本工作簿（Preconfig 範本）此分頁僅預填了 6 個內建參數中的 <b>3 個</b>，下表為已填的範例值（藍底為原檔有值之儲存格）。</p>
+  <table>
+    <tr><th>Parameter Name（內建）</th><th>Value</th><th>Business Unit</th><th>Organization</th><th>Name</th><th>Catalog</th></tr>
+    <tr><td class="f">Default Price Periodicity UOM Class</td><td><code>Time</code></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+    <tr><td class="f">Item Validation Organization</td><td>—</td><td><code>All Business Units</code></td><td><code>IMO</code></td><td><code>Item Master Org</code></td><td>—</td></tr>
+    <tr><td class="f">Product Catalogs</td><td>—</td><td>—</td><td>—</td><td>—</td><td><code>Inv_Items</code></td></tr>
+  </table>
+  <div class="note"><b>提醒：</b>原工作簿「Value」列曾在 Product Catalogs 欄顯示 <code>Time</code>，疑為合併儲存格溢出；Product Catalogs 的正確值應為產品型錄名稱（如 <code>Inv_Items</code>），以本表為準。Default Price Periodicity UOM Class 的 <code>Time</code> 才是正確值。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把這張表的<b>每一個欄位</b>拿去對實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否合法。✅＝官方文件已確認、⚠️＝文件未逐字列出需在你的 pod 下拉確認。</p>
+
+  <h3>3-1 八個欄位的控制項類型總覽</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Parameter Name</td>
+      <td>下拉固定清單<br>（Oracle 內建 seeded）</td>
+      <td><b>固定 6 個參數，不可新增/刪除</b>（詳見 3-2）：<br>① Algorithm Exception Details<br>② Default Price Periodicity UOM Class<br>③ Item Validation Organization<br>④ Maximum Number of Child Processes<br>⑤ Primary Catalog<br>⑥ Product Catalogs</td>
+      <td>本表用到 ②③⑥</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">Administering Pricing → Manage Pricing Parameters</a></td>
+    </tr>
+    <tr>
+      <td class="f">Parameter Description</td>
+      <td>自動帶出</td>
+      <td>不可編輯，隨 Parameter Name 由系統帶出說明文字。</td>
+      <td>各參數說明</td>
+      <td>✅ 同上（系統帶出，非使用者輸入）</td>
+    </tr>
+    <tr>
+      <td class="f">Value</td>
+      <td>視參數而定<br>（LOV / 數字 / 下拉）</td>
+      <td><b>每個參數的 Value 控制項不同</b>：Algorithm Exception Details = 下拉 <b>Summary / Full</b>；Default Price Periodicity UOM Class = UOM Class 的 LOV（如 <code>Time</code>）；Maximum Number of Child Processes = 數字。詳見 3-2。</td>
+      <td>Time（對 ②）</td>
+      <td>✅/⚠️ 混合，逐參數見 3-2</td>
+    </tr>
+    <tr>
+      <td class="f">Business Unit</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（業務單位）。可選 <code>All Business Units</code> 或具體 BU 名稱。<br><b>Item Validation Organization 至少要有一筆設為 All Business Units</b>，否則無法在 Pricing Administration 工作區檢視品項。</td>
+      <td>All Business Units（對 ③）</td>
+      <td>✅（All Business Units 要求）<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；具體 BU 值⚠️依主檔</td>
+    </tr>
+    <tr>
+      <td class="f">Organization</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（庫存組織）。範例 <code>IMO</code>。完整可選值＝你環境裡建立的 Inventory Organization，文件不逐字列出。</td>
+      <td>IMO（對 ③）</td>
+      <td>⚠️ 依主檔，需 pod 下拉確認</td>
+    </tr>
+    <tr>
+      <td class="f">Name</td>
+      <td>LOV / 自動帶出</td>
+      <td>依主檔。範例 <code>Item Master Org</code>（所選組織之名稱）。文件不逐字列出。</td>
+      <td>Item Master Org（對 ③）</td>
+      <td>⚠️ 依主檔，需 pod 下拉確認</td>
+    </tr>
+    <tr>
+      <td class="f">Catalog</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（產品型錄）。Product Catalogs / Primary Catalog 用。範例 <code>Inv_Items</code>。完整可選值＝你環境裡建立的 Catalog，文件不逐字列出。</td>
+      <td>Inv_Items（對 ⑥）</td>
+      <td>⚠️ 依主檔，需 pod 下拉確認</td>
+    </tr>
+  </table>
+  <div class="note"><b>確認：</b>本表 8 欄中，只有 <code>Parameter Name</code> 是真正的「下拉固定清單」（enum），其完整 6 值已對官方文件確認 ✅。其餘的選項性欄位（Business Unit / Organization / Name / Catalog）皆為 <b>LOV 動態查詢</b>——依你環境的主檔資料而變，文件不會、也不該逐字列出，需在 pod 下拉確認。</div>
+
+  <h3>3-2 Parameter Name 內建 6 參數的完整清單 + 各自 Value 選項</h3>
+  <table>
+    <tr><th>Parameter Name（內建）</th><th>說明</th><th>Value 控制項</th><th>完整選項 / 預設</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Algorithm Exception Details</td>
+      <td>定價演算法於執行階段失敗時，錯誤訊息的詳細程度。</td>
+      <td>下拉固定清單</td>
+      <td><b>Summary / Full</b></td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a></td>
+    </tr>
+    <tr>
+      <td class="f">Default Price Periodicity UOM Class</td>
+      <td>recurring 與 usage 計費的預設週期單位類別；決定 Pricing Administration 內 frequency 屬性的預設值。</td>
+      <td>LOV（UOM Class）</td>
+      <td>依 UOM Class 主檔，範例 <code>Time</code>（如 Weekly / Monthly / Per Quarter）。文件不逐字列出全部 UOM Class。</td>
+      <td>✅ 參數存在 + 用途 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；可選 UOM Class 值⚠️依主檔</td>
+    </tr>
+    <tr>
+      <td class="f">Item Validation Organization</td>
+      <td>Pricing 為每個 BU 驗證品項時所用的庫存組織；Pricing 依此過濾顯示的品項。</td>
+      <td>LOV（Organization）+ Business Unit</td>
+      <td>依庫存組織主檔。<b>至少一筆的 Business Unit 須設 All Business Units</b>，否則無法檢視品項。</td>
+      <td>✅ 參數 + All Business Units 要求 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；組織值⚠️依主檔</td>
+    </tr>
+    <tr>
+      <td class="f">Maximum Number of Child Processes</td>
+      <td>匯入 pricing 資料時，可平行執行的子排程程序最大數。</td>
+      <td>數字輸入</td>
+      <td>數值（非 enum）。<i>填寫指引提到預設 20，但官方頁未逐字確認此預設值。</i></td>
+      <td>✅ 參數存在 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；預設 20 ⚠️ 需確認</td>
+    </tr>
+    <tr>
+      <td class="f">Primary Catalog</td>
+      <td>含「用來為品項定價之類別」的型錄。</td>
+      <td>LOV（Catalog）</td>
+      <td>可選值＝ Product Catalogs 參數中所列的型錄。文件不逐字列出具體型錄名。</td>
+      <td>✅ 參數 + 來源限定 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；型錄值⚠️依主檔</td>
+    </tr>
+    <tr>
+      <td class="f">Product Catalogs</td>
+      <td>Pricing 計算各品項之價格、調整、成本時所用的產品型錄。</td>
+      <td>LOV（Catalog）</td>
+      <td>依產品型錄主檔，範例 <code>Inv_Items</code>。文件不逐字列出具體型錄名。</td>
+      <td>✅ 參數 + 用途 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">官方</a>；型錄值⚠️依主檔</td>
+    </tr>
+  </table>
+  <div class="warn"><b>關於 EnableCache：</b>填寫指引曾提及一個 <code>EnableCache</code>（預設 False）參數，但在 docs.oracle.com 的「Manage Pricing Parameters」官方頁<b>查不到</b>此參數逐字列示。<b>不列入內建清單，標 ⚠️</b>——若你的 pod 下拉確實出現它，再以 pod 為準；否則官方僅確認上述 6 個。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p class="lead">下表彙整所有「官方文件未逐字列出、需在你的 pod 親自下拉/輸入確認」的項目。Parameter Name 的 6 值已確認 ✅，不在此列。</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr><td class="f">Business Unit（具體 BU 值）</td><td>LOV 動態查詢，依主檔。僅 All Business Units 之「要求」經官方確認，具體可選 BU 清單依環境而定。</td><td>於 Manage Pricing Parameters 頁該欄展開 LOV，核對是否含你要的 BU。</td></tr>
+    <tr><td class="f">Organization（庫存組織值）</td><td>LOV，依 Inventory Organization 主檔。範例 IMO，完整清單文件不列。</td><td>展開 Organization LOV，確認 <code>IMO</code> 等目標組織存在。</td></tr>
+    <tr><td class="f">Name（組織/型錄名稱值）</td><td>LOV / 自動帶出，依主檔。範例 Item Master Org。</td><td>選定 Organization 後核對帶出的 Name 是否為 <code>Item Master Org</code>。</td></tr>
+    <tr><td class="f">Catalog（產品型錄值）</td><td>LOV，依 Catalog 主檔。範例 Inv_Items，完整清單文件不列。</td><td>展開 Catalog LOV，確認 <code>Inv_Items</code> 存在且為正確型錄。</td></tr>
+    <tr><td class="f">Default Price Periodicity UOM Class 的可選值</td><td>Value 為 UOM Class LOV，文件不逐字列出所有 UOM Class。範例 Time。</td><td>展開該參數 Value 的 UOM Class LOV，確認 <code>Time</code> 在內。</td></tr>
+    <tr><td class="f">Maximum Number of Child Processes 預設值（20）</td><td>參數存在 ✅，但「預設 20」來自填寫指引，官方頁未逐字確認。</td><td>於系統開啟該參數，讀取現值是否為 20。</td></tr>
+    <tr><td class="f">EnableCache 參數</td><td>填寫指引提及（預設 False），官方「Manage Pricing Parameters」頁查無此參數逐字列示。</td><td>於 Manage Pricing Parameters 頁的 Parameter Name 清單中尋找 <code>EnableCache</code>；有則以 pod 為準，無則官方僅 6 參數。</td></tr>
+  </table>
+
+  <footer>
+    <b>來源（docs.oracle.com，實際使用）：</b><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/manage-pricing-parameters.html">Administering Pricing → Manage Pricing Parameters（25B）</a> — 內建 6 參數清單、各參數用途、Algorithm Exception Details = Summary/Full、Item Validation Organization 的 All Business Units 要求、Primary Catalog 值取自 Product Catalogs、「You can't create or delete a pricing parameter, but you can modify a parameter value.」<br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25b/faupr/administering-pricing.pdf">Administering Pricing（25B PDF）</a> — 同章節完整版。<br>
+    <br>
+    <i>標記規則：✅＝官方文件可佐證；⚠️＝文件未逐字列出（LOV 動態值 / 預設值 / EnableCache），需在 pod 下拉確認，未編造。</i>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OM 配置工作簿 — 互動架構圖</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/svg-pan-zoom@3.6.1/dist/svg-pan-zoom.min.js"></script>
+<style>
+  :root{--bg:#1e1e2e;--panel:#181825;--ink:#cdd6f4;--muted:#9399b2;--line:#313244;--oracle:#c74634;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;background:var(--bg);color:var(--ink);height:100vh;overflow:hidden}
+  .top{height:54px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px;padding:0 16px}
+  .top h1{font-size:15px;margin:0 14px 0 0;color:#fff}
+  .tab{background:#313244;color:var(--ink);border:none;padding:8px 16px;border-radius:8px;cursor:pointer;font-size:13.5px}
+  .tab.active{background:var(--oracle);color:#fff;font-weight:600}
+  .tab.mm-related{background:#f9e2af;color:#1e1e2e;outline:2px solid #f9e2af;outline-offset:1px}
+  .wrap{display:flex;height:calc(100vh - 54px)}
+  .stage{flex:1;position:relative;overflow:hidden}
+  .pane{position:absolute;inset:0;display:none}
+  .pane.active{display:block}
+  .pane svg{width:100%;height:100%}
+  .zoombar{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:6px;z-index:10}
+  .zoombar button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:17px;cursor:pointer}
+  .hint{position:absolute;left:12px;bottom:12px;background:rgba(24,24,37,.92);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;z-index:10;max-width:520px}
+  .hint .row{margin:2px 0}
+  .hint .tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:11px;margin-right:2px}
+  .hint .focus{background:#f9e2af;color:#1e1e2e}.hint .anc{background:#f38ba8;color:#1e1e2e}.hint .desc{background:#89b4fa;color:#1e1e2e}.hint .dim{background:#6c7086;color:#cdd6f4;opacity:.7}
+  .hint kbd{background:#313244;border:1px solid var(--line);border-radius:4px;padding:0 5px}
+  .hint .meta{color:var(--muted)}
+  aside{width:300px;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;padding:14px 16px 40px}
+  aside h2{font-size:13px;margin:14px 0 6px;color:#fff;letter-spacing:.04em}
+  aside h2:first-child{margin-top:0}
+  .lg{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:5px 0}
+  .sw{width:16px;height:16px;border-radius:4px;flex:0 0 16px;border:1px solid rgba(255,255,255,.15)}
+  .shape{font-family:Consolas,monospace;font-size:11.5px;color:var(--muted)}
+  aside .note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
+  aside hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+  /* 高亮類別 */
+  g.dim{opacity:.16}
+  path.dim{opacity:.10}
+  g.hl-focus rect,g.hl-focus polygon,g.hl-focus circle,g.hl-focus path{stroke:#f9e2af !important;stroke-width:4px !important;filter:drop-shadow(0 0 6px rgba(249,226,175,.9))}
+  g.hl-focus .nodeLabel,g.hl-focus text,g.hl-focus span{color:#1e1e2e}
+  g.hl-anc rect,g.hl-anc polygon,g.hl-anc circle,g.hl-anc path{stroke:#f38ba8 !important;stroke-width:3px !important}
+  g.hl-anc text,g.hl-anc .nodeLabel{fill:#f38ba8 !important}
+  g.hl-desc rect,g.hl-desc polygon,g.hl-desc circle,g.hl-desc path,g.hl-nb rect,g.hl-nb polygon,g.hl-nb circle,g.hl-nb path{stroke:#89b4fa !important;stroke-width:3px !important}
+  path.hl-edge{opacity:1 !important;stroke-width:3px !important}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>🔗 OM 配置工作簿 · 互動架構圖</h1>
+  <button class="tab active" data-pane="flow">🗺️ 系統總圖</button>
+  <button class="tab" data-pane="mind">🧠 思維導圖</button>
+  <span style="margin-left:auto;color:#9399b2;font-size:12px">點節點看關聯 · 滾輪縮放 · 拖曳平移 · Esc 重置</span>
+</div>
+<div class="wrap">
+  <div class="stage">
+    <div class="pane active" id="pane-flow">
+      <div class="zoombar"><button data-z="in">＋</button><button data-z="out">－</button><button data-z="reset">⟲</button></div>
+      <div class="hint">
+        <div class="row"><span class="meta">點節點 →</span> <span class="tag focus">focus</span>＋<span class="tag desc">關聯節點</span> · <span class="tag dim">其他 16%</span> <span class="meta">關聯線高亮、其餘 10%</span></div>
+        <div class="row meta">reset · <kbd>Esc</kbd> / 點空白　pan · 拖曳　zoom · 滾輪</div>
+      </div>
+    </div>
+    <div class="pane" id="pane-mind">
+      <div class="zoombar"><button data-z="in">＋</button><button data-z="out">－</button><button data-z="reset">⟲</button></div>
+      <div class="hint">
+        <div class="row"><span class="meta">點節點 →</span> <span class="tag focus">focus</span>＋<span class="tag anc">祖先 ancestors</span>＋<span class="tag desc">子孫 descendants</span> · <span class="tag dim">其他 16%</span></div>
+        <div class="row meta">↑ 上方 tab 同步：點到的分支所屬子圖</div>
+        <div class="row meta">reset · <kbd>Esc</kbd> / 點空白　pan · 拖曳　zoom · 滾輪</div>
+      </div>
+    </div>
+  </div>
+  <aside>
+    <h2>🎨 節點顏色（架構）</h2>
+    <div class="lg"><span class="sw" style="background:#94e2d5"></span>底座 主檔（BU/組織/品項/客戶/供應商/使用者）</div>
+    <div class="lg"><span class="sw" style="background:#74c7ec"></span>通用 General（①–④）</div>
+    <div class="lg"><span class="sw" style="background:#fab387"></span>定價 Pricing（⑤–⑬）</div>
+    <div class="lg"><span class="sw" style="background:#a6e3a1"></span>訂單承諾 GOP（⑭–⑰）</div>
+    <h2>🔣 形狀 / 線條</h2>
+    <div class="lg"><span class="shape">[ ]</span> 元件　<span class="shape">[( )]</span> 資料/主檔</div>
+    <div class="lg"><span class="shape">──▶</span> 直接連動（指向/開啟）</div>
+    <div class="lg"><span class="shape">－ ─</span> 須一致（雙向約束）</div>
+    <div class="lg"><span class="shape">-.-&gt;</span> 指標型連動（Profile 指向）</div>
+    <hr>
+    <h2>🧠 Mind Map 互動色</h2>
+    <div class="lg"><span class="sw" style="background:#f9e2af"></span>focus 點到的節點</div>
+    <div class="lg"><span class="sw" style="background:#f38ba8"></span>ancestors 祖先（往上到根）</div>
+    <div class="lg"><span class="sw" style="background:#89b4fa"></span>descendants 子孫（往下子樹）</div>
+    <div class="lg"><span class="sw" style="background:#6c7086"></span>dim 其餘 16%</div>
+    <div class="note">此三色（黃/紅/藍）為 mind-map 互動專用，不與上方架構節點色重疊。</div>
+    <hr>
+    <h2>📌 三大連動鏈</h2>
+    <div class="note">核准：③開關 → ④<br>定價：⑥→⑦→（⑧⑩⑪→⑫）→⑬<br>GOP：⑯→⑰→①MSP→⑭→⑮<br><br>填寫順序＝先建被指向的東西，再回來綁。</div>
+  </aside>
+</div>
+
+<script>
+const FLOW = `%%{init: {'flowchart': {'rankSpacing': 70, 'nodeSpacing': 30, 'curve': 'basis'}} }%%
+flowchart LR
+  subgraph MD[底座 · 企業結構 / 主檔]
+    BU[BU / Legal Entity]
+    ORG[(Inventory Org)]
+    ITEM[(品項主檔)]
+    CUST[客戶主檔]
+    SUP[供應商主檔]
+    USR[使用者 / Worker]
+  end
+  subgraph GEN[通用 General]
+    P1[① Profile Options]
+    P2[② Drop Ship 代運]
+    P3[③ OM Parameters]
+    P4[④ Order Approval 核准]
+  end
+  subgraph PRI[定價 Pricing]
+    P6[⑥ Customer Profile]
+    P7[⑦ Pricing Segment]
+    P8[⑧ Price List]
+    P9[⑨ Coverage 保固]
+    P10[⑩ Discount]
+    P11[⑪ Guidelines 護欄]
+    P12[⑫ Pricing Strategy]
+    P13[⑬ Strategy Assignment]
+    P5[⑤ Pricing Parameters]
+  end
+  subgraph GOP[訂單承諾 GOP]
+    P14[⑭ Collect Data]
+    P15[⑮ ATP Rules]
+    P16[⑯ Sourcing Rules]
+    P17[⑰ Assignment Set]
+  end
+  P3 -->|Start Approval=Yes| P4
+  P3 ---|參數一致| P5
+  P3 -->|Coverage Start Date| P9
+  P2 -.採購申請.-> P3
+  P6 -->|客戶屬性| P7
+  P7 -->|定價區隔| P13
+  P8 --> P12
+  P9 --> P12
+  P10 --> P12
+  P11 --> P12
+  P12 -->|策略| P13
+  P16 -->|放進| P17
+  P17 -.設成 MSP.-> P1
+  P1 -.MSP.-> P17
+  P1 -.MSC.-> P17
+  P1 -.RCS.-> P9
+  P14 --> P15
+  P17 --> P15
+  BU --> P2
+  ORG --> P3
+  ORG --> P15
+  ITEM --> P8
+  CUST --> P6
+  SUP --> P2
+  SUP --> P16
+  USR --> P4
+  classDef md fill:#94e2d5,stroke:#1f9c8a,color:#0b3b35;
+  classDef gen fill:#74c7ec,stroke:#1f6f9c,color:#06283d;
+  classDef pri fill:#fab387,stroke:#c5631a,color:#4a2208;
+  classDef gop fill:#a6e3a1,stroke:#3a8c33,color:#143b10;
+  class BU,ORG,ITEM,CUST,SUP,USR md;
+  class P1,P2,P3,P4 gen;
+  class P5,P6,P7,P8,P9,P10,P11,P12,P13 pri;
+  class P14,P15,P16,P17 gop;`;
+
+const MIND = `mindmap
+  root((OM 配置工作簿))
+    🟦 通用 General
+      ① Profile Options
+        MSP 指派集
+        MSC Catalog
+        RCS UOM Class
+      ② Drop Ship 代運
+      ③ OM Parameters
+        Start Approval 開核准
+        Item Validation Org
+      ④ Order Approval 核准
+    🟧 定價 Pricing
+      ⑤ Pricing Parameters
+      ⑥ Customer Profile
+      ⑦ Pricing Segment
+      ⑧ Price List
+      ⑨ Coverage 保固
+      ⑩ Discount
+      ⑪ Guidelines 護欄
+      ⑫ Pricing Strategy
+      ⑬ Strategy Assignment
+    🟩 承諾 GOP
+      ⑭ Collect Data
+      ⑮ ATP Rules
+      ⑯ Sourcing Rules
+      ⑰ Assignment Set
+    🔗 三大連動鏈
+      核准鏈 ③開關到④
+      定價鏈 ⑥到⑦到⑫到⑬
+      GOP鏈 ⑯到⑰到①到⑭到⑮`;
+
+// flow 鄰接（authored）
+const EDGES=[['P3','P4'],['P3','P5'],['P3','P9'],['P2','P3'],['P6','P7'],['P7','P13'],['P8','P12'],['P9','P12'],['P10','P12'],['P11','P12'],['P12','P13'],['P16','P17'],['P17','P1'],['P1','P17'],['P1','P9'],['P14','P15'],['P17','P15'],['BU','P2'],['ORG','P3'],['ORG','P15'],['ITEM','P8'],['CUST','P6'],['SUP','P2'],['SUP','P16'],['USR','P4']];
+const ADJ={}; EDGES.forEach(([a,b])=>{(ADJ[a]=ADJ[a]||new Set()).add(b);(ADJ[b]=ADJ[b]||new Set()).add(a);});
+
+mermaid.initialize({startOnLoad:false, theme:'base', themeVariables:{fontFamily:'"Microsoft JhengHei","PingFang TC",sans-serif', lineColor:'#9399b2', fontSize:'15px'}, mindmap:{padding:8}});
+
+let pz={}, inited={};
+async function renderInto(id, def, kind){
+  const pane=document.getElementById('pane-'+id);
+  try{
+    const {svg}=await mermaid.render('g-'+id, def);
+    const holder=document.createElement('div'); holder.innerHTML=svg;
+    const el=holder.querySelector('svg');
+    el.style.maxWidth='none'; el.style.width='100%'; el.style.height='100%'; el.removeAttribute('height');
+    pane.appendChild(el);
+    if(kind==='flow') wireFlow(el); else wireMind(el);
+    el.addEventListener('click',e=>{ if(e.target===el) clearHL(el); });
+  }catch(err){
+    console.error('mermaid render fail',id,err);
+    pane.insertAdjacentHTML('beforeend','<div style="color:#f38ba8;padding:24px;font-size:14px">⚠️ 此圖渲染失敗：'+(err&&err.message||err)+'<br>（需連網載入 Mermaid CDN，或瀏覽器版本不支援）</div>');
+  }
+}
+function initPZ(id){
+  if(inited[id]) return;
+  const el=document.querySelector('#pane-'+id+' svg'); if(!el) return;
+  try{ pz[id]=svgPanZoom(el,{zoomEnabled:true,controlIconsEnabled:false,fit:true,center:true,minZoom:0.2,maxZoom:8}); inited[id]=true; }catch(e){ console.error('panzoom',id,e); }
+}
+
+function clearHL(svg){ svg.querySelectorAll('.dim,.hl-focus,.hl-anc,.hl-desc,.hl-nb,.hl-edge').forEach(n=>n.classList.remove('dim','hl-focus','hl-anc','hl-desc','hl-nb','hl-edge')); document.querySelectorAll('.tab.mm-related').forEach(t=>t.classList.remove('mm-related')); }
+
+/* ---------- 系統總圖 ---------- */
+function wireFlow(svg){
+  const nodes={};
+  svg.querySelectorAll('g.node').forEach(g=>{ const m=g.id.match(/(?:flowchart-)?([A-Za-z0-9]+)-\d+$/); if(m) nodes[m[1]]=g; });
+  const edges=[];
+  svg.querySelectorAll('g.edgePaths path, path.flowchart-link, .edgePaths .path').forEach(p=>{
+    const m=(p.id||'').match(/^L[_-](.+?)[_-](.+?)[_-]\d+$/); if(m) edges.push({f:m[1],t:m[2],el:p});
+  });
+  Object.entries(nodes).forEach(([id,g])=>{
+    g.style.cursor='pointer';
+    g.addEventListener('click',ev=>{ ev.stopPropagation(); focusFlow(svg,nodes,edges,id); });
+  });
+}
+function focusFlow(svg,nodes,edges,id){
+  clearHL(svg);
+  const keep=new Set([id]); (ADJ[id]||new Set()).forEach(n=>keep.add(n));
+  Object.entries(nodes).forEach(([nid,g])=>{
+    if(nid===id) g.classList.add('hl-focus');
+    else if(keep.has(nid)) g.classList.add('hl-nb');
+    else g.classList.add('dim');
+  });
+  edges.forEach(e=>{ if(keep.has(e.f)&&keep.has(e.t)&&(e.f===id||e.t===id)) e.el.classList.add('hl-edge'); else e.el.classList.add('dim'); });
+}
+
+/* ---------- 思維導圖 ---------- */
+function norm(s){ return (s||'').replace(/\s+/g,'').replace(/[•·\.\-、,，]/g,'').toLowerCase(); }
+function buildTree(txt){
+  const lines=txt.split('\n').slice(1).filter(l=>l.trim());
+  const stack=[]; let root=null;
+  lines.forEach(l=>{
+    const indent=l.match(/^ */)[0].length;
+    const label=l.trim().replace(/^root\(\(/,'').replace(/\)\)$/,'').replace(/^\(+|\)+$/g,'');
+    const node={label,key:norm(label),children:[],parent:null,depth:indent};
+    while(stack.length&&stack[stack.length-1].depth>=indent) stack.pop();
+    if(stack.length){ node.parent=stack[stack.length-1]; node.parent.children.push(node); } else root=node;
+    stack.push(node);
+  });
+  return root;
+}
+function wireMind(svg){
+  const tree=buildTree(MIND);
+  const byKey={}; (function walk(n){ byKey[n.key]=byKey[n.key]||n; n.children.forEach(walk); })(tree);
+  const gnodes=[...svg.querySelectorAll('g.mindmap-node, g[class*=mindmap-node], .mindmap-node')];
+  const map=[]; gnodes.forEach(g=>{ const t=norm(g.textContent); if(t) map.push({t,g}); });
+  function elFor(node){ let best=null; map.forEach(m=>{ if(m.t===node.key){best=m.g;} }); if(!best){ map.forEach(m=>{ if(!best&&(m.t.includes(node.key)||node.key.includes(m.t))) best=m.g; }); } return best; }
+  gnodes.forEach(g=>{ g.style.cursor='pointer'; g.addEventListener('click',ev=>{ ev.stopPropagation(); const t=norm(g.textContent); const node=byKey[t]||findLoose(byKey,t); if(node) focusMind(svg,node,elFor); }); });
+}
+function findLoose(byKey,t){ let r=null; Object.values(byKey).forEach(n=>{ if(!r&&(n.key.includes(t)||t.includes(n.key))) r=n; }); return r; }
+function focusMind(svg,node,elFor){
+  clearHL(svg);
+  svg.querySelectorAll('g.mindmap-node').forEach(g=>g.classList.add('dim'));
+  svg.querySelectorAll('.edge,path').forEach(p=>{ if(!p.closest('marker')) p.classList.add('dim'); });
+  const set=(n,cls)=>{ const e=elFor(n); if(e){ e.classList.remove('dim'); e.classList.add(cls);} };
+  set(node,'hl-focus');
+  let a=node.parent; while(a){ set(a,'hl-anc'); a=a.parent; }
+  (function desc(n){ n.children.forEach(c=>{ set(c,'hl-desc'); desc(c); }); })(node);
+  // branch → tab：找最上層分支(parent===root)
+  let b=node; while(b.parent&&b.parent.parent) b=b.parent;
+  const emoji=(b.label.match(/\p{Extended_Pictographic}️?/u)||[])[0];
+  if(emoji){ document.querySelectorAll('.tab').forEach(t=>{ if(t.textContent.includes(emoji)||(emoji==='🟦'&&t.dataset.pane==='flow')) {} }); }
+}
+
+/* tabs */
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active','mm-related'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+  t.classList.add('active'); document.getElementById('pane-'+t.dataset.pane).classList.add('active');
+  const id=t.dataset.pane;
+  setTimeout(()=>{ initPZ(id); if(pz[id]){ pz[id].resize(); pz[id].fit(); pz[id].center(); } },50);
+}));
+document.querySelectorAll('.zoombar').forEach(bar=>bar.addEventListener('click',e=>{
+  const z=e.target.dataset.z; if(!z) return; const id=bar.closest('.pane').id.replace('pane-','');
+  if(z==='in')pz[id].zoomIn(); else if(z==='out')pz[id].zoomOut(); else {pz[id].resetZoom();pz[id].fit();pz[id].center();}
+}));
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') document.querySelectorAll('.pane.active svg').forEach(s=>clearHL(s)); });
+
+(async()=>{ await renderInto('flow',FLOW,'flow'); await renderInto('mind',MIND,'mind'); initPZ('flow'); })();
+</script>
+</body>
+</html>

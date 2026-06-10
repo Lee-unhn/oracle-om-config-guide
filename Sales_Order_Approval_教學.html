@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Order Approval 訂單核准 — 從零開始教學</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Sales Order Approval · 銷售訂單核准</h1>
+    <p>從零開始：先搞懂「核准」是什麼，再學 Oracle Fusion 系統裡<b>實際的表單長怎樣、每個欄位有哪些選項、選完怎麼按</b>。</p>
+    <p>對應工作簿分頁 <code>Sales Order Approval</code>（= Manage Order Approval Rules）+ <code>Order Management Parameter</code> 的核准開關。屬「通用設定 General」。</p>
+    <div class="meta">
+      <span>📘 對象：完全新手</span>
+      <span>🧩 範例：荷蘭 BU · 訂單 &gt; 500 EUR 需核准</span>
+      <span>🎯 對應認證 1Z0-1077</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本教學路線（由淺入深）</b>
+    <ol>
+      <li><a href="#c1">核准是什麼？為什麼要有？</a>（觀念）</li>
+      <li><a href="#c2">兩段式設定：先開總開關，再寫規則</a>（全局地圖）</li>
+      <li><a href="#c3">規則的心智模型：IF / THEN / ELSE</a>（核心觀念）</li>
+      <li><a href="#c4">實際 Fusion 表單：每個欄位 + 每個下拉選項</a>（你問的重點）</li>
+      <li><a href="#c5">逐欄對照：工作簿範例 → 系統畫面</a></li>
+      <li><a href="#c6">完整操作步驟（照著點一遍）</a></li>
+      <li><a href="#c7">三大陷阱 + DO/DON'T</a></li>
+      <li><a href="#c8">一頁速查表</a></li>
+      <li><a href="#c9">★ 逐欄完整選項確認（每個下拉的全部選項）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>（無下游）<br><b>被指向 / 依賴 ←：</b>依賴 ③ Start Approval=Yes 才觸發；核准者使用者主檔（用群組/職級/主管則需先建那些階層）<br><b>關鍵連動理由：</b>開關沒開規則永不觸發；核准者帳號要存在且有核准權限，否則訂單卡住。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>核准是什麼？為什麼要有？</h2>
+  <p class="lead">「訂單核准（Order Approval）」就是：<b>業務人員在系統裡按下「送出訂單」後，這張單不會馬上往下跑去出貨，而是先停下來、丟給某個主管簽核</b>。主管按「核准」才繼續；按「退回」就打回草稿重改。</p>
+
+  <div class="analogy"><b>生活比喻：</b>像公司的請款單。小額（買瓶水）你自己核銷就好；大額（買台筆電）要先給主管簽。Oracle 的訂單核准就是把這套「金額大才要簽」的邏輯，做成系統自動判斷 + 自動發給對的人。</div>
+
+  <table>
+    <tr><th>沒有核准（預設）</th><th>有核准</th></tr>
+    <tr><td>業務送出 → 訂單直接進入履約（出貨／開發票）</td><td>業務送出 → 系統判斷是否符合規則 → 符合就<b>卡住等簽核</b> → 簽完才履約</td></tr>
+    <tr><td>快，但沒有管控</td><td>慢一步，但高風險訂單有人把關（金額、折扣、特定客戶…）</td></tr>
+  </table>
+
+  <div class="note"><b>關鍵事實：Oracle 出廠沒有任何預設核准規則。</b>核准規則完全是「依你公司需求自己長出來的」。不設規則 → 所有訂單都直接放行。要管控 → 你得自己建規則。</div>
+
+  <h3>訂單在核准過程中的狀態變化</h3>
+  <table>
+    <tr><th>狀態</th><th>意義</th></tr>
+    <tr><td class="f">Approval Pending</td><td>規則被觸發，訂單<b>鎖住</b>、等簽核中</td></tr>
+    <tr><td class="f">Processing</td><td>核准者按「核准」→ 解鎖，往下走履約</td></tr>
+    <tr><td class="f">Draft</td><td>核准者按「退回」→ 打回草稿，業務重改後再送</td></tr>
+  </table>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>兩段式設定：先開總開關，再寫規則</h2>
+  <p class="lead">很多新手卡在「我規則寫好了卻沒作用」——因為核准其實要設<b>兩個地方</b>，缺一不可。這是整件事的全局地圖：</p>
+
+  <div class="rule" style="border:none">
+    <div class="band" style="background:#fff2cc;border-radius:10px;margin-bottom:8px">
+      <span class="tag" style="background:#8a5b00">第 1 步 · 總開關</span><br>
+      <b>Manage Order Management Parameters</b> 分頁裡，把 <code>Start Approval Process for Sales Orders</code> 設成 <b>Yes</b>。<br>
+      <span style="font-size:13px;color:var(--muted)">這是「要不要啟用核准機制」的母開關。預設是 <b>No</b>（你的工作簿範例目前就是 No）。是 No 的話，後面規則寫得再漂亮都不會被觸發。</span>
+    </div>
+    <div class="arrow">↓ 開關打開後，系統才會去查你寫的規則</div>
+    <div class="band" style="background:#cfe2f3;border-radius:10px;margin-top:8px">
+      <span class="tag" style="background:#2b6cb0">第 2 步 · 寫規則</span><br>
+      <b>Manage Order Approval Rules</b> 分頁（= 工作簿的 <code>Sales Order Approval</code> 頁），用 IF/THEN/ELSE 寫「什麼訂單要誰簽」。<br>
+      <span style="font-size:13px;color:var(--muted)">這就是本教學的主角，第 4 節開始細講。</span>
+    </div>
+  </div>
+
+  <div class="warn"><b>⚠ 你工作簿目前的狀態：</b><code>Start Approval Process for Sales Orders = No</code>。意思是這份 PRECONFIG 範本「示範了規則怎麼寫」，但<b>母開關還沒打開</b>。真的要用，記得回 Order Management Parameter 把它改 <b>Yes</b>（官方要求：對所有 source order system 都設 Yes）。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>規則的心智模型：IF / THEN / ELSE</h2>
+  <p class="lead">每一條核准規則 = 一句「如果…就…否則…」的話。Oracle 用三塊積木組起來，跟寫程式的條件判斷一模一樣：</p>
+
+  <div class="rule">
+    <div class="band if">
+      <span class="tag">IF · 如果（條件）</span><br>
+      什麼樣的訂單要被攔下來？例：<b>訂單金額 &gt; 500 歐元</b>。可以串多個條件（AND／OR）。
+    </div>
+    <div class="arrow">↓ 條件成立時 ↓</div>
+    <div class="band then">
+      <span class="tag">THEN (DO) · 就（動作）</span><br>
+      要怎麼處理？通常是「<b>指派給某人核准</b>」。例：丟給 <code>#USER20</code> 簽。
+    </div>
+    <div class="arrow">↓ 條件不成立時 ↓</div>
+    <div class="band else">
+      <span class="tag">ELSE · 否則（動作）</span><br>
+      不符合條件的訂單怎麼辦？例：金額 &lt; 500 → 改丟給 <code>#USER12</code> 簽（或不需核准直接放行）。
+    </div>
+  </div>
+
+  <div class="note"><b>讀法練習（把你工作簿的範例念成一句話）：</b><br>「<b>如果</b> 訂單金額 &gt; 500 歐元 <b>而且</b> 它是主要金額，<b>就</b> 指派給 #USER20 核准；<b>否則</b>（&lt; 500）指派給 #USER12 核准。」</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>實際 Fusion 表單：每個欄位 + 每個下拉選項</h2>
+  <p class="lead">這節是你問的重點——進到系統後，畫面長怎樣、每個欄位點下去有哪些選項。</p>
+
+  <div class="nav-path">導覽路徑：設定與維護 (Setup and Maintenance) ▸ Order Management ▸ Manage Order Approval Rules</div>
+
+  <h3>4-0 進去後第一個動作</h3>
+  <p>畫面是一個圖形化規則編輯器。右上角按 <span class="kbd">Create New Rule</span> 新增一條規則。新規則預設叫 “New Rule”，點名字可改名。</p>
+
+  <h3>4-1 規則層級欄位（規則的身分證）</h3>
+  <table>
+    <tr><th>欄位</th><th>說明</th><th>選項 / 範例</th></tr>
+    <tr><td class="f">Rule Name</td><td>規則名稱，自己取</td><td><code>High Value Order Approval</code> <span class="req">必填</span></td></tr>
+    <tr><td class="f">Priority</td><td>多條規則同時符合時的優先序</td><td>下拉：<code>High</code> / <code>Medium</code> / <code>Low</code></td></tr>
+    <tr><td class="f">Activate Rule</td><td>啟用勾選框。沒勾 = 規則存在但不生效（灰色）；勾了變綠色</td><td>☑ Checked / ☐ Unchecked</td></tr>
+    <tr><td class="f">Effective Start / End Date</td><td>規則生效起／迄日</td><td>日期，例 <code>2018-01-01</code></td></tr>
+  </table>
+
+  <h3>4-2 IF 區：建立條件（Create Condition）</h3>
+  <p>在 IF 區點那個<b>虛線圓圈 <span class="kbd">New Condition</span></b>，跳出 “Create Condition” 對話框，填三格：</p>
+  <table>
+    <tr><th>對話框欄位</th><th>意義</th><th>有哪些選項</th></tr>
+    <tr><td class="f">Attribute<br>(Create Condition Attribute)</td><td>要拿訂單的「哪個屬性」來判斷</td><td>從訂單屬性樹選，常見：<code>Order Total Amount</code>（訂單總額）、<code>Primary</code>（是否主要金額）、<code>Customer</code>（客戶）、<code>Business Unit</code>、<code>Order Type</code>、<code>Item</code>（品項）、<code>Ordered Quantity</code>（數量）、<code>Product Category</code>、折扣金額/比例、Requested Ship/Arrival Date…</td></tr>
+    <tr><td class="f">Operator<br>(Condition)</td><td>比較運算子</td><td>下拉：<code>&gt;</code> greater than、<code>&lt;</code> less than、<code>=</code> / <code>is equal to</code>、<code>&gt;=</code>、<code>&lt;=</code>、not equal、between… 等</td></tr>
+    <tr><td class="f">Value</td><td>比較的目標值</td><td>數字 / 文字 / 用 <span class="kbd">Search</span> 查（客戶、品項這種要查清單）。例：<code>500</code></td></tr>
+  </table>
+  <p>填完按 <span class="kbd">OK</span> → <span class="kbd">Save</span>。要加第二個條件就點 <span class="kbd">AND</span>（或 OR），<b>Logic Operator</b> 決定多條件之間是「都要成立(AND)」還是「成立其一(OR)」。</p>
+
+  <div class="warn"><b>⚠ 最常見的坑（必記）：</b>如果你只用 <code>Order Total Amount</code> 一個條件，系統會<b>對每一種訂單金額類型各發一次核准請求（重複核准）</b>。官方標準做法：<b>再加一個條件 <code>Primary is equal to Yes</code></b>，限定只看「主要金額」。<br>→ 這正是你工作簿範例第二個條件 <code>Primary = YES</code> 的原因，不是多餘的。</div>
+
+  <h3>4-3 THEN / DO 區：要做什麼動作</h3>
+  <p>點 THEN 下的 <span class="kbd">New Action</span> → 選 <span class="kbd">Perform an Action</span>，跳出 “Create Action” 對話框。最關鍵的是 <b>Action（動作類型）</b>這個下拉——它決定「丟給誰簽」：</p>
+  <table>
+    <tr><th>Action（指派方式）</th><th>意義</th><th>接著要填</th></tr>
+    <tr><td class="f">Assign to individual</td><td><b>指定某一個人</b>（最直接，你範例用這個）</td><td>Assigned To = <code>Specific Worker</code> → 填 User Name（如 <code>#USER20</code>）</td></tr>
+    <tr><td class="f">Assign to Supervisory Hierarchy</td><td>沿著 <b>主管簽核鏈</b>往上送（員工→主管→主管的主管）</td><td>起點、往上幾層</td></tr>
+    <tr><td class="f">Assign to Approval Group</td><td>丟給一個<b>預先定義的核准群組</b>（一群人）</td><td>選 Approval Group 名稱</td></tr>
+    <tr><td class="f">Assign to Job Level</td><td>依<b>職級</b>簽核（簽到某職等以上）</td><td>First Approver、Minimum Job Level、Utilized Approvers (All Levels…)</td></tr>
+  </table>
+
+  <p>選好指派方式後，還有兩個重要欄位：</p>
+  <table>
+    <tr><th>欄位</th><th>選項</th><th>差別</th></tr>
+    <tr><td class="f">Required Action</td><td><code>Approval Required</code> / <code>Information Only (FYI)</code></td><td>前者：<b>一定要他點核准</b>訂單才走；後者：只發通知給他知道，不擋訂單</td></tr>
+    <tr><td class="f">Assigned To</td><td><code>Specific Worker</code> / Users / Application Role…</td><td>「Assign to individual」時選 Specific Worker，再填 <b>User Name</b></td></tr>
+  </table>
+  <p>填完按 <span class="kbd">OK</span> / <span class="kbd">Save and Close</span>。</p>
+
+  <h3>4-4 ELSE 區：條件不成立時</h3>
+  <p>結構跟 THEN 一模一樣（New Action → Perform an Action → Action → Required Action → Assigned To → User Name）。你的範例 ELSE = 金額 &lt; 500 時改指派給 <code>#USER12</code> 核准。<br><span style="color:var(--muted);font-size:13.5px">註：Oracle 官方教學範例只示範 IF/THEN，但系統支援 ELSE 分支；你的工作簿就有用到。</span></p>
+
+  <h3>4-5 存檔、啟用、發布（三個動作別漏）</h3>
+  <ol class="steps">
+    <li><b>Save and Close</b> — 存規則內容。</li>
+    <li><b>Activate Rule</b> — 點開規則勾 <code>Activate Rule</code>，指示燈由灰轉<b>綠</b>＝啟用。</li>
+    <li><b>Publish</b> — 在 Manage Order Approval Rules 頁按 <span class="kbd">Publish</span>，把所有 active 規則正式部署。<b>沒按 Publish，規則不會真的生效！</b></li>
+  </ol>
+
+  <!-- 5 -->
+  <h2 id="c5"><span class="num">5</span>逐欄對照：工作簿範例 → 系統畫面</h2>
+  <p class="lead">把你 Excel <code>Sales Order Approval</code> 分頁的每一格，對到上面講的系統欄位。左邊是 Excel 寫的、右邊是你在系統實際要做的。</p>
+
+  <h3>規則層級</h3>
+  <table>
+    <tr><th>Excel 格</th><th>值</th><th>系統對應動作</th></tr>
+    <tr><td class="f">Rule Name</td><td>High Value Order Approval</td><td>Create New Rule 後改名</td></tr>
+    <tr><td class="f">Priority</td><td>Medium</td><td>Priority 下拉選 Medium</td></tr>
+    <tr><td class="f">Activate Rule</td><td>Checked</td><td>勾 Activate Rule（轉綠）</td></tr>
+    <tr><td class="f">Effective Start Date</td><td>2018-01-01</td><td>填生效日</td></tr>
+  </table>
+
+  <h3>IF 區（兩個條件，AND 串接）</h3>
+  <table>
+    <tr><th>Excel 格</th><th>值</th><th>系統對應</th></tr>
+    <tr><td class="f">IF Condition Description</td><td>If Sales Order Exceeds 500 Euro</td><td>IF 的 Enter Description</td></tr>
+    <tr><td class="f">Create Condition Attribute ①</td><td>Order Total Amount</td><td>Create Condition → Attribute</td></tr>
+    <tr><td class="f">Operator ①</td><td>&gt;</td><td>Condition = greater than</td></tr>
+    <tr><td class="f">Value ①</td><td>500</td><td>Value = 500</td></tr>
+    <tr><td class="f">Logic Operator</td><td>AND</td><td>點 AND 加第二條件</td></tr>
+    <tr><td class="f">Create Condition Attribute ②</td><td>Primary</td><td>Attribute = Primary</td></tr>
+    <tr><td class="f">Operator ②</td><td>is equal to</td><td>Condition = is equal to</td></tr>
+    <tr><td class="f">Value ②</td><td>YES</td><td>Value = Yes（防重複核准）</td></tr>
+  </table>
+
+  <h3>THEN 區</h3>
+  <table>
+    <tr><th>Excel 格</th><th>值</th><th>系統對應</th></tr>
+    <tr><td class="f">New Action</td><td>Perform an Action</td><td>New Action → Perform an Action</td></tr>
+    <tr><td class="f">Action</td><td>Assign to individual</td><td>Action 下拉</td></tr>
+    <tr><td class="f">Required Action</td><td>Approval required</td><td>Required Action 下拉</td></tr>
+    <tr><td class="f">Assigned To</td><td>Specific Worker</td><td>Assigned To 下拉</td></tr>
+    <tr><td class="f">User Name</td><td>#USER20</td><td>填核准者帳號</td></tr>
+  </table>
+
+  <h3>ELSE 區</h3>
+  <table>
+    <tr><th>Excel 格</th><th>值</th><th>系統對應</th></tr>
+    <tr><td class="f">ELSE Condition Description</td><td>If Sales Order is less than 500 euro</td><td>ELSE 的 Description</td></tr>
+    <tr><td class="f">Action</td><td>Assign to individual</td><td>同 THEN 結構</td></tr>
+    <tr><td class="f">Required Action</td><td>Approval required</td><td>—</td></tr>
+    <tr><td class="f">Assigned To</td><td>Specific Worker</td><td>—</td></tr>
+    <tr><td class="f">User Name</td><td>#USER12</td><td>填另一位核准者</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 id="c6"><span class="num">6</span>完整操作步驟（照著點一遍就會）</h2>
+  <p class="lead">目標：重現工作簿範例「&gt;500 EUR 找 #USER20 簽、否則 #USER12 簽」。</p>
+  <ol class="steps">
+    <li><b>開總開關</b>：設定與維護 ▸ Order Management ▸ <b>Manage Order Management Parameters</b> ▸ 把 <code>Start Approval Process for Sales Orders</code> 設 <b>Yes</b>（所有 source system）。存檔。</li>
+    <li><b>進規則頁</b>：設定與維護 ▸ Order Management ▸ <b>Manage Order Approval Rules</b>。</li>
+    <li>按 <span class="kbd">Create New Rule</span>，把名字改成 <code>High Value Order Approval</code>，Priority 選 <code>Medium</code>。</li>
+    <li><b>寫 IF 條件①</b>：點 IF 區 <span class="kbd">New Condition</span> → Attribute = <code>Order Total Amount</code>、Operator = <code>&gt;</code>、Value = <code>500</code> → OK → Save。</li>
+    <li><b>加條件②（防重複核准）</b>：點 <span class="kbd">AND</span> → Attribute = <code>Primary</code>、Operator = <code>is equal to</code>、Value = <code>Yes</code> → OK → Save。</li>
+    <li><b>寫 THEN 動作</b>：點 THEN ▸ DO ▸ <span class="kbd">New Action</span> ▸ <span class="kbd">Perform an Action</span> → Action = <code>Assign to individual</code>、Required Action = <code>Approval Required</code>、Assigned To = <code>Specific Worker</code>、User Name = <code>#USER20</code> → Save and Close。</li>
+    <li><b>寫 ELSE 動作</b>：在 ELSE 區重複上一步結構，User Name 改 <code>#USER12</code>。</li>
+    <li><b>啟用</b>：勾 <span class="kbd">Activate Rule</span>（指示燈轉綠）→ Save and Close。</li>
+    <li><b>發布</b>：回規則頁按 <span class="kbd">Publish</span>。完成。</li>
+    <li><b>驗證</b>：建一張 &gt;500 EUR 的測試訂單送出 → 應變 <code>Approval Pending</code> 並通知 #USER20。</li>
+  </ol>
+
+  <!-- 7 -->
+  <h2 id="c7"><span class="num">7</span>三大陷阱 + DO / DON'T</h2>
+  <div class="warn"><b>陷阱 1 — 規則沒作用：</b>九成是 <code>Start Approval Process for Sales Orders</code> 還是 <b>No</b>，或規則沒按 <b>Publish</b>。這兩個是「規則寫了卻不觸發」的頭號原因。</div>
+  <div class="warn"><b>陷阱 2 — 重複核准請求：</b>只用 <code>Order Total Amount</code> 一個條件，會對每種金額類型各發一次。<b>務必加 <code>Primary = Yes</code></b>。</div>
+  <div class="warn"><b>陷阱 3 — 指派的人不存在：</b><code>Specific Worker</code> 填的 User Name 必須是系統裡<b>已存在、且有核准權限</b>的帳號，否則訂單會卡死無人可簽。</div>
+
+  <table>
+    <tr><th>✅ DO</th><th>❌ DON'T</th></tr>
+    <tr><td>先確認母開關 = Yes，再寫規則</td><td>規則寫完忘了 Publish</td></tr>
+    <tr><td>金額類條件一律加 <code>Primary = Yes</code></td><td>只放 Order Total Amount 單一條件</td></tr>
+    <tr><td>指派前先確認核准者帳號存在</td><td>填一個不存在 / 沒權限的 User Name</td></tr>
+    <tr><td>用 Priority 管理多條規則衝突</td><td>多條規則都同 Priority 又互相矛盾</td></tr>
+    <tr><td>先在測試環境驗證再上正式</td><td>直接在正式 Publish 沒驗證</td></tr>
+  </table>
+
+  <!-- 8 -->
+  <h2 id="c8"><span class="num">8</span>一頁速查表</h2>
+  <table>
+    <tr><th>概念</th><th>一句話</th></tr>
+    <tr><td>核准是什麼</td><td>訂單送出後先卡住等簽核，簽完才履約</td></tr>
+    <tr><td>預設有規則嗎</td><td>沒有，要自己建；不建 = 全部直接放行</td></tr>
+    <tr><td>設定在哪兩處</td><td>① OM Parameter 開總開關 ② Order Approval Rules 寫規則</td></tr>
+    <tr><td>規則結構</td><td>IF（條件）→ THEN（動作）→ ELSE（否則動作）</td></tr>
+    <tr><td>IF 三格</td><td>Attribute（屬性）/ Operator（運算子）/ Value（值）</td></tr>
+    <tr><td>THEN 四選一指派</td><td>individual（指定人）/ Supervisory（主管鏈）/ Approval Group（群組）/ Job Level（職級）</td></tr>
+    <tr><td>要不要擋單</td><td>Required Action：Approval Required（擋）/ Information Only（只通知）</td></tr>
+    <tr><td>生效三動作</td><td>Save → Activate（轉綠）→ Publish</td></tr>
+    <tr><td>金額條件鐵則</td><td>一定加 Primary = Yes，否則重複核准</td></tr>
+    <tr><td>訂單狀態</td><td>Approval Pending → Processing（准）/ Draft（退）</td></tr>
+  </table>
+
+  <!-- 9 -->
+  <h2 id="c9"><span class="num">9</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Sales Order Approval</code> 分頁<b>每一個儲存格</b>拿去對實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否為合法選項。下面 ✅＝官方文件已確認、⚠️＝文件未明列需在你的 pod 下拉確認。</p>
+
+  <div class="note"><b>先講重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，<b>本身沒有內嵌任何下拉清單</b>（我檢查過，這張分頁沒有 data validation）。所以真正的選項清單只存在於系統，下面就是把系統的完整清單補齊。你 Excel 範例填的每一個值，都是合法選項之一。</div>
+
+  <h3>9-1 規則層級（5 格）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>Excel 值</th><th>控制項</th><th>實際環境完整選項</th><th>確認</th></tr>
+    <tr><td class="f">Rule Name</td><td>High Value Order Approval</td><td>自由輸入</td><td>任意文字（規則名稱）</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Priority</td><td>Medium</td><td>下拉</td><td><b>High / Medium / Low</b>（多條規則條件重疊時的評估優先序）。<i>※ 雲端官方頁未逐字列出此三值；以實務編輯器為準，請在下拉確認。</i></td><td>⚠️ 需 pod 確認</td></tr>
+    <tr><td class="f">Activate Rule</td><td>Checked</td><td>勾選框</td><td>Checked（啟用，燈轉綠）/ Unchecked（停用，灰）</td><td>✅</td></tr>
+    <tr><td class="f">Effective Start Date</td><td>2018-01-01</td><td>日期選擇</td><td>任意日期</td><td>✅</td></tr>
+    <tr><td class="f">Effective End Date</td><td>（空白）</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>✅</td></tr>
+  </table>
+
+  <h3>9-2 IF 條件區 — Create Condition Attribute（屬性下拉，最大的一個清單）</h3>
+  <p>Excel 兩個條件用了 <code>Order Total Amount</code> 與 <code>Primary</code>。實際環境這個下拉是一棵<b>屬性樹</b>，完整可選屬性（依類別分組）如下 ✅：</p>
+  <table>
+    <tr><th>類別</th><th>完整屬性清單</th></tr>
+    <tr><td class="f">Order Header<br>訂單標頭</td><td>Business Unit · Cost of Change · Created By · Customer · Freeze Price (Flag) · Open (Flag) · Order Change Version · Order Type · Ordered Date · Packing Instructions · Payment Term · Pricing Strategy Name · Primary Salesperson · Purchase Order · Sales Agreement · Sales Channel · Shipment Priority · Shipping Instructions · Source Document Type · Source Order System · Subinventory · Trade Compliance Status · Transaction Currency · Warehouse</td></tr>
+    <tr><td class="f">Order Line<br>訂單明細</td><td>Asset Tracked (Flag) · Cancellation Effective Date · Configuration Trade Compliance Status · Configured (Flag) · Customer Item · Inventory Transaction (Flag) · Item · Item Type · Line Type · Number for Covered Customer Product · Number for Covered Product · Order Line Category · Order Line Trade Compliance Status · Ordered Quantity · Ordered UOM · Over Fulfillment Tolerance · Payment Term · Priced in Secondary UOM · Primary Salesperson · Product Category · Project Number · Project Record Indicator · Purchase Order · Purchase Order Line · Requested Arrival Date · Requested Ship Date · Return Reason · Return Type · Return without a reference order · Returnable (Flag) · Sales Agreement · Sales Product Type · Secondary Ordered Quantity · Secondary UOM · Selling Profit Center Business Unit · Shipment Priority · Source Business Unit · Subinventory · Subscription Profile · Tax Classification Code · Under Fulfillment Tolerance · Warehouse</td></tr>
+    <tr><td class="f">Order Line Details<br>明細細項</td><td>Trade Compliance Comment · Trade Compliance Status · Trade Compliance Type · Trade Control Type</td></tr>
+    <tr><td class="f">Order Totals<br>訂單總額 ←Excel 用此</td><td><b>Order Total Amount</b> · Order Total Type · <b>Primary</b></td></tr>
+    <tr><td class="f">Charges 收費</td><td>Line Charge Name · Line Charge Periodicity · Line Rollup Charge · Extended Charge Amount</td></tr>
+    <tr><td class="f">Charge Components<br>收費組成</td><td>Charge · Charge Type · Unit Charge Amount</td></tr>
+    <tr><td class="f">Price Adjustments<br>價格調整</td><td>Manual Adjustment Basis · Manual Adjustment Reason · Manual Adjustment Type · Manual Adjustment Value · Periodicity · Rollup Charge Flag</td></tr>
+    <tr><td class="f">Price Elements<br>價格元素</td><td>Price Element Name · Price Source Type</td></tr>
+    <tr><td class="f">Price Validation<br>價格驗證</td><td>Validation Charge Component or Total · Validation Charge Periodicity · Validation Charge Type · Validation Rollup Charge Flag · Price Validation Code</td></tr>
+  </table>
+  <div class="note"><b>確認：</b>Excel 的 <code>Order Total Amount</code> 與 <code>Primary</code> 都在 <b>Order Totals</b> 類別內 ✅，是合法選項。</div>
+
+  <h3>9-3 IF 條件區 — Operator（運算子下拉）</h3>
+  <p>Excel 用了 <code>&gt;</code> 與 <code>is equal to</code>。實際環境完整運算子（編輯器顯示標籤｜底層 API 代碼）：</p>
+  <table>
+    <tr><th>編輯器標籤</th><th>意義</th><th>API 代碼</th></tr>
+    <tr><td class="f">is equal to ←Excel</td><td>等於</td><td>EQUALS</td></tr>
+    <tr><td class="f">isn't / is not equal to</td><td>不等於</td><td>NOT_EQUALS</td></tr>
+    <tr><td class="f">greater than ( &gt; ) ←Excel</td><td>大於</td><td>GREATER_THAN</td></tr>
+    <tr><td class="f">greater than or equal to</td><td>大於等於</td><td>GREATER_THAN_OR_EQUALS</td></tr>
+    <tr><td class="f">less than ( &lt; )</td><td>小於</td><td>LESS_THAN</td></tr>
+    <tr><td class="f">less than or equal to</td><td>小於等於</td><td>LESS_THAN_OR_EQUALS</td></tr>
+    <tr><td class="f">between / not between</td><td>區間內／外</td><td>—</td></tr>
+    <tr><td class="f">contains / doesn't contain</td><td>包含／不含</td><td>CONTAINS / DOES_NOT_CONTAIN</td></tr>
+    <tr><td class="f">starts with / ends with</td><td>開頭／結尾為</td><td>STARTS_WITH / ENDS_WITH</td></tr>
+    <tr><td class="f">is blank / is not blank</td><td>空／非空（選用屬性建議先判 not blank）</td><td>IS_BLANK</td></tr>
+  </table>
+  <div class="note"><b>確認：</b><code>&gt;</code> 與 <code>is equal to</code> 都在清單內 ✅。<span style="color:#a3372a">※ 完整運算子集合來自 Oracle Business Rules 通用引擎；個別屬性會依資料型別（數字/文字/日期/旗標）只顯示適用的子集——例如 Order Total Amount 是金額，會出現 &gt; / &lt; / between，不會出現 contains。</span></div>
+
+  <h3>9-4 IF 條件區 — Value 與 Logic Operator</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>Excel 值</th><th>控制項</th><th>實際環境完整選項</th><th>確認</th></tr>
+    <tr><td class="f">Value</td><td>500 / YES</td><td>依屬性而定</td><td>數字型→輸入數字；文字/旗標型→輸入或 LOV（Primary 是 Yes/No）；客戶/品項→按 Search 查清單</td><td>✅</td></tr>
+    <tr><td class="f">Logic Operator</td><td>AND</td><td>下拉/連結</td><td><b>and / or</b>（多條件之間切換）</td><td>✅</td></tr>
+  </table>
+
+  <h3>9-5 THEN / ELSE 動作區（兩區結構相同）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>Excel 值</th><th>控制項</th><th>實際環境完整選項</th><th>確認</th></tr>
+    <tr><td class="f">Then/Else Condition Action</td><td>Do</td><td>固定容器</td><td><code>Do</code>＝THEN/ELSE 的動作區塊標籤（非下拉，固定）</td><td>✅</td></tr>
+    <tr><td class="f">Condition Description</td><td>文字</td><td>自由輸入</td><td>任意說明文字</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">New Action</td><td>Perform an Action</td><td>新增動作</td><td><code>Perform an Action</code>＝新增一個路由動作的入口；動作的「種類」由下面 Action 下拉決定</td><td>✅</td></tr>
+    <tr><td class="f">Action<br>（指派方式）</td><td>Assign to individual</td><td>下拉</td><td><b>① Assign to individual</b>（指定人）<b>② Assign to approval group</b>（核准群組）<b>③ Assign to job level</b>（職級鏈）<b>④ Assign to supervisory hierarchy</b>（主管鏈）<b>⑤ Assign to position hierarchy</b>（職位鏈）<b>⑥ Auto Approve / Auto Reject</b>（自動准/駁）</td><td>✅</td></tr>
+    <tr><td class="f">Required Action</td><td>Approval required</td><td>下拉/單選</td><td><b>Approval Required</b>（必須核准才放行）/ <b>Information Only（FYI）</b>（只通知不擋）/ <b>Automatic</b>（自動核准或駁回）</td><td>✅</td></tr>
+    <tr><td class="f">Assigned To</td><td>Specific Worker</td><td>下拉</td><td>選 <code>Assign to individual</code> 時：<b>Specific Worker</b>（指定員工，最常用）。<i>其他文件型別還會出現 Requester／Preparer／Project manager 等，OM 銷售訂單情境主要用 Specific Worker。</i></td><td>✅</td></tr>
+    <tr><td class="f">User Name</td><td>#USER20 / #USER12</td><td>LOV（查員工）</td><td>系統內<b>已存在且具核准權限</b>的員工帳號</td><td>✅ 需為有效帳號</td></tr>
+  </table>
+
+  <div class="note"><b>補充：選非「Assign to individual」時會多出這些子欄位</b>（Excel 範例沒用到，但你若改選職級/主管鏈會看到）✅：<br>
+  • <b>Approval Chain Based On</b>（簽核鏈起算對象，如 Task Creator）<br>
+  • <b>Starting Participant / First Approver</b>（起點，如 Manager）<br>
+  • <b>Top Participant / Minimum Job Level of Top Approver</b>（鏈的終點／最高職級，如 1）<br>
+  • <b>Utilized Approvers</b>（採計哪些層級，如 All Levels）</div>
+
+  <h3>9-6 兩個無法從文件逐字確認的項目（誠實標註）</h3>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>建議驗證方法</th></tr>
+    <tr><td class="f">Priority 三值</td><td>雲端官方頁說明「用 priority 區分重疊條件」，但<b>未逐字列出 High/Medium/Low</b>。Excel 實填 Medium，可推斷至少含 Medium。</td><td>進 Manage Order Approval Rules → 點 Priority 下拉，直接看三個值</td></tr>
+    <tr><td class="f">New Action 是否有同層其他動詞</td><td>文件只展示 <code>Perform an Action</code>。OM 圖形編輯器的動作種類集中在其下的 <b>Action 下拉</b>（即 9-5 的六項），未見其他並列動詞。</td><td>新增動作時看是否只有 Perform an Action 一個入口</td></tr>
+  </table>
+  <div class="tip"><b>整體確認結論：</b>Excel <code>Sales Order Approval</code> 分頁的<b>每一個有填值的儲存格，其值都對應到實際系統的合法選項</b>。需要你親自下拉核對的只有 <b>Priority 的完整三值</b> 一項（其餘皆已對照官方文件確認）。</div>
+
+  <footer>
+    來源：① 你的 <code>OM_036_Configuration_Workbook_PRECONFIG.xlsx</code> 之 <code>Sales Order Approval</code> 與 <code>Order Management Parameter</code> 分頁；
+    ② Oracle 官方《Implementing Order Management》—
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faiom/set-up-approval-rules-for-sales-orders.html">Set Up Approval Rules for Sales Orders</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/faiom/guidelines-for-setting-up-your-approval-rule.html">Guidelines for Setting Up Your Approval Rule</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/fauom/get-approvals-for-sales-orders.html">Get Approvals for Sales Orders</a>。
+    技術名詞保留英文，解釋為繁體中文。供 1Z0-1077 學習參考。
+  </footer>
+</div>
+</body>
+</html>

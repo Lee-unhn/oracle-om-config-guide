@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>出貨 → 開 AR 發票（Order-to-Cash Billing）設定與訪談 — OM 延伸</title>
+<style>
+  :root{--oracle:#c74634;--oracle-dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--card:#fff;--accent:#2b6cb0;--code:#0b5394;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  .wrap{max-width:1010px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:25px} .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:800px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+  h2{font-size:21px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:14px;width:31px;height:31px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 31px}
+  h3{font-size:16px;color:var(--ink);margin:22px 0 6px;padding-left:11px;border-left:4px solid var(--oracle)}
+  p.lead{font-size:15.5px}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:12px 17px;margin:13px 0} .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:12px 17px;margin:13px 0} .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:12px 17px;margin:13px 0} .warn b{color:#a3372a}
+  .tip{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;padding:12px 17px;margin:13px 0} .tip b{color:#26527d}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;color:var(--code)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .flow{background:#fff;border:1px solid #cfe0f2;border-radius:8px;padding:11px 15px;font-family:Consolas,monospace;font-size:12.5px;color:#26527d;margin:12px 0;line-height:2}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  ol.steps li{position:relative;padding:11px 16px 11px 50px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:13px;top:11px;background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  ol.steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);padding:9px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:10px 0;font-family:Consolas,monospace;color:var(--code)}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 20px;margin:0 0 8px}
+  .toc a{color:var(--accent);text-decoration:none}.toc ol{margin:6px 0;padding-left:20px}.toc li{margin:3px 0}
+  .ok{color:#2f7d32;font-weight:700}.wn{color:#b25b00;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>出貨 → 開 AR 發票（銷貨發票）· Order-to-Cash Billing</h1>
+    <p>台灣 ERP 的「出貨單拋轉銷貨單」，在 Fusion ＝<b>出貨確認後，由編排流程自動把履約行拋到 Receivables，跑 AutoInvoice 產生 AR 發票</b>。沒有手動拋轉鈕，是自動串接。本頁＝顧問導入用：概念 → 實際設定 → 客戶訪談。</p>
+    <div class="meta">
+      <span>🧩 OM 延伸主題（Order-to-Cash 開票段）</span>
+      <span>🎯 顧問導入 + 客戶訪談</span>
+      <span>🔗 OM ↔ Receivables 整合</span>
+    </div>
+  </div>
+
+  <div class="toc"><b>目錄</b>
+    <ol>
+      <li><a href="#c1">概念：Fusion 怎麼「拋轉」</a></li>
+      <li><a href="#c2">出貨→發票 完整流程</a></li>
+      <li><a href="#c3">★ 實際設定（OM 端 + Receivables 端）</a></li>
+      <li><a href="#c4">發票編號與合併開票選項</a></li>
+      <li><a href="#c5">限制與注意</a></li>
+      <li><a href="#c6">客戶訪談問句</a></li>
+      <li><a href="#c7">速查</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="c1"><span class="num">1</span>概念：Fusion 怎麼「拋轉」</h2>
+  <p class="lead">台灣 ERP 是「在出貨單按拋轉鈕 → 生一張銷貨單」。Fusion 不是手動單對單，而是<b>編排流程(Orchestration)自動觸發 + AutoInvoice 批次</b>把出貨資料變成 AR 發票。</p>
+  <div class="analogy"><b>對應你的思路：</b>拋轉的「動作」在 Fusion 變成兩件自動的事——① 出貨確認後訂單行自動進入「待開票」；② 跑 <b>Import AutoInvoice</b> 程序，把待開票資料變成正式 AR 發票（銷貨發票）。你設定好規則，它自己跑。</p>
+  <table>
+    <tr><th>台灣 ERP</th><th>Fusion</th></tr>
+    <tr><td>出貨單上「拋轉」按鈕</td><td>編排流程的 <b>Billing/Invoice 步驟</b>自動觸發（觸發點＝出貨確認）</td></tr>
+    <tr><td>單對單、人工</td><td>透過 <b>Receivables 介面表 + AutoInvoice</b> 批次自動產生</td></tr>
+    <tr><td>銷貨單＝一張憑證</td><td>AR <b>Invoice</b>（Receivables Transaction）</td></tr>
+  </table>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>出貨 → 發票 完整流程</h2>
+  <div class="flow">① 銷售訂單送出 → 編排流程跑<br>　↓<br>② <b>Ship Confirm</b>（在 Inventory/Shipping 確認出貨）<br>　↓<br>③ 履約行狀態變 <b>Awaiting Billing</b>（待開票）<br>　↓<br>④ OM <b>Invoice Interface</b> 步驟：把訂單/出貨/運費/稅/銷售分攤拋到 <b>Receivables 介面表</b><br>　↓<br>⑤ 跑 ESS 程序 <b>Import AutoInvoice</b>（Transaction Source = <code>Distributed Order Orchestration</code>）<br>　↓<br>⑥ Receivables 依<b>分組規則</b>產生 <b>AR Invoice（銷貨發票）</b> → 認列營收/應收</div>
+  <div class="note"><b>觸發點＝出貨確認。</b>出貨一確認，行就轉「待開票」；接著 Import AutoInvoice 一跑（可排程自動跑），發票就出來。等同你的「出貨拋轉銷貨」，只是自動化。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 實際設定（OM 端 + Receivables 端）</h2>
+
+  <h3>A. Order Management 端</h3>
+  <table>
+    <tr><th>設定</th><th>內容</th></tr>
+    <tr><td class="f">編排流程含開票步驟</td><td>訂單走的 Orchestration Process 要包含 <b>Invoice / Billing</b> 任務（標準流程已含）。它負責把履約行拋到 AR 介面表</td></tr>
+    <tr><td class="f">出貨確認</td><td>Inventory Management / Shipping 的 <b>Ship Confirm</b>，行轉 <code>Awaiting Billing</code></td></tr>
+  </table>
+
+  <h3>B. Receivables 端（開票規則的主場，最關鍵）</h3>
+  <div class="nav-path">設定與維護 ▸ 搜尋任務（以下任務）</div>
+  <table>
+    <tr><th>Receivables 物件 / 任務</th><th>作用</th><th>值/重點</th></tr>
+    <tr><td class="f">Transaction Source<br>(交易來源)</td><td>標記「這批發票來自 OM」</td><td>OM 來源固定為 <code>Distributed Order Orchestration</code>（即 <code>ORA_DOO</code>）<span class="ok"> ✅</span></td></tr>
+    <tr><td class="f">Transaction Type<br>(交易類型)</td><td>決定發票的會計性質（開立應收、是否更新餘額、營收/應收科目）</td><td>指定 Invoice 類型 <span class="wn">⚠️ 依客戶設</span></td></tr>
+    <tr><td class="f">AutoInvoice Grouping Rule<br>(分組規則)</td><td><b>決定「哪些出貨行併成同一張發票」</b></td><td>必含 <code>TRX_NUMBER</code> 等強制屬性；可加選用屬性控制合併粒度 <span class="ok"> ✅</span></td></tr>
+    <tr><td class="f">Line Ordering Rule<br>(行排序規則)</td><td>分組後決定發票上各行的排序/行號</td><td>可對應到 Grouping Rule</td></tr>
+    <tr><td class="f">AutoAccounting</td><td>自動決定發票各科目（營收/應收/稅/運費…）</td><td><span class="wn">⚠️ 依客戶會計科目設</span></td></tr>
+    <tr><td class="f">Payment Terms / Memo Lines / Tax / Receipt Method</td><td>付款條件、稅、收款方式等帶入發票</td><td>依客戶政策</td></tr>
+    <tr><td class="f">Document Sequence / 發票編號</td><td>發票號規則</td><td>可設自動序號，亦可設定<b>讓發票號＝出貨號</b>（見 §4）<span class="wn"> ⚠️ 依需求</span></td></tr>
+  </table>
+
+  <h3>C. 排程把發票跑出來</h3>
+  <ol class="steps">
+    <li>跑 ESS 程序 <span class="kbd">Import AutoInvoice</span></li>
+    <li>參數 <b>Transaction Source</b> ＝ <code>Distributed Order Orchestration</code></li>
+    <li>可設<b>排程自動定時跑</b>（如每小時/每日），免人工</li>
+  </ol>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>發票編號與合併開票選項</h2>
+  <table>
+    <tr><th>需求</th><th>Fusion 怎麼做</th></tr>
+    <tr><td>一張訂單一張發票 / 一次出貨一張發票</td><td>由 <b>Grouping Rule</b> 控制。預設依訂單/出貨等屬性分組</td></tr>
+    <tr><td>多張訂單合併一張發票（月結/合併開票）</td><td>調整 <b>Grouping Rule</b> 的屬性，讓相同客戶/條件的行併單；另有 <b>Fulfillment-Based Consolidated Invoice</b>（履約合併開票，可跨 OM／Subscription 來源）</td></tr>
+    <tr><td>發票號要等於出貨號</td><td>可設定（社群常見作法：透過 Transaction Source 編號設定／介面帶入）<span class="wn"> ⚠️ 需依版本設定確認</span></td></tr>
+    <tr><td>運費/雜費/稅</td><td>OM 的 charges、freight、tax 一併拋到 AR 介面表，隨發票開出</td></tr>
+  </table>
+  <div class="tip"><b>顧問重點：</b>「客戶要怎麼開票」幾乎全靠 <b>Grouping Rule</b> 決定合併粒度（一單一票 vs 合併）。訪談一定要問清楚（見 §6）。</div>
+
+  <!-- 5 -->
+  <h2 id="c5"><span class="num">5</span>限制與注意</h2>
+  <div class="warn">
+    <ul style="margin:4px 0 0;padding-left:20px">
+      <li>OM 的 Invoice Interface <b>本身不做分組</b>——合併與否完全看 Receivables 的 Grouping Rule。</li>
+      <li>Grouping Rule 的<b>強制屬性不可刪</b>（如 TRX_NUMBER），只能在其上加選用屬性。</li>
+      <li>發票要出來，<b>Import AutoInvoice 一定要跑</b>（沒排程就要人工跑）。</li>
+      <li>退貨（RMA）走的是<b>貸項通知 Credit Memo</b>，不是這條正向開票。</li>
+      <li>認列營收時點/規則由 AR / Revenue Management 設定，與「開票」是兩件事，要分開談。</li>
+    </ul>
+  </div>
+
+  <!-- 6 -->
+  <h2 id="c6"><span class="num">6</span>客戶訪談問句（顧問導入用）</h2>
+  <table>
+    <tr><th>問客戶</th><th>追問</th><th>決定</th></tr>
+    <tr><td><b>開票時點</b>：出貨就開票，還是月結/定期開？</td><td>幾號結？</td><td>Import AutoInvoice 排程頻率</td></tr>
+    <tr><td><b>合併粒度</b>：一張訂單一張發票？一次出貨一張？還是同客戶合併一張？</td><td>合併的條件（同客戶+同幣別+同收貨地…）？</td><td>AutoInvoice <b>Grouping Rule</b></td></tr>
+    <tr><td><b>發票號規則</b>：自動序號，還是要等於出貨號/訂單號？</td><td>有無法定/集團編碼規則？</td><td>Document Sequence / Transaction Source 編號</td></tr>
+    <tr><td><b>付款條件</b>跟著什麼走？</td><td>N30？依客戶？</td><td>Payment Terms 帶入</td></tr>
+    <tr><td><b>稅</b>怎麼算、要不要顯示在發票？</td><td>多稅別？</td><td>Tax 設定</td></tr>
+    <tr><td><b>運費/雜費</b>要不要併入發票？</td><td>單獨一行？</td><td>Charges/Freight 對應</td></tr>
+    <tr><td><b>多幣別</b>？發票幣別＝訂單幣別嗎？</td><td>匯率來源？</td><td>幣別/匯率設定</td></tr>
+    <tr><td><b>認列營收</b>時點？出貨即認，還是依合約/分期？</td><td>—</td><td>AR / Revenue Management（另案）</td></tr>
+    <tr><td><b>退貨</b>怎麼開貸項？</td><td>—</td><td>Credit Memo 流程（另案）</td></tr>
+  </table>
+  <div class="tip"><b>跟 IT 要的前置：</b>① Receivables 的 Transaction Type / AutoAccounting / Grouping Rule / Payment Terms 已設；② Import AutoInvoice 排程已建；③ OM 訂單走的編排流程含 Invoice 步驟；④ 稅與會計科目對應確認。</div>
+
+  <!-- 7 -->
+  <h2 id="c7"><span class="num">7</span>速查</h2>
+  <table>
+    <tr><th>問題</th><th>一句話</th></tr>
+    <tr><td>出貨單能直接拋轉銷貨發票嗎</td><td>能，但非手動拋轉鈕——出貨確認後編排流程自動拋 + AutoInvoice 產發票</td></tr>
+    <tr><td>觸發點</td><td>Ship Confirm → 行轉 Awaiting Billing</td></tr>
+    <tr><td>誰把它變發票</td><td>ESS 程序 Import AutoInvoice（Transaction Source = Distributed Order Orchestration）</td></tr>
+    <tr><td>合併開票靠什麼</td><td>Receivables 的 AutoInvoice Grouping Rule</td></tr>
+    <tr><td>OM 端要什麼</td><td>編排流程含 Invoice/Billing 步驟</td></tr>
+    <tr><td>AR 端要什麼</td><td>Transaction Source/Type、Grouping/Line Ordering Rule、AutoAccounting、Payment Terms、發票編號</td></tr>
+    <tr><td>退貨</td><td>走 Credit Memo，不在這條</td></tr>
+  </table>
+
+  <footer>
+    來源：Oracle 官方《Implementing Order Management》—<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faiom/">Integrate with Oracle Receivables</a>、<a href="https://docs.oracle.com/en/cloud/saas/financials/25c/faofc/autoinvoice-and-control-of-transaction-completion.html">AutoInvoice and Control of Transaction Completion</a>、<a href="https://docs.oracle.com/en/cloud/saas/readiness/erp/26a/fins26a/26A-fin-wn-f41919.htm">Fulfillment-Based Consolidated Invoices</a>。技術名詞保留英文、解釋為繁體中文。<br>
+    ⚠️ 部分 UI 標籤與發票編號=出貨號的設定依 Fusion release 略異，實作前以你導入版本頁面為準。
+  </footer>
+</div>
+</body>
+</html>

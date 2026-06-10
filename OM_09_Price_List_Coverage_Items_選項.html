@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Price List -Coverage Item 保固／服務涵蓋品項定價 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Price List -Coverage Item</h1>
+    <p style="font-size:17px;color:#fff;font-weight:600">保固／服務涵蓋品項定價</p>
+    <p>價格清單中專門替「Coverage Item（保固、服務合約等涵蓋型商品）」設定價格的明細區。重點在於這類品項的價格通常不是固定金額，而是「被涵蓋商品（covered product）價格的某個百分比」。</p>
+    <div class="meta">
+      <span>📄 分頁 #09 · Price List -Coverage Item</span>
+      <span>🧭 Pricing Administration &gt; Tasks &gt; Pricing Charges &gt; Manage Price List</span>
+      <span style="background:rgba(255,255,255,.32);font-weight:700">⛳ Customer Input Required（客戶必填）</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁導覽</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <div class="nav-path">Navigation：Pricing Administration &gt; Tasks &gt; Pricing Charges &gt; Manage Price List</div>
+
+  <!-- ===================== §1 ===================== -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>（隨 ⑧ 價目表生效）<br><b>被指向 / 依賴 ←：</b>← ① RCS（期間 UOM）、③（起算日）、⑧（被保品項售價）<br><b>關鍵連動理由：</b>保固價＝被保品項售價的百分比（⑧ 售價變、保固價跟著變）；期間靠 ① 的 UOM Class 才認得「月」。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">這張分頁是 <b>Price List（價格清單）裡專門替「保固／服務涵蓋品項（Coverage Item）」設定價格的明細區</b>。</p>
+  <div class="analogy">
+    <b>最簡心智模型：</b>一般商品的價格是「一個固定金額」；但<b>保固／延長服務</b>這種商品，價格常常是「<b>被保的那台機器售價的 X%</b>」。例如「年度保固 = 機器售價的 30%」。所以這張表除了一般的品項、UOM 欄位外，多了三個專屬欄位：<b>Calculation Method</b>（怎麼算 → 用百分比）、<b>Coverage Basis</b>（用哪個價當基準 → 一次性售價）、<b>Calculation Amount</b>（百分比數值 → 30）。
+  </div>
+  <p>三句話總結：<b>①</b> 上半部「Price List Line Default Values」是這張清單所有明細的<b>預設值</b>（Charge Definition／Line Type／Catalog／Calculation Method）。<b>②</b> 下半部每一列是一個 Coverage Item，逐欄指定它的品項、各種 UOM、以及「算法三件組」。<b>③</b> Excel 本身只是記錄表，<b>真正的下拉清單在 Fusion 系統裡</b>，本頁就是把系統的完整選項補齊。</p>
+
+  <!-- ===================== §2 ===================== -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">dump 中此分頁已填的範例值（NL BU1 Price List 1 → Annual Warranty 這一列）：</p>
+
+  <h3>2-1 價格清單標頭（Manage Price List 上半）</h3>
+  <table>
+    <tr><th>欄位</th><th>Excel 值</th></tr>
+    <tr><td class="f">Price List Name</td><td>NL BU1 Price List 1</td></tr>
+    <tr><td class="f">Description</td><td>AA NL BU1 Segment Price List 1</td></tr>
+    <tr><td class="f">Type</td><td>Segment</td></tr>
+    <tr><td class="f">Currency</td><td>EUR</td></tr>
+    <tr><td class="f">Business Unit</td><td>AANL_BU1</td></tr>
+    <tr><td class="f">Start Date</td><td>2018-01-01 00:00:00</td></tr>
+    <tr><td class="f">End Date</td><td>（空白）</td></tr>
+  </table>
+
+  <h3>2-2 Price List Line Default Values（明細預設值）</h3>
+  <table>
+    <tr><th>欄位</th><th>Excel 值</th></tr>
+    <tr><td class="f">Pricing Charge Definition</td><td>Sale Price</td></tr>
+    <tr><td class="f">Line Type</td><td>Buy</td></tr>
+    <tr><td class="f">Catalog Name</td><td>（空白）</td></tr>
+    <tr><td class="f">Calculation Method</td><td>Price</td></tr>
+  </table>
+
+  <h3>2-3 Coverage Item 明細列（範例：Annual Warranty）</h3>
+  <table>
+    <tr><th>欄位</th><th>Excel 值</th></tr>
+    <tr><td class="f">Item</td><td>Annual Warranty</td></tr>
+    <tr><td class="f">Description</td><td>Annual Warranty</td></tr>
+    <tr><td class="f">Access Set</td><td>COMMON</td></tr>
+    <tr><td class="f">Pricing UOM</td><td>Months</td></tr>
+    <tr><td class="f">Line Type</td><td>Buy</td></tr>
+    <tr><td class="f">Primary Pricing UOM</td><td>Yes</td></tr>
+    <tr><td class="f">Covered Item Pricing UOM</td><td>Ea</td></tr>
+    <tr><td class="f">Coverage UOM</td><td>Months</td></tr>
+    <tr><td class="f">Action Type</td><td>ADD</td></tr>
+    <tr><td class="f">Price Charge Definition</td><td>Sale Price</td></tr>
+    <tr><td class="f">Calculation Method</td><td>Coverage Item price Percentage</td></tr>
+    <tr><td class="f">Coverage Basis</td><td>One Time Sale Price Coverage basis</td></tr>
+    <tr><td class="f">Calculation Amount</td><td>30</td></tr>
+    <tr><td class="f">Start Date</td><td>2018-01-01 00:00:00</td></tr>
+    <tr><td class="f">End Date</td><td>（空白）</td></tr>
+  </table>
+
+  <!-- ===================== §3 ===================== -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Price List -Coverage Item</code> 分頁<b>每一個儲存格</b>拿去對實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否為合法選項。下面 ✅＝官方文件已確認、⚠️＝文件未逐字列出需在你的 pod 下拉確認。</p>
+
+  <div class="note"><b>先講重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，<b>本身沒有內嵌任何下拉清單</b>。真正的選項清單存在於 Fusion 系統與其底層 lookup type（如 <code>ORA_QP_PRCLT_CALC_METHODS</code>、<code>ORA_QP_ORDER_LINE_TYPES</code>）。固定 enum 已用官方文件逐一驗證；屬於 LOV（依主檔動態查詢）或文件未逐字列出者，標 ⚠️ 並附驗證法。</div>
+
+  <h3>3-1 價格清單標頭（7 欄）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Price List Name</td><td>自由輸入</td>
+      <td>任意文字（價格清單名稱）</td>
+      <td>NL BU1 Price List 1</td>
+      <td>✅ 自由值</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td><td>自由輸入</td>
+      <td>任意文字（說明）</td>
+      <td>AA NL BU1 Segment Price List 1</td>
+      <td>✅ 自由值</td>
+    </tr>
+    <tr>
+      <td class="f">Type</td><td>下拉固定清單</td>
+      <td><b>Segment / Customer / Cost</b>（價格清單類型）。<i>※ 官方頁未逐字並列此三值於單一表；以 Manage Price List 建立畫面下拉為準。</i></td>
+      <td>Segment</td>
+      <td>⚠️ 需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Currency</td><td>LOV 動態查詢</td>
+      <td>依幣別主檔（已啟用之 Currency）。範例：EUR、USD、TWD…</td>
+      <td>EUR</td>
+      <td>✅ LOV（幣別主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Business Unit</td><td>LOV 動態查詢</td>
+      <td>依組織架構主檔的 Business Unit。範例：AANL_BU1</td>
+      <td>AANL_BU1</td>
+      <td>✅ LOV（BU 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Start Date</td><td>日期選擇</td>
+      <td>任意日期</td>
+      <td>2018-01-01</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td class="f">End Date</td><td>日期選擇</td>
+      <td>任意日期；留空＝永久有效</td>
+      <td>（空白）</td>
+      <td>✅</td>
+    </tr>
+  </table>
+
+  <h3>3-2 Price List Line Default Values 明細預設值（4 欄）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Pricing Charge Definition</td><td>LOV 動態查詢</td>
+      <td>依「Pricing Charge Definition」主檔（可自建 custom 定義）。每個定義＝一組 <b>Price Type</b>（One time / Recurring，lookup <code>ORA_QP_PRICE_TYPES</code>）× <b>Charge Type</b>（Sale / Service / Restocking…，lookup <code>ORA_QP_CHARGE_TYPES</code>）的唯一組合。範例 seeded 值：<b>Sale Price</b>。<i>※ 完整 charge name 清單依各 pod 設定，非固定 enum。</i></td>
+      <td>Sale Price</td>
+      <td>⚠️ LOV（charge 定義主檔，可自建）</td>
+    </tr>
+    <tr>
+      <td class="f">Line Type</td><td>下拉固定清單</td>
+      <td><b>Buy / Return</b>（lookup type <code>ORA_QP_ORDER_LINE_TYPES</code>）</td>
+      <td>Buy</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricelists-pricelistid-child-items-get.html">REST: price list items（LineType / ORA_QP_ORDER_LINE_TYPES）</a></td>
+    </tr>
+    <tr>
+      <td class="f">Catalog Name</td><td>LOV 動態查詢</td>
+      <td>依 Catalog 主檔；範例 COMMON。留空表示不綁特定 catalog。</td>
+      <td>（空白）</td>
+      <td>✅ LOV（catalog 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Method</td><td>下拉固定清單</td>
+      <td><b>Price / Cost / Source document cost / Covered item price percent</b>（lookup type <code>ORA_QP_PRCLT_CALC_METHODS</code>）</td>
+      <td>Price</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/fasrp/op-pricelists-pricelistid-child-items-pricelistitemid-child-covereditems-pricelistcovereditemid-child-coveredcharges-post.html">REST: covered charges（CalculationMethod / ORA_QP_PRCLT_CALC_METHODS）</a></td>
+    </tr>
+  </table>
+
+  <h3>3-3 Coverage Item 明細列（15 欄 · 核心）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Item</td><td>LOV 動態查詢</td>
+      <td>依品項主檔（Item Master）；須為已啟用、可定價的品項。範例：Annual Warranty</td>
+      <td>Annual Warranty</td>
+      <td>✅ LOV（品項主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td><td>自動帶出</td>
+      <td>系統依 Item 帶出品項說明（可覆寫為任意文字）</td>
+      <td>Annual Warranty</td>
+      <td>✅ 自動帶出</td>
+    </tr>
+    <tr>
+      <td class="f">Access Set</td><td>LOV 動態查詢</td>
+      <td>依 Pricing Access Set 主檔（資料安全集）。範例 seeded 值：COMMON</td>
+      <td>COMMON</td>
+      <td>✅ LOV（Access Set 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Pricing UOM</td><td>LOV 動態查詢</td>
+      <td>依 UOM 主檔（與品項 UOM class 相容者）。範例：Months、Ea、Each…</td>
+      <td>Months</td>
+      <td>✅ LOV（UOM 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Line Type</td><td>下拉固定清單</td>
+      <td><b>Buy / Return</b>（lookup type <code>ORA_QP_ORDER_LINE_TYPES</code>）</td>
+      <td>Buy</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricelists-pricelistid-child-items-get.html">REST: price list items（ORA_QP_ORDER_LINE_TYPES）</a></td>
+    </tr>
+    <tr>
+      <td class="f">Primary Pricing UOM</td><td>下拉固定清單（旗標）</td>
+      <td><b>Yes / No</b>（標記此 UOM 是否為該品項的主要定價 UOM）</td>
+      <td>Yes</td>
+      <td>⚠️ Yes/No 旗標；官方頁未逐字列舉，以下拉確認</td>
+    </tr>
+    <tr>
+      <td class="f">Covered Item Pricing UOM</td><td>LOV 動態查詢</td>
+      <td>依 UOM 主檔；指「被涵蓋商品（covered product）」的定價 UOM。範例：Ea</td>
+      <td>Ea</td>
+      <td>✅ LOV（UOM 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Coverage UOM</td><td>LOV 動態查詢</td>
+      <td>依 UOM 主檔；指保固／涵蓋期間計量單位。範例：Months</td>
+      <td>Months</td>
+      <td>✅ LOV（UOM 主檔）</td>
+    </tr>
+    <tr>
+      <td class="f">Action Type</td><td>下拉固定清單</td>
+      <td>工作簿匯入動作旗標。Excel 範例為 <b>ADD</b>（新增列）。常見動作集為 <b>ADD / UPDATE / DELETE / SYNC / NO CHANGE</b>（SYNC＝存在則更新、不存在則新增）。<i>※ 官方未針對此工作簿欄位逐字並列完整動作集，且不同版本/模板措辭可能不同（如 SYNC vs CREATE）。</i></td>
+      <td>ADD</td>
+      <td>⚠️ 需 pod / 模板確認逐字動作集</td>
+    </tr>
+    <tr>
+      <td class="f">Price Charge Definition</td><td>LOV 動態查詢</td>
+      <td>同 3-2 的 Pricing Charge Definition LOV（Price Type × Charge Type 組合，可自建）。範例 seeded 值：Sale Price</td>
+      <td>Sale Price</td>
+      <td>⚠️ LOV（charge 定義主檔，可自建）</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Method</td><td>下拉固定清單</td>
+      <td><b>Price / Cost / Source document cost / Covered item price percent</b>（lookup type <code>ORA_QP_PRCLT_CALC_METHODS</code>）。<br>Excel 填 <b>Coverage Item price Percentage</b>＝官方標準值 <b>Covered item price percent</b> 的同義措辭（覆蓋型品項採「被涵蓋商品價格百分比」計算）。</td>
+      <td>Coverage Item price Percentage</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/fasrp/op-pricelists-pricelistid-child-items-pricelistitemid-child-covereditems-pricelistcovereditemid-child-coveredcharges-post.html">REST: covered charges（CalculationMethod / ORA_QP_PRCLT_CALC_METHODS）</a>。<span style="color:#a3372a">※ Excel 措辭與官方 lookup meaning 字面不同，需在下拉確認顯示標籤。</span></td>
+    </tr>
+    <tr>
+      <td class="f">Coverage Basis</td><td>下拉固定清單（依設定）</td>
+      <td>指定百分比計算的「基準價元素」。Excel 填 <b>One Time Sale Price Coverage basis</b>（以一次性售價為基準）。Coverage Basis 須先在 pricing 設定中建立（決定用 list price / net price 等哪個價元素作為百分比基準），因此其可選值<b>依各 pod 已建立的 coverage basis 設定</b>而定，非全域固定 enum。<i>※ 官方確認此欄＝「pricing basis for the covered item」，但未逐字列出完整可選清單。</i></td>
+      <td>One Time Sale Price Coverage basis</td>
+      <td>⚠️ <a href="https://docs.oracle.com/en/cloud/saas/subscription-management/fasim/set-up-pricing-for-coverage-items.html">Set Up Pricing for Coverage Items</a>（概念確認，未逐字列舉值）</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Amount</td><td>數字</td>
+      <td>數值輸入。Calculation Method 為百分比時＝百分比數值（範例 30＝30%）；為固定價時＝金額。</td>
+      <td>30</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td class="f">Start Date</td><td>日期選擇</td>
+      <td>任意日期</td>
+      <td>2018-01-01</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td class="f">End Date</td><td>日期選擇</td>
+      <td>任意日期；留空＝永久有效</td>
+      <td>（空白）</td>
+      <td>✅</td>
+    </tr>
+  </table>
+
+  <!-- ===================== §4 ===================== -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p class="lead">以下欄位的完整選項在官方文件中<b>未逐字列出</b>（多為 LOV 動態值、可自建定義、或工作簿模板專屬旗標），須登入你的 pod 下拉確認。<b>切勿憑此頁編造選項。</b></p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr>
+      <td class="f">Type（標頭）</td>
+      <td>價格清單類型；官方頁未於單一表逐字並列 Segment/Customer/Cost。</td>
+      <td>Manage Price List 建立畫面 → Type 下拉，記下實際顯示的全部值。</td>
+    </tr>
+    <tr>
+      <td class="f">Pricing Charge Definition<br>／ Price Charge Definition</td>
+      <td>LOV，依 charge 定義主檔，且可自建 custom 定義（Price Type × Charge Type 唯一組合）。非固定 enum。</td>
+      <td>Setup and Maintenance → Manage Pricing Charge Definitions，或在 Price List Line 的 Charge 欄下拉，匯出全部 charge name。</td>
+    </tr>
+    <tr>
+      <td class="f">Primary Pricing UOM</td>
+      <td>Yes/No 旗標；官方頁未逐字列舉。</td>
+      <td>明細列 Primary Pricing UOM 欄，確認為 Yes/No 兩值（或勾選框）。</td>
+    </tr>
+    <tr>
+      <td class="f">Action Type</td>
+      <td>工作簿匯入動作旗標；官方未針對此欄逐字並列完整動作集，版本/模板措辭可能不同（ADD/UPDATE/DELETE/SYNC/NO CHANGE，SYNC 亦可能稱 CREATE）。</td>
+      <td>開啟 Pricing Administration 匯出的工作簿模板 → Action Type 欄的 data validation 下拉，記下逐字動作集。</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Method（措辭）</td>
+      <td>官方標準值＝<code>Covered item price percent</code>；Excel 措辭為 <code>Coverage Item price Percentage</code>，字面不同。enum 本身已確認 ✅，僅顯示標籤待對齊。</td>
+      <td>Coverage Item 明細的 Calculation Method 下拉，確認系統顯示標籤的逐字寫法。</td>
+    </tr>
+    <tr>
+      <td class="f">Coverage Basis</td>
+      <td>須先建立的 pricing basis；可選值依各 pod 已設定之 coverage basis 而定，官方未逐字列出完整清單。</td>
+      <td>確認已建立「One Time Sale Price Coverage basis」此 basis；於明細 Coverage Basis 下拉列出全部已設定的 basis。</td>
+    </tr>
+  </table>
+
+  <footer>
+    <b>來源（docs.oracle.com）：</b><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/fasrp/op-pricelists-pricelistid-child-items-pricelistitemid-child-covereditems-pricelistcovereditemid-child-coveredcharges-post.html">REST API for Oracle Fusion Cloud SCM — Create charges (covered charges)：CalculationMethod 值 Price / Cost / Source document cost / Covered item price percent，lookup ORA_QP_PRCLT_CALC_METHODS</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-pricelists-pricelistid-child-items-get.html">REST API for Oracle Fusion Cloud SCM — Get all items in a price list：LineType 值 Buy / Return，lookup ORA_QP_ORDER_LINE_TYPES</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/sales/fasrv/qp-set-up-lookup-codes-and-charge-definitions.html">Set Up Lookup Codes and Charge Definitions：ORA_QP_CHARGE_TYPES（Sale/Service/Restocking…）與 ORA_QP_PRICE_TYPES（One time/Recurring），Charge Definition 可自建</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/subscription-management/fasim/set-up-pricing-for-coverage-items.html">Set Up Pricing for Coverage Items：Coverage Item 以 unit price / percentage price 計算，Coverage Basis＝covered item 的 pricing basis（概念確認）</a><br>
+    • <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/22a/faupr/manage-pricing-for-covered-items.html">Manage Pricing for Covered Items（Administering Pricing）</a>
+  </footer>
+
+</div>
+</body>
+</html>

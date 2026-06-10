@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Pricing Strategy Assignment · 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Manage Pricing Strategy Assignment</h1>
+    <p><b>定價策略指派</b>　·　OM 配置工作簿分頁 #13</p>
+    <p>把已建好的 Pricing Strategy 指派給「客戶 × 交易情境」的組合，決定每筆訂單實際套用哪一組價目表與折扣。這是整條定價鏈的<b>最後一環</b>。</p>
+    <div class="meta">
+      <span>📋 Pre Populated Value（預填，僅需確認）</span>
+      <span>🧩 透過 Assignment Matrix 指派</span>
+      <span>🔢 4 欄位</span>
+      <span>🌐 Scope: Generic</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Pricing Administration &gt; Tasks &gt; Pricing Strategies &gt; Manage Pricing Strategy Assignments</div>
+
+  <div class="toc">
+    <b>本頁目錄</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- ================= §1 ================= -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>（定價鏈終點，實際套用）<br><b>被指向 / 依賴 ←：</b>← ⑦（區隔）、⑫（策略）<br><b>關鍵連動理由：</b>客戶→⑥→⑦ 區隔 × ⑫ 策略 在此收斂；少了它，⑤–⑫ 全部不會被套用。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">這張表把<b>已經建好的 Pricing Strategy（第 12 張表）</b>綁定到實際的交易情境。系統用「<b>Channel Method × Pricing Segment × Transaction Type</b>」三個條件去比對每一筆進來的訂單，命中哪一列，就套用那一列指定的 Pricing Strategy（含其底下的 Price List / Discount List / Guidelines）。</p>
+
+  <div class="analogy">
+    <b>最簡心智模型：</b>把它想成一張「路由表」——「若這筆是<b>直接通路（Channel）</b>、屬於<b>某個客戶分群（Segment）</b>、又是<b>銷售訂單（Transaction Type）</b>，就走<b>這條定價策略</b>。」三個條件對上，策略就生效。
+  </div>
+
+  <div class="note">
+    <b>關鍵：透過 Assignment Matrix 指派。</b>本表<b>不是</b>直接輸入欄位，而是一張<b>指派矩陣（Pricing Strategy Assignment Matrix）</b>。在 Manage Pricing Strategy Assignments 頁面用 <code>Actions &gt; Add Row</code> 加入一筆，按 <code>Create Assignment Matrix</code> 後，於矩陣的 <b>Condition 欄</b>（Channel Method / Pricing Segment / Transaction Type）與 <b>Result 欄</b>（Pricing Strategy）逐列填值。官方文件確認此矩陣的條件欄＝Channel Method、Pricing Segment、Transaction Type；結果欄＝Pricing Strategy。<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-matrix.html">[Pricing Matrix 官方]</a>
+  </div>
+
+  <div class="warn">
+    <b>順序前提：</b>本表是收尾——必須在 <b>#07 Pricing Segment</b> 與 <b>#12 Pricing Strategy</b> 都建好後才能指派。缺它，前面所有定價設定都不會被任何訂單套用。
+  </div>
+
+  <!-- ================= §2 ================= -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">工作簿這張表已預填 3 列指派（皆為 Direct / Sales Order 通路；分群與策略一一對應）。</p>
+  <table>
+    <tr>
+      <th>Channel Method</th>
+      <th>Pricing Segment</th>
+      <th>Transaction Type</th>
+      <th>Pricing Strategy</th>
+    </tr>
+    <tr><td>Direct</td><td>AA NL BU1 Pricing Group1</td><td>Sales Order</td><td>AA NL BU1 Pricing Strategy Group1</td></tr>
+    <tr><td>Direct</td><td>AA NL BU1 Pricing Group2</td><td>Sales Order</td><td>AA NL BU1 Pricing Strategy Group2</td></tr>
+    <tr><td>Direct</td><td>AA NL BU2 Pricing Group1</td><td>Sales Order</td><td>AA NL BU2 Pricing Strategy Group</td></tr>
+  </table>
+  <div class="note"><b>觀察：</b>三列的 Channel Method 全為 <code>Direct</code>、Transaction Type 全為 <code>Sales Order</code>；變動的是 Pricing Segment 與其對應的 Pricing Strategy。Segment 名稱須與 #07 一致、Strategy 名稱須與 #12 一致（屬 LOV 動態查詢，非固定 enum）。</div>
+
+  <!-- ================= §3 ================= -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Pricing Strategy Assign</code> 分頁<b>每一欄</b>拿去對實際 Fusion 的指派矩陣控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 值是否合法。<b>✅＝官方文件已逐字確認；⚠️＝文件未逐字列出全部值，需在你的 pod 矩陣下拉確認。</b></p>
+
+  <table>
+    <tr>
+      <th style="width:14%">欄位</th>
+      <th style="width:16%">控制項類型</th>
+      <th style="width:34%">實際環境完整選項</th>
+      <th style="width:20%">Excel 值</th>
+      <th style="width:16%">確認 + 來源</th>
+    </tr>
+
+    <tr>
+      <td class="f">Channel Method</td>
+      <td>下拉（矩陣 Condition）<br><span style="color:var(--muted)">值來自 lookup / matrix class</span></td>
+      <td>官方文件<b>未逐字列出完整清單</b>。官方範例出現的值：<code>Direct</code>（本工作簿用）、<code>Inside Sales</code>（官方教學範例）。實際可選值由該環境的通路 lookup 與 matrix class 設定決定，<b>非固定 enum</b>。<br><span style="color:var(--muted)">常見實務值如 Direct / Indirect 等須在 pod 矩陣下拉核對，不在此編造。</span></td>
+      <td><code>Direct</code></td>
+      <td>⚠️ 文件未逐字列全；範例值見 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/assign-pricing-strategy.html">Assign Pricing Strategy</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Pricing Segment</td>
+      <td>LOV 動態查詢<br><span style="color:var(--muted)">查 #07 已建 Segment</span></td>
+      <td>依主檔資料：下拉列出此環境<b>已建立的 Pricing Segment</b>（對應 #07 Pricing Segment 表）。非固定 enum——清單＝你建了哪些 Segment。<br>範例值：<code>AA NL BU1 Pricing Group1/2</code>、<code>AA NL BU2 Pricing Group1</code>（官方亦舉 <code>Corporate Segment</code> 為例）。</td>
+      <td><code>AA NL BU1 Pricing Group1</code> 等 3 值</td>
+      <td>✅ 為 LOV（依 #07）；矩陣維度經 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-matrix.html">Pricing Matrix</a> 確認</td>
+    </tr>
+
+    <tr>
+      <td class="f">Transaction Type</td>
+      <td>下拉（矩陣 Condition）<br><span style="color:var(--muted)">值來自 lookup / matrix class</span></td>
+      <td>官方文件<b>未逐字列出完整清單</b>。官方範例出現的值：<code>Sales Order</code>（本工作簿用）、指派層級另提及 <code>All</code>。實際可選值由交易類型 lookup 與 matrix class 設定決定，<b>非固定 enum</b>。<br><span style="color:var(--muted)">如 Sales Order / Purchase Order 等其他值須在 pod 矩陣下拉核對，不在此編造。</span></td>
+      <td><code>Sales Order</code></td>
+      <td>⚠️ 文件未逐字列全；範例值見 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/assign-pricing-strategy-according-to-order-type.html">Assign by Order Type</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Pricing Strategy</td>
+      <td>LOV 動態查詢（矩陣 Result）<br><span style="color:var(--muted)">查 #12 已建 Strategy</span></td>
+      <td>依主檔資料：下拉列出此環境<b>已建立的 Pricing Strategy</b>（對應 #12 Pricing Strategies 表）。非固定 enum——清單＝你建了哪些 Strategy。<br>範例值：<code>AA NL BU1 Pricing Strategy Group1/2</code>、<code>AA NL BU2 Pricing Strategy Group</code>（官方亦舉 <code>Corporate Strategy</code> 為例）。</td>
+      <td><code>AA NL BU1 Pricing Strategy Group1</code> 等 3 值</td>
+      <td>✅ 為 LOV（依 #12）；矩陣 Result 欄經 <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-matrix.html">Pricing Matrix</a> 確認</td>
+    </tr>
+  </table>
+
+  <div class="note"><b>關於「固定 enum」期待：</b>Channel Method 與 Transaction Type 在 Fusion 中<b>不是寫死的固定清單</b>，而是由 lookup type 與 matrix class 設定驅動的下拉。官方文件（Administering Pricing）只在範例中示範個別值（如 Direct、Inside Sales、Sales Order、All），<b>未提供任一逐字完整列表</b>。依規格，凡查不到逐字全清單即標 ⚠️，不編造選項。</div>
+
+  <!-- ================= §4 ================= -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單</h2>
+  <p class="lead">以下欄位官方文件未逐字列出完整選項，須在你的 pod 開啟指派矩陣下拉逐一核對。</p>
+  <table>
+    <tr><th style="width:20%">項目</th><th style="width:44%">狀況</th><th style="width:36%">驗證方法</th></tr>
+    <tr>
+      <td class="f">Channel Method</td>
+      <td>官方僅示範個別值（Direct、Inside Sales），無逐字完整 enum；實際清單由通路 lookup / matrix class 決定。</td>
+      <td>進 Pricing Administration &gt; Manage Pricing Strategy Assignments &gt; 進入 Assignment Matrix &gt; 點 Channel Method 條件欄下拉，記錄全部可選值。</td>
+    </tr>
+    <tr>
+      <td class="f">Transaction Type</td>
+      <td>官方僅示範 <code>Sales Order</code> 與 <code>All</code>，無逐字完整 enum；實際清單由交易類型 lookup / matrix class 決定。</td>
+      <td>同上矩陣，點 Transaction Type 條件欄下拉，記錄全部可選值（確認 Purchase Order 等是否存在於本環境）。</td>
+    </tr>
+  </table>
+  <div class="note"><b>Pricing Segment、Pricing Strategy 不列入此清單：</b>兩者為 LOV，清單＝本環境已建之主檔（#07 / #12），本質就不是固定 enum，無「逐字確認 enum」的需求；只需確認名稱與 #07 / #12 完全一致。</div>
+
+  <footer>
+    <b>來源（docs.oracle.com · Administering Pricing）</b><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/pricing-matrix.html">Pricing Matrix — 指派矩陣維度（Channel Method / Pricing Segment / Transaction Type → Pricing Strategy）</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/assign-pricing-strategy.html">Assign Pricing Strategy — 指派流程與範例值（Inside Sales / Sales Order / Corporate Segment / Corporate Strategy）</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/assign-pricing-strategy-according-to-order-type.html">Assign Pricing Strategy According to Order Type — Transaction Type 範例（Sales Order / All）</a><br>
+    <br>
+    Ground truth 欄位來自 <code>_OM_sheets_dump.txt · SHEET: Pricing Strategy Assign</code>。配置類型（Pre Populated Value）與欄位說明參照 <code>OM_配置工作簿_填寫指引.html</code>。樣式沿用 <code>Sales_Order_Approval_教學.html</code> 樣板。
+  </footer>
+
+</div>
+</body>
+</html>

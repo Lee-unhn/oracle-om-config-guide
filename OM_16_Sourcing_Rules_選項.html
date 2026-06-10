@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourcing Rules 採購來源規則 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Sourcing Rules · 採購來源規則（Create Sourcing Rule）</h1>
+    <p>對某個品項，告訴 Global Order Promising「<b>這東西要從哪裡來</b>」——是自家工廠做（Make at）、跟外部供應商買（Buy from），還是從其他內部組織調撥（Transfer from）。本頁逐欄列出實際 Fusion 表單<b>每一個控制項的完整選項</b>並標註是否經官方文件確認。</p>
+    <p>對應工作簿分頁 <code>Sourcing Rules</code>（= Manage Sourcing Rules → Create Sourcing Rule）。此表分兩層：<b>① 規則標頭</b> 與 <b>② Sources 來源明細列</b>。</p>
+    <div class="meta">
+      <span>📘 工作簿分頁 #16</span>
+      <span>🏷️ 配置類型：Customer Input Required</span>
+      <span>🎯 對應認證 1Z0-1073 / GOP</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁結構</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念：來源規則在做什麼</a></li>
+      <li><a href="#c2">Excel 範例值速覽（6 條規則）</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑰（規則被放進指派集）<br><b>被指向 / 依賴 ←：</b>↔ ②（Buy-DS 對應代運供應商）；依賴組織／供應商主檔<br><b>關鍵連動理由：</b>規則本身不生效，要被 ⑰ 指派到組織/類別/品項，GOP 才會採用。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念：來源規則在做什麼</h2>
+  <p class="lead"><b>Sourcing Rule（來源規則）</b>＝一條告訴系統「某品項該從哪取得供應」的規則。同一個品項可能有多家工廠、配銷中心或供應商都能供貨，來源規則就是用來<b>決定優先順序與比例</b>的條件。</p>
+  <div class="analogy"><b>生活比喻：</b>像你點外送設「優先順序」——第一順位（Rank 1）找巷口那家，缺貨才換第二順位。Order Promising 排程一張訂單時，就照這條規則的 Rank 由小到大去找供應來源。</div>
+
+  <table>
+    <tr><th>結構層</th><th>內容</th></tr>
+    <tr><td class="f">① 規則標頭<br>Header</td><td>Name、Description、Organization Assignment Type（Global / Local）、Organization、Planning Active、生效起迄日。</td></tr>
+    <tr><td class="f">② Sources 來源列<br>明細</td><td>每一列＝一個供應來源：Type（Make at / Buy from / Transfer from）、來源組織或供應商、Allocation Percent、Rank、運送方式等。一條規則可有多列來源。</td></tr>
+  </table>
+
+  <div class="note"><b>關鍵事實（官方確認 ✅）：</b>來源類型受 Assignment Type 限制——<b>Global 規則只能用 Buy from 與 Transfer from</b>；<b>Local 規則三種（Make at / Buy from / Transfer from）都可用</b>。Excel 範例的前兩條 Global 規則都用 Transfer from，符合此限制。</div>
+
+  <div class="nav-path">導覽：Supply Chain Planning &gt; Order Promising &gt; Tasks &gt; Create Sourcing Rule</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽（6 條規則）</h2>
+  <p>工作簿這張分頁填了 6 條來源規則，整理如下（每條各 1 列來源）：</p>
+  <table>
+    <tr><th>Name</th><th>Assignment Type</th><th>Organization</th><th>Planning Active</th><th>Source Type</th><th>來源（Org/Supplier）</th><th>Alloc %</th><th>Rank</th></tr>
+    <tr><td class="f">AA Global Sourcing Rule NL1</td><td>Global</td><td>N/A</td><td>Yes</td><td>Transfer From</td><td>Org=NL1</td><td>1</td><td>1</td></tr>
+    <tr><td class="f">AA Global Sourcing Rule NL2</td><td>Global</td><td>（空白）</td><td>Yes</td><td>Transfer From</td><td>Org=NL2</td><td>1</td><td>1</td></tr>
+    <tr><td class="f">AA Local Sourcing Rule - Transfer - B2B</td><td>Local</td><td>NL1</td><td>Yes</td><td>Transfer From</td><td>Org=NL2</td><td>1</td><td>(I54=1)</td></tr>
+    <tr><td class="f">AA Local Sourcing Rule - Buy - B2B</td><td>Local</td><td>NL1</td><td>Yes</td><td>Buy From</td><td>Supplier=AANL_Supplier2 / Site=AANL_Suppier2</td><td>1</td><td>(I70=1)</td></tr>
+    <tr><td class="f">AA Global Sourcing Rule - Buy - DS</td><td>Global</td><td>（空白）</td><td>Yes</td><td>Buy From</td><td>Supplier=AANL_Supplier1 / Site=AANL_Supplier1</td><td>1</td><td>(I86=1)</td></tr>
+  </table>
+  <div class="note"><b>欄位對位提醒：</b>dump 的來源列裡，後三條的「1」落在 <code>I</code> 欄（Shipping Method 位置）而非 <code>H</code>（Rank）。判讀：前兩條 Rank=1 明確；後三條的 1 在 Shipping Method 欄位，<b>Rank 與 Shipping Method 的實填值需上系統核對</b>（見 §4）。所有 Allocation Percent 皆為 1。Supplier Site 一筆拼字 <code>AANL_Suppier2</code>（缺一個 p）為 Excel 原值，照錄。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Sourcing Rules</code> 分頁<b>每一個控制項</b>拿去對實際 Fusion 系統：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 值是否合法。<b>✅</b>＝官方文件已確認；<b>⚠️</b>＝文件未逐字列出，需在你的 pod 下拉確認。下分兩區塊：① 規則標頭、② Sources 來源列。</p>
+
+  <h3>3-1 規則標頭 Header（6 格）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Name</td><td>自由輸入</td><td>任意文字（規則名稱，唯一）</td><td>AA Global Sourcing Rule NL1 …</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Description</td><td>自由輸入</td><td>任意文字（說明）</td><td>同名 / 用途描述</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Organization<br>Assignment Type</td><td>下拉固定清單</td><td><b>Global</b>（全域，適用所有組織；只能用 Buy from / Transfer from 來源）<br><b>Local</b>（本地，僅適用指定的單一組織；三種來源皆可用）</td><td>Global / Local</td><td>✅ <a href="#s1">Using Order Promising</a></td></tr>
+    <tr><td class="f">Organization</td><td>LOV 動態查詢</td><td>依組織主檔。<b>僅 Local 規則需填</b>（規則生效的目標組織）；Global 規則此欄為 N/A / 停用。範例值：<code>NL1</code></td><td>N/A / NL1 / 空白</td><td>✅ <a href="#s1">同上</a>（LOV 動態值不逐字列）</td></tr>
+    <tr><td class="f">Planning Active</td><td>下拉固定清單 / 勾選</td><td><b>Yes / No</b>（是否讓供應規劃啟用此規則）。<i>※ 雲端官方頁未逐字列出 Yes/No 兩值，以實務編輯器為準。</i></td><td>Yes</td><td>⚠️ 需 pod 確認</td></tr>
+    <tr><td class="f">Start Date<br>（Effective Dates）</td><td>日期選擇</td><td>任意日期（來源生效起日）</td><td>2018-01-01 00:00:00</td><td>✅</td></tr>
+    <tr><td class="f">End Dates</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>（空白）</td><td>✅</td></tr>
+  </table>
+
+  <h3>3-2 Sources 來源列（明細，14 欄）</h3>
+  <p>每一列＝一個供應來源。Excel 表頭：<code>Type | Organization | Supplier | Supplier Site | Supplier Site Source System | Allocation Percent | Rank | Shipping Method | Carrier Name | Mode Of transport | Service Level | Transit Time | Exclude for Options and Option Classes</code>。</p>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Type<br>（Source Type）</td><td>下拉固定清單</td><td><b>① Make at</b>（自家工廠製造；於 Organization 欄填製造組織。<span class="req">僅 Local 規則可選</span>）<br><b>② Buy from</b>（向外部供應商採購；啟用 Supplier / Supplier Site 欄，停用 Organization 欄）<br><b>③ Transfer from</b>（從其他內部組織調撥；於 Organization 欄填來源組織）<br><i>Global 規則只顯示 Buy from + Transfer from；Local 規則三者全顯示。</i></td><td>Transfer From / Buy From</td><td>✅ <a href="#s1">Using Order Promising</a> · <a href="#s2">Assignment Sets, Sourcing Rules &amp; BOD</a></td></tr>
+    <tr><td class="f">Organization</td><td>LOV 動態查詢</td><td>依組織主檔。<b>Make at / Transfer from 時填</b>（製造組織或來源組織）；Buy from 時停用。範例：<code>NL1</code> / <code>NL2</code></td><td>NL1 / NL2 / N/A</td><td>✅ <a href="#s2">同上</a>（LOV 不逐字）</td></tr>
+    <tr><td class="f">Supplier</td><td>LOV 動態查詢</td><td>依供應商主檔。<b>僅 Buy from 時啟用</b>。範例：<code>AANL_Supplier1</code> / <code>AANL_Supplier2</code></td><td>AANL_Supplier1/2 / N/A</td><td>✅ <a href="#s2">同上</a>（LOV 不逐字）</td></tr>
+    <tr><td class="f">Supplier Site</td><td>LOV 動態查詢</td><td>依供應商地點主檔（隨選定 Supplier 連動）。<b>僅 Buy from 時啟用</b>。範例：<code>AANL_Supplier1</code> / <code>AANL_Suppier2</code>(原值拼字)</td><td>同上 / N/A</td><td>✅ <a href="#s2">同上</a>（LOV 不逐字）</td></tr>
+    <tr><td class="f">Supplier Site<br>Source System</td><td>LOV 動態查詢</td><td>依來源系統設定（識別 Supplier Site 來自哪個 source system，多系統整合時用）。Buy from 相關。</td><td>（空白）</td><td>⚠️ LOV 動態，需 pod 確認</td></tr>
+    <tr><td class="f">Allocation Percent</td><td>數字</td><td>數值百分比。同一 Rank 內所有來源的 Allocation Percent 總和須＝100%。</td><td>1</td><td>✅ <a href="#s1">Using Order Promising</a></td></tr>
+    <tr><td class="f">Rank</td><td>數字</td><td>數值（順位）。數字越小越優先；Order Promising 由 Rank 最小者先找供應，再依序往後。</td><td>1（前兩條）；後三條落 I 欄需核對</td><td>✅ 語意 <a href="#s1">同上</a>；後三條實填值 ⚠️</td></tr>
+    <tr><td class="f">Shipping Method</td><td>LOV 動態查詢</td><td>依 <b>Shipping Method 主檔</b>。Shipping Method 是 <code>Carrier + Mode of Transport + Service Level</code> 三者的<b>有效組合</b>，需彼此相容；清單依各 pod 的物流設定而定，非固定 enum。</td><td>（後三條 I 欄=1，疑為誤填）</td><td>⚠️ LOV 動態 + Excel 值待核對</td></tr>
+    <tr><td class="f">Carrier Name</td><td>LOV 動態查詢</td><td>依承運商主檔（如 DHL、FedEx 等，依 pod 設定）。非固定 enum。</td><td>（空白）</td><td>⚠️ LOV 動態，需 pod 確認</td></tr>
+    <tr><td class="f">Mode Of transport</td><td>下拉固定清單<br>（依設定）</td><td>運送方式。常見值（來自 Transportation / Logistics 設定）：<b>Parcel · Less than Truckload (LTL) · Full Truckload (FTL) · Air · Ocean · Rail · Road</b>。<i>※ 此清單為可設定查找值（configurable lookup），各 pod 實際可選集合依物流設定而定，官方 OP 頁未逐字綁定。</i></td><td>（空白）</td><td>⚠️ 可設定值，需 pod 確認</td></tr>
+    <tr><td class="f">Service Level</td><td>下拉固定清單<br>（依設定）</td><td>運輸優先等級（影響送達速度）。值為可設定查找值（如 Overnight / Next Day / Standard / Express 等），各 pod 自訂。官方 OP 頁未逐字列出固定集合。</td><td>（空白）</td><td>⚠️ 可設定值，需 pod 確認</td></tr>
+    <tr><td class="f">Transit Time</td><td>數字</td><td>數值（運送天數 / 時間）</td><td>（空白）</td><td>✅</td></tr>
+    <tr><td class="f">Exclude for Options<br>and Option Classes</td><td>勾選</td><td>Checked（此來源不適用於選配項/選配類別）/ Unchecked</td><td>（空白＝Unchecked）</td><td>⚠️ 文件未逐字列出選項語意，建議 pod 確認</td></tr>
+  </table>
+
+  <div class="note"><b>整體結論：</b>規則標頭的關鍵 enum（<b>Organization Assignment Type = Global/Local</b>）與來源列的 <b>Source Type = Make at / Buy from / Transfer from</b> 皆經官方文件逐字確認 ✅，且 Excel 範例所填值（Global+Transfer、Local+Buy 等組合）全部合法。其餘下拉（Planning Active、Mode of Transport、Service Level、Shipping Method、Carrier、Source System、Exclude flag）官方雲端頁未逐字列出固定集合或屬 LOV/可設定查找值 → 標 ⚠️，需在你的 pod 下拉確認，未編造。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p>下列為文件未逐字列出固定選項、或屬 LOV/可設定查找值、或 Excel 欄位對位需核對者，請進系統下拉直接確認：</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>建議驗證方法</th></tr>
+    <tr><td class="f">Planning Active 值</td><td>官方頁說明用途，未逐字列出 Yes/No 兩值。Excel 實填 Yes。</td><td>Create Sourcing Rule 標頭 → 看 Planning Active 控制項是 Yes/No 下拉或勾選框</td></tr>
+    <tr><td class="f">Mode of transport 集合</td><td>為可設定查找值；常見 Parcel/LTL/FTL/Air/Ocean/Rail/Road，但各 pod 實際集合自訂。</td><td>來源列 → 點 Mode of Transport 下拉看可選值；或查 Manage Transportation 設定</td></tr>
+    <tr><td class="f">Service Level 集合</td><td>可設定查找值，無官方固定清單。</td><td>來源列 → 點 Service Level 下拉看可選值</td></tr>
+    <tr><td class="f">Shipping Method 清單</td><td>LOV，= Carrier+Mode+Service Level 有效組合，依物流設定動態產生。</td><td>來源列 → 點 Shipping Method LOV 搜尋</td></tr>
+    <tr><td class="f">Carrier Name 清單</td><td>LOV，依承運商主檔。</td><td>來源列 → 點 Carrier Name LOV 搜尋</td></tr>
+    <tr><td class="f">Supplier Site Source System</td><td>LOV，依來源系統設定。</td><td>Buy from 來源列 → 點 Source System LOV</td></tr>
+    <tr><td class="f">Exclude for Options and Option Classes</td><td>勾選框，文件未逐字界定其語意/預設。</td><td>來源列 → 看此欄是否為 checkbox 及預設狀態</td></tr>
+    <tr><td class="f">後三條規則 Rank / Shipping Method 對位</td><td>dump 中後三條的「1」落在 I 欄（Shipping Method 位置）而非 H 欄（Rank）。實填欄位需核對。</td><td>開該三條規則的來源列，確認 1 是填在 Rank 還是 Shipping Method</td></tr>
+  </table>
+
+  <footer id="src">
+    來源：① 你的 OM 配置工作簿 <code>Sourcing Rules</code> 分頁（Create Sourcing Rule，導覽 Supply Chain Planning &gt; Order Promising &gt; Tasks &gt; Create Sourcing Rule）；
+    ② Oracle 官方文件：
+    <span id="s1"><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fascp/sourcing-rule.html">Using Order Promising — Sourcing Rule</a></span>（Organization Assignment Type Global/Local、Source Type Make at/Buy from/Transfer from、Allocation Percent 與 Rank 語意）；
+    <span id="s2"><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24a/fasop/assignment-sets-sourcing-rules-and-bills-of-distribution.html">Assignment Sets, Sourcing Rules, and Bills of Distribution</a></span>（來源類型欄位啟用行為：Buy from 啟用 Supplier/Supplier Site、停用 Organization；Make at/Transfer from 填 Organization）；
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/20b/fascp/sourcing-rules-bills-of-distribution-and-assignment-sets.html">Sourcing Rules, Bills of Distribution, and Assignment Sets (20B)</a>；
+    Mode of Transport / Service Level / Shipping Method 為 Logistics / Transportation 可設定查找值與 LOV，依各 pod 設定，未綁定官方固定 enum。
+    技術名詞保留英文，解釋為繁體中文。
+  </footer>
+</div>
+</body>
+</html>

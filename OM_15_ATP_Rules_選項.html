@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage ATP Rules ATP 可承諾規則 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Manage ATP Rules · ATP 可承諾規則</h1>
+    <p>定義 Order Promising（GOP）引擎如何對履約行（fulfillment line）上的品項做出承諾：用哪種承諾模式、納入哪些供應／需求來源、套哪些時間圍籬，再指派到組織。</p>
+    <div class="meta">
+      <span>分頁 #15</span>
+      <span>Window：Manage ATP Rules</span>
+      <span>配置類型：Customer Input Required</span>
+      <span>群組：訂單承諾 GOP</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Supply Chain Planning &gt; Order Promising &gt; Tasks &gt; Manage ATP Rules</div>
+
+  <div class="toc">
+    <b>目錄</b>
+    <ol>
+      <li><a href="#s1">一分鐘概念</a></li>
+      <li><a href="#s2">Excel 範例值速覽</a></li>
+      <li><a href="#s3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#s4">需上系統確認清單</a></li>
+    </ol>
+  </div>
+
+  <!-- §1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>（對訂單回覆交期/可承諾量）<br><b>被指向 / 依賴 ←：</b>← ⑭（收進的資料）、⑰（指派集找供應鏈）；依賴 Inventory Org<br><b>關鍵連動理由：</b>靠 ⑭ 資料 + ⑰ 來源指派一起算可用量；三者合起來才完成承諾。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="s1"><span class="num">1</span>一分鐘概念</h2>
+  <div class="card">
+    <p class="lead">一條 <b>ATP Rule</b> 是一組「承諾邏輯說明書」：告訴 GOP 引擎當有人問「這個品項什麼時候能交」時，要<b>用什麼方式算</b>、<b>哪些庫存／在途／工單算數</b>、<b>哪些需求要扣掉</b>、<b>多遠以內才真的去查供應</b>。</p>
+    <div class="analogy"><b>心智模型：</b>把 ATP Rule 想成餐廳的「出餐承諾規則」。<b>Promising Mode</b>＝用哪套估法（精算現有食材／固定備料時間／當作永遠有貨）；<b>Supply Types</b>＝哪些食材來源算數（冰箱現貨、已下單的進貨、在途的）；<b>Demand Types</b>＝哪些訂單要先扣掉；<b>Time Fences</b>＝多久以後乾脆不查、直接答應。</div>
+    <p>本表分<b>五層</b>：<b>① Define ATP Rule</b>（規則本體＋承諾邏輯）、<b>② ATP Rule Assignments</b>（指派到哪個組織）、<b>③ Supply Types</b>（納入哪些供應來源 Y/N）、<b>④ Demand Types</b>（納入哪些需求 Y/N）、<b>⑤ Time Fences</b>（各種時間圍籬與天數）。Excel 範例建了兩條規則：<code>AA ATP Rule NL1</code>（指派 NL1 組織）與 <code>AA ATP Rule NL2</code>（指派 NL2 組織），兩條設定相同。</p>
+    <div class="note"><b>依賴順序：</b>Sourcing Rules → Assignment Set → 設 Profile <code>MSP_DEFAULT_ASSIGNMENT_SET</code> → <b>ATP Rules（本表）</b> → Collect Planning Data（引擎才有資料可算）→ 開始承諾。</div>
+  </div>
+
+  <!-- §2 -->
+  <h2 id="s2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">取自 dump <code>SHEET: ATP Rules</code>。兩條規則設定一致，下表並列。</p>
+
+  <h3>① 規則本體 + ② 指派（Define ATP Rule + Assignment）</h3>
+  <table>
+    <tr><th>設定項目</th><th>AA ATP Rule NL1</th><th>AA ATP Rule NL2</th></tr>
+    <tr><td class="f">ATP Rule Name</td><td>AA ATP Rule NL1</td><td>AA ATP Rule NL2</td></tr>
+    <tr><td class="f">Description</td><td>AA ATP Rule for NL1 org</td><td>AA ATP Rule for NL2 org</td></tr>
+    <tr><td class="f">Promising Mode</td><td>Supply Chain Availability Search</td><td>Supply Chain Availability Search</td></tr>
+    <tr><td class="f">Search Components and Resources</td><td>No</td><td>No</td></tr>
+    <tr><td class="f">Enable profitable to promise Search</td><td>No</td><td>No</td></tr>
+    <tr><td class="f">Respect Allocation Constraint</td><td>No</td><td>No</td></tr>
+    <tr><td class="f">Lead Time Considered</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td class="f">User Defined Lead Time Days</td><td>N/A</td><td>N/A</td></tr>
+    <tr><td class="f">Assignment Basis</td><td>Assigned to Organization</td><td>Assigned to Organization</td></tr>
+    <tr><td class="f">Organization</td><td>NL1</td><td>NL2</td></tr>
+  </table>
+
+  <h3>③ Supply Types（供應來源 · 兩條皆 Y）</h3>
+  <table>
+    <tr><th>Supply Type</th><th>Value</th></tr>
+    <tr><td>On Hand</td><td>Y</td></tr>
+    <tr><td>Purchase Orders</td><td>Y</td></tr>
+    <tr><td>Supplier Requisitions</td><td>Y</td></tr>
+    <tr><td>Internal Requisitions</td><td>Y</td></tr>
+    <tr><td>In-Transit Supplies</td><td>Y</td></tr>
+    <tr><td>Standard work orders</td><td>Y</td></tr>
+    <tr><td>Non Standard work orders</td><td>Y</td></tr>
+    <tr><td>Planned Supply</td><td>Y</td></tr>
+  </table>
+
+  <h3>④ Demand Types（需求來源 · 兩條皆 Y）</h3>
+  <table>
+    <tr><th>Demand Type</th><th>Value</th></tr>
+    <tr><td>Fulfillment Lines</td><td>Y</td></tr>
+    <tr><td>Dependent Work Order Demands</td><td>Y</td></tr>
+  </table>
+
+  <h3>⑤ Time Fences（時間圍籬）</h3>
+  <table>
+    <tr><th>時間圍籬項目</th><th>NL1</th><th>NL2</th></tr>
+    <tr><td class="f">Infinite Availability Fence Definition</td><td>User- define lead time</td><td>User- define lead time</td></tr>
+    <tr><td class="f">User-Defined Fence in Days（Infinite Avail.）</td><td>50</td><td>50</td></tr>
+    <tr><td class="f">Past-Due Demand Considered in Days</td><td>User defined days</td><td>（dump 空白）</td></tr>
+    <tr><td class="f">Past-Due Supply Considered in Days</td><td>User defined days</td><td>（dump 空白）</td></tr>
+    <tr><td class="f">ATP Time Fence Specification</td><td>User- define lead time</td><td>User- define lead time</td></tr>
+    <tr><td class="f">User-Defined Fence in Days（ATP）</td><td>50</td><td>50</td></tr>
+  </table>
+
+  <!-- §3 -->
+  <h2 id="s3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">每一個控制項的<b>實際環境完整選項</b>。固定 enum 全列舉；<span class="req">✅</span>＝官方文件可佐證、<span class="req">⚠️</span>＝文件未逐字列出，需在你的 pod 下拉確認，絕不編造。</p>
+
+  <h3>區塊 ① Define ATP Rule（規則本體與承諾邏輯）</h3>
+  <table>
+    <tr><th style="width:18%">欄位</th><th style="width:11%">控制項類型</th><th style="width:34%">實際環境完整選項</th><th style="width:13%">Excel 值</th><th style="width:24%">確認 + 來源</th></tr>
+    <tr>
+      <td class="f">ATP Rule Name</td><td>自由輸入</td>
+      <td>任意文字（規則名稱，需唯一）</td>
+      <td>AA ATP Rule NL1 / NL2</td>
+      <td>✅ 自由輸入欄，無 enum</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td><td>自由輸入</td>
+      <td>任意文字</td>
+      <td>AA ATP Rule for NL1/NL2 org</td>
+      <td>✅ 自由輸入欄，無 enum</td>
+    </tr>
+    <tr>
+      <td class="f">Promising Mode</td><td>下拉固定清單</td>
+      <td><b>完整 3 值：</b><br>1. <b>Supply Chain Availability Search</b>（搜尋供應鏈實際可用供應）<br>2. <b>Lead Time</b>（依前置時間承諾，常用於接單後組裝／製造的品項）<br>3. <b>Infinite Availability</b>（視為供應無限，一律以請求日承諾）</td>
+      <td>Supply Chain Availability Search</td>
+      <td>✅ 官方明列三種 promising mode（Supply Chain Availability Search / Lead Time / Infinite Availability）— <a href="#src1">[1]</a></td>
+    </tr>
+    <tr>
+      <td class="f">Search Components and Resources</td><td>勾選 / 下拉 Yes-No</td>
+      <td><b>Yes / No</b>（啟用＝品項本身不可用時，改查其元件與資源能否製造該品項）</td>
+      <td>No</td>
+      <td>✅ 官方說明此屬性可啟用／停用 — <a href="#src1">[1]</a></td>
+    </tr>
+    <tr>
+      <td class="f">Enable profitable to promise Search</td><td>勾選 / 下拉 Yes-No</td>
+      <td><b>Yes / No</b>（啟用＝同一履約日有多選項時，依履約成本挑較低者，可覆寫 sourcing 優先序）</td>
+      <td>No</td>
+      <td>✅ 官方說明 profitable-to-promise 屬性可啟用 — <a href="#src1">[1]</a></td>
+    </tr>
+    <tr>
+      <td class="f">Respect Allocation Constraint</td><td>勾選 / 下拉 Yes-No</td>
+      <td><b>Yes / No</b>（勾＝套用該品項適用的 allocation rule 配額限制；不勾＝忽略配額）</td>
+      <td>No</td>
+      <td>✅ 官方說明此為 checkbox，勾／不勾兩態 — <a href="#src1">[1]</a></td>
+    </tr>
+    <tr>
+      <td class="f">Lead Time Considered</td><td>下拉固定清單（條件啟用）</td>
+      <td>⚠️ 僅在 Promising Mode＝Lead Time 時啟用。文件未逐字列出此欄下拉值，常見為前置時間種類（如 Cumulative / Manufacturing / Processing lead time）— 需在 pod 確認</td>
+      <td>N/A（因模式非 Lead Time）</td>
+      <td>⚠️ 文件未逐字列出本欄下拉值</td>
+    </tr>
+    <tr>
+      <td class="f">User Defined Lead Time Days</td><td>數字（條件啟用）</td>
+      <td>數值（天）；僅 Lead Time 模式相關時填</td>
+      <td>N/A</td>
+      <td>✅ 數字欄，無 enum</td>
+    </tr>
+  </table>
+
+  <h3>區塊 ② ATP Rule Assignments（指派到組織）</h3>
+  <table>
+    <tr><th style="width:18%">欄位</th><th style="width:11%">控制項類型</th><th style="width:34%">實際環境完整選項</th><th style="width:13%">Excel 值</th><th style="width:24%">確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Assignment Basis</td><td>下拉固定清單</td>
+      <td>⚠️ 指派層級下拉。官方確認可依 <b>Item / Organization / Item Category（類別）/ Item and Organization 組合</b>等層級指派，但 Fusion Cloud UI 下拉的<b>逐字字串</b>（如「Assigned to Organization」「Assigned to Instance」「Assigned to Item」「Assigned to Category」）未在文件逐字列出 — 需在 pod 下拉確認完整字串</td>
+      <td>Assigned to Organization</td>
+      <td>⚠️ 層級概念✅（Item/Org/Category/Item+Org — <a href="#src2">[2]</a>），但下拉逐字字串文件未列</td>
+    </tr>
+    <tr>
+      <td class="f">Organization</td><td>LOV 動態查詢</td>
+      <td>依主檔（組織清單）；範例值 <code>NL1</code>、<code>NL2</code></td>
+      <td>NL1 / NL2</td>
+      <td>✅ LOV 查組織主檔，無固定 enum</td>
+    </tr>
+  </table>
+
+  <h3>區塊 ③ Supply Types（供應來源 · 每項 Y/N）</h3>
+  <p class="lead">每一個供應來源都是獨立的 <b>Yes / No</b>（勾／不勾）控制項，決定該來源是否納入 supply chain availability search。下表為 Excel 出現的完整清單與其 Y/N 值。</p>
+  <table>
+    <tr><th style="width:30%">Supply Type 欄位</th><th style="width:14%">控制項類型</th><th style="width:18%">完整選項</th><th style="width:10%">Excel 值</th><th style="width:28%">確認 + 來源</th></tr>
+    <tr><td class="f">On Hand</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ 供應來源類型，官方列舉含 on hand — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Purchase Orders</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Supplier Requisitions</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Internal Requisitions</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">In-Transit Supplies</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ in-transit shipments 為已知供應來源 — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Standard work orders</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ work order 供應 — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Non Standard work orders</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ non-standard work order 供應 — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Planned Supply</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ planned order supplies（由 Planning Central／Supply Planning 匯入）為 ATP 供應 — <a href="#src3">[3]</a></td></tr>
+  </table>
+  <div class="warn"><b>⚠️ 注意：</b>Excel 欄位標籤（如 <code>Non Standard work orders</code>、<code>Planned Supply</code>、<code>In-Transit Supplies</code>）為環境呈現字串，與官方文件用語（如 Nonstandard Work Orders、Planned Order Supplies、In-Transit Shipments）略有大小寫／措辭差異。<b>是否為「Excel 已列＝環境全部供應類型」</b>無法由文件逐字確認：Cloud 版本可能另有 <b>Transfer Orders</b> 等供應類型未出現在此 Excel — 需在 pod 的 Supply Types 區塊核對完整勾選清單。</div>
+
+  <h3>區塊 ④ Demand Types（需求來源 · 每項 Y/N）</h3>
+  <table>
+    <tr><th style="width:30%">Demand Type 欄位</th><th style="width:14%">控制項類型</th><th style="width:18%">完整選項</th><th style="width:10%">Excel 值</th><th style="width:28%">確認 + 來源</th></tr>
+    <tr><td class="f">Fulfillment Lines</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ 履約行（即銷售訂單需求）為需求來源 — <a href="#src3">[3]</a></td></tr>
+    <tr><td class="f">Dependent Work Order Demands</td><td>勾選 Yes/No</td><td>Yes / No</td><td>Y</td><td>✅ work order 元件相依需求為需求來源 — <a href="#src3">[3]</a></td></tr>
+  </table>
+  <div class="warn"><b>⚠️ 注意：</b>Excel 只列兩種 demand type。Cloud 環境的 Demand Types 區塊是否另含 <b>Forecast</b>／其他需求來源，文件未逐字列出本表完整勾選集 — 需在 pod 確認。</div>
+
+  <h3>區塊 ⑤ Time Fences（時間圍籬）</h3>
+  <table>
+    <tr><th style="width:24%">欄位</th><th style="width:11%">控制項類型</th><th style="width:33%">實際環境完整選項</th><th style="width:12%">Excel 值</th><th style="width:20%">確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Infinite Availability Fence Definition</td><td>下拉固定清單</td>
+      <td><b>選項：</b>① <b>User-defined</b>（自訂天數，於 Days 欄填）；②③④ 以前置時間為基準：<b>Cumulative total lead time</b> / <b>Cumulative manufacturing lead time</b> / <b>Item total lead time</b></td>
+      <td>User- define lead time</td>
+      <td>✅ 官方：可填 user-defined 天數或選 lead-time-based（三種前置時間）— <a href="#src4">[4]</a><a href="#src5">[5]</a></td>
+    </tr>
+    <tr>
+      <td class="f">User-Defined Fence in Days（Infinite Avail.）</td><td>數字</td>
+      <td>數值（天）；定義超過此天數後供應視為無限</td>
+      <td>50</td>
+      <td>✅ 數字欄 — <a href="#src4">[4]</a></td>
+    </tr>
+    <tr>
+      <td class="f">Past-Due Demand Considered in Days</td><td>數字 / 下拉</td>
+      <td>數值（天）：納入排程日早於今天的逾期需求之天數上限。Excel 值「User defined days」表示採自訂天數模式 → 配一個天數</td>
+      <td>User defined days</td>
+      <td>✅ 官方：本欄指定逾期需求納入的天數 — <a href="#src5">[5]</a>（⚠️ 但「User defined days」是否為下拉選項字串 vs 純天數欄，需 pod 確認）</td>
+    </tr>
+    <tr>
+      <td class="f">Past-Due Supply Considered in Days</td><td>數字 / 下拉</td>
+      <td>數值（天）：納入逾期供應（多為 PO）之天數上限。Excel 值「User defined days」同上</td>
+      <td>User defined days</td>
+      <td>✅ 官方：本欄指定逾期供應納入的天數 — <a href="#src5">[5]</a>（⚠️ 字串 vs 天數欄需 pod 確認）</td>
+    </tr>
+    <tr>
+      <td class="f">ATP Time Fence Specification</td><td>下拉固定清單</td>
+      <td><b>選項：</b>① <b>User-defined</b>（自訂天數）；②③④ <b>Cumulative total lead time</b> / <b>Cumulative manufacturing lead time</b> / <b>Item total lead time</b>。此圍籬內優先保留短期供應給短期訂單</td>
+      <td>User- define lead time</td>
+      <td>✅ 官方：可填 user-defined 天數或選三種 lead-time-based — <a href="#src5">[5]</a></td>
+    </tr>
+    <tr>
+      <td class="f">User-Defined Fence in Days（ATP）</td><td>數字</td>
+      <td>數值（天）</td>
+      <td>50</td>
+      <td>✅ 數字欄 — <a href="#src5">[5]</a></td>
+    </tr>
+  </table>
+  <div class="note"><b>用語對應：</b>Excel 寫的「<code>User- define lead time</code>」對應官方的「<b>User-defined</b>（自訂天數）」選項（搭配下方 Days 欄＝50）。它並非「lead-time-based」那組的某一項——若要走前置時間自動推算，應選 Cumulative total / Cumulative manufacturing / Item total lead time 之一，且不填天數。此命名差異建議在 pod 下拉以實際字串為準。</div>
+
+  <!-- §4 -->
+  <h2 id="s4"><span class="num">4</span>需上系統確認清單（所有 ⚠️）</h2>
+  <table>
+    <tr><th style="width:26%">項目</th><th style="width:40%">狀況</th><th style="width:34%">驗證方法</th></tr>
+    <tr>
+      <td class="f">Assignment Basis 下拉逐字字串</td>
+      <td>層級概念（Item / Organization / Category / Item+Org）官方已確認，但 Cloud UI 下拉的實際字串（「Assigned to Organization」等）文件未逐字列出</td>
+      <td>開 Manage ATP Rules → ATP Rule Assignments → 點 Assignment Basis 下拉，記下完整選項字串</td>
+    </tr>
+    <tr>
+      <td class="f">Lead Time Considered 下拉值</td>
+      <td>僅 Promising Mode＝Lead Time 時啟用；本欄可選的前置時間種類文件未逐字列出</td>
+      <td>將某條測試規則的 Promising Mode 切為 Lead Time，展開 Lead Time Considered 下拉記錄全部值</td>
+    </tr>
+    <tr>
+      <td class="f">Supply Types 完整勾選清單</td>
+      <td>Excel 列 8 項；Cloud 版本可能另含 Transfer Orders 等未出現在此 Excel 的供應類型</td>
+      <td>開 Supply Chain Availability Search Attributes → Supply Types 區塊，逐一比對勾選項是否多於 8 項</td>
+    </tr>
+    <tr>
+      <td class="f">Demand Types 完整勾選清單</td>
+      <td>Excel 只列 Fulfillment Lines、Dependent Work Order Demands；是否另含 Forecast 等未確認</td>
+      <td>Demand Types 區塊核對完整勾選集</td>
+    </tr>
+    <tr>
+      <td class="f">Past-Due Demand / Supply「User defined days」性質</td>
+      <td>無法確認此為下拉選項字串，或就是一個純天數輸入欄（Excel 文字「User defined days」可能是填寫者的註記而非系統選項）</td>
+      <td>在 pod 看這兩欄是下拉還是數字框；若下拉，記錄全部選項</td>
+    </tr>
+    <tr>
+      <td class="f">Time Fence「User- define lead time」實際字串</td>
+      <td>官方有「User-defined（天數）」與三種 lead-time-based 選項；Excel 措辭混用，實際下拉字串需核對</td>
+      <td>Infinite Availability Fence Definition 與 ATP Time Fence Specification 兩個下拉，記錄完整選項字串</td>
+    </tr>
+    <tr>
+      <td class="f">Organization LOV 可選值</td>
+      <td>LOV 動態查組織主檔，範例 NL1 / NL2；實際可指派組織依該 pod 主檔</td>
+      <td>Organization LOV 展開確認 NL1、NL2 是否存在且可指派</td>
+    </tr>
+  </table>
+
+  <footer>
+    <b>來源（docs.oracle.com，實際查用頁面）：</b>
+    <ol>
+      <li id="src1"><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/19d/fascp/order-promising-rules.html">Using Order Promising — Order Promising Rules（Promising Mode 三種模式、Search Components and Resources、Profitable to Promise、Respect Allocation Constraint）</a></li>
+      <li id="src2"><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faiom/set-up-promising-rules-and-sourcing-rules-for-order-management.html">Set Up Promising Rules and Sourcing Rules for Order Management（Assignment Basis 層級：Item / Organization / Category / Item and Organization）</a></li>
+      <li id="src3"><a href="https://docs.oracle.com/cd/E26401_01/doc.122/e48770/T474179T474184.htm">Oracle Global Order Promising Implementation and User's Guide（供應來源／需求來源類型：on hand、purchase orders、requisitions、in-transit、work orders、planned order supplies 等）</a></li>
+      <li id="src4"><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fascp/infinite-availability-time-fence.html">Using Order Promising — Infinite Availability Time Fence（user-defined 天數 vs lead-time-based 定義）</a></li>
+      <li id="src5"><a href="https://docs.oracle.com/cd/A60725_05/html/comnls/us/inv/atprul02.htm">Oracle Inventory — ATP Time Fence Options（User-defined time fence / Cumulative total lead time / Cumulative manufacturing lead time / Item total lead time；Past-Due Demand Days、Past-Due Supply Days）</a></li>
+    </ol>
+    <p>確認標記：✅＝官方文件可佐證；⚠️＝文件未逐字列出該下拉完整字串，需在實際 pod 確認，未編造任何選項。本頁解釋為繁體中文，技術名詞保留英文。</p>
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount List 折扣清單 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Discount List · 折扣清單</h1>
+    <p>對應工作簿分頁 <code>Discount List</code>（＝ <b>Manage Discount List</b>）。這份文件把這張表的<b>每一個欄位</b>拿去對實際 Fusion Pricing 系統的控制項，逐一列出<b>真實環境的完整選項</b>，並標註是否經官方文件確認（✅）或需上系統確認（⚠️）。</p>
+    <p>導覽路徑：<code>Pricing Administration &gt; Tasks &gt; Pricing Charges &gt; Manage Discount List</code>。屬「定價設定 Pricing」。</p>
+    <div class="meta">
+      <span>📘 對象：完全新手</span>
+      <span>🧩 範例：荷蘭 BU · 階梯折扣 20–50 件折 20</span>
+      <span>🎯 對應認證 1Z0-1065 / 1Z0-1077</span>
+      <span>🏷️ 配置類型：Customer Input Required</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁路線</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念：折扣清單是什麼</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️ 收集）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑫（被策略綁定）<br><b>被指向 / 依賴 ←：</b>依賴品項主檔<br><b>關鍵連動理由：</b>建好後要被 ⑫ 策略綁定，計價時才會套用折扣。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">「折扣清單（Discount List）」是 Oracle Pricing 裡<b>專門存放「價格調整規則」</b>的容器：定價策略（Pricing Strategy）會引用它，當訂單命中條件時，自動在原價上加減金額或百分比。</p>
+  <div class="analogy"><b>生活比喻：</b>像賣場的「買越多越便宜」牌子。Price List 是吊牌原價；Discount List 是貼在旁邊那張「買 20 件折 20、買 50 件折 40」的階梯折扣表。系統結帳時自動讀這張表算折扣。</div>
+  <p>這張分頁有<b>四層結構</b>，由上往下：①<b>標頭</b>（清單名稱／幣別／BU／有效期）→ ②<b>Line Default Values</b>（這張清單的預設定價骨架：Price Type／Line Type／Charge Type／Charge Sub Type）→ ③<b>Item Level</b>（這條折扣套在哪個品項層級上）→ ④<b>Tiered Pricing Rules</b>（真正的階梯規則：分幾階、每階折多少）。</p>
+  <div class="note"><b>重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，本身不含下拉清單。真正的選項只存在系統。折扣的 enum 幾乎都由 <b>可擴充 lookup type</b>（如 <code>ORA_QP_PRICE_TYPES</code>）定義——這代表官方文件多半只給「such as（例如）」幾個值，<b>不逐字列全</b>，所以這幾欄即使官方有佐證，仍要標 ⚠️「完整集需 pod 下拉確認」。</p>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <h3>① 標頭（B8:F9）</h3>
+  <table>
+    <tr><th>Discount List Name</th><th>Description</th><th>Currency</th><th>Business Unit</th><th>Start Date</th><th>End Date</th></tr>
+    <tr><td>NL BU1 Discount List</td><td>NL BU1 Discount List</td><td>EUR</td><td>AANL_BU1</td><td>2018-01-01</td><td>（空白）</td></tr>
+  </table>
+  <h3>② Line Default Values（B12:E13）</h3>
+  <table>
+    <tr><th>Price Type</th><th>Line Type</th><th>Charge Type</th><th>Charge Sub Type</th></tr>
+    <tr><td>One Time</td><td>Buy</td><td>Sale</td><td>Price</td></tr>
+  </table>
+  <h3>③ Item Level（B15:G16）</h3>
+  <table>
+    <tr><th>Item Level</th><th>Name</th><th>Description</th><th>Pricing UOM</th><th>Line Type</th><th>Access Set</th></tr>
+    <tr><td>Item</td><td>AA_FG_Product3</td><td>AA Finished Good Standard Item1…（內部物料轉撥補貨）</td><td>DZ</td><td>Buy</td><td>COMMON</td></tr>
+  </table>
+  <h3>④ Tiered Pricing Rules（B21:M24，3 階）</h3>
+  <table>
+    <tr><th>Rule Name</th><th>Start Date</th><th>Tier Basis Type</th><th>Apply To</th><th>Appl. Method</th><th>Aggr. Method</th><th>Adjustment Type</th><th>Min</th><th>Max</th><th>Adj. Amount</th></tr>
+    <tr><td>AA NL Tier Discount Rule1</td><td>2018-01-01</td><td>Item Quantity</td><td>Higher Tier</td><td>Per Unit</td><td>On line</td><td>Discount Amount</td><td>20</td><td>50</td><td>20</td></tr>
+    <tr><td>〃</td><td>〃</td><td>Item Quantity</td><td>Higher Tier</td><td>Per Unit</td><td>On line</td><td>Discount Amount</td><td>50</td><td>100</td><td>40</td></tr>
+    <tr><td>〃</td><td>〃</td><td>Item Quantity</td><td>Higher Tier</td><td>Per Unit</td><td>On line</td><td>Discount Amount</td><td>100</td><td>（空白）</td><td>60</td></tr>
+  </table>
+  <p style="font-size:13px;color:var(--muted)">※ <code>Calculation Basis</code> 為第 ④ 區左側的標籤欄（E20），下面對應 Tier Basis Type／Apply To… 那組設定，非獨立下拉。</p>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">下面 ✅＝官方文件已確認該值／清單；⚠️＝文件未逐字列全（多為可擴充 lookup），需在你的 pod 下拉確認完整集，<b>絕不編造</b>。</p>
+
+  <h3>3-1 ① 標頭層級（Header，6 欄）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Discount List Name</td><td>自由輸入</td><td>任意文字（清單名稱）</td><td>NL BU1 Discount List</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Description</td><td>自由輸入</td><td>任意說明文字</td><td>NL BU1 Discount List</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Currency</td><td>LOV 動態查詢</td><td>依系統已啟用幣別主檔（ISO 幣別碼，如 EUR / USD / TWD…）</td><td>EUR</td><td>✅ 依主檔</td></tr>
+    <tr><td class="f">Business Unit</td><td>LOV 動態查詢</td><td>依組織架構已設定之 BU（如 AANL_BU1…）</td><td>AANL_BU1</td><td>✅ 依主檔</td></tr>
+    <tr><td class="f">Start Date</td><td>日期選擇</td><td>任意日期</td><td>2018-01-01</td><td>✅</td></tr>
+    <tr><td class="f">End Date</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>（空白）</td><td>✅</td></tr>
+  </table>
+
+  <h3>3-2 ② Line Default Values（4 欄，皆下拉 / 皆由可擴充 lookup 定義）</h3>
+  <p>這四欄是折扣清單的「定價骨架」，對應 charge definition。官方僅以「such as（例如）」列示部分值並指明各自的 lookup type，<b>未逐字列全</b>，故完整集標 ⚠️。</p>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Price Type</td><td>下拉固定清單<br>(lookup <code>ORA_QP_PRICE_TYPES</code>)</td><td>官方明列：<b>One Time</b> · <b>Recurring</b>。文件用「such as one time, recurring, and so on」措辭，<b>完整集未逐字列出</b>，常見另含 Usage 等。</td><td>One Time</td><td>⚠️ 部分確認；完整集需 pod 確認（REST charge definition 文件）</td></tr>
+    <tr><td class="f">Line Type</td><td>下拉固定清單<br>(lookup <code>ORA_QP_ORDER_LINE_TYPES</code>)</td><td>官方明列：<b>Buy</b> · <b>Return</b>。文件用「such as … and others」措辭，<b>完整集未逐字列出</b>。</td><td>Buy</td><td>⚠️ 部分確認；完整集需 pod 確認（REST discount list 文件）</td></tr>
+    <tr><td class="f">Charge Type</td><td>下拉固定清單<br>(lookup <code>ORA_QP_CHARGE_TYPES</code>)</td><td>官方明列：<b>Sale</b> · <b>Service</b> · <b>Restocking</b>（並「and so on」）。又有 Goods sale／Shipping related／Special charges 等敘述。<b>完整集未逐字列出</b>。</td><td>Sale</td><td>⚠️ 部分確認；完整集需 pod 確認</td></tr>
+    <tr><td class="f">Charge Sub Type</td><td>下拉固定清單<br>(lookup <code>ORA_QP_CHARGE_SUBTYPES</code>)</td><td>官方明列：<b>Price</b> · <b>Fee</b>（並「and so on」）。<b>完整集未逐字列出</b>。</td><td>Price</td><td>⚠️ 部分確認；完整集需 pod 確認</td></tr>
+  </table>
+  <div class="note"><b>確認：</b>Excel 四值 <code>One Time / Buy / Sale / Price</code> 全部都在官方明列的範例值之中 ✅，皆為合法選項。標 ⚠️ 的原因只在於「<b>完整下拉集</b>無法從文件逐字湊齊」，非該值有問題。</div>
+
+  <h3>3-3 ③ Item Level（6 欄）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Item Level</td><td>下拉固定清單<br>(lookup <code>ORA_QP_ITEM_LEVELS</code>)</td><td>官方明列：<b>Item</b>（單一品項）· <b>All Items</b>（清單內所有品項）· <b>Product Category</b>（品項類別，24B 起支援按 category 定價）。<i>※ 任務指定的「Category」即對應 Product Category。</i></td><td>Item</td><td>✅ 三值由官方確認</td></tr>
+    <tr><td class="f">Name</td><td>LOV 動態查詢</td><td>Item Level＝Item 時：依品項主檔（如 AA_FG_Product3）；＝Product Category 時查類別；＝All Items 時不需填</td><td>AA_FG_Product3</td><td>✅ 依主檔</td></tr>
+    <tr><td class="f">Description</td><td>自動帶出</td><td>選定品項後系統自動帶出品項說明（唯讀）</td><td>AA Finished Good…</td><td>✅ 自動帶出</td></tr>
+    <tr><td class="f">Pricing UOM</td><td>LOV 動態查詢</td><td>依該品項可用之計量單位（如 DZ＝Dozen、Ea、Box…），來自 UOM 主檔</td><td>DZ</td><td>✅ 依主檔</td></tr>
+    <tr><td class="f">Line Type</td><td>下拉固定清單<br>(lookup <code>ORA_QP_ORDER_LINE_TYPES</code>)</td><td>同 3-2：官方明列 <b>Buy</b> · <b>Return</b>；完整集未逐字列出</td><td>Buy</td><td>⚠️ 部分確認；完整集需 pod 確認</td></tr>
+    <tr><td class="f">Access Set</td><td>LOV 動態查詢<br>(Set-enabled)</td><td>依系統已設定之 Reference Data Set / Access Set（種子值含 <b>COMMON</b>＝Common Set；其餘為各 implementation 自建之 set，<b>非固定 enum</b>）</td><td>COMMON</td><td>⚠️ 依主檔；非固定清單，需 pod 確認可用 set</td></tr>
+  </table>
+
+  <h3>3-4 ④ Tiered Pricing Rules（階梯規則，13 欄）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr><td class="f">Rule Name</td><td>自由輸入</td><td>任意文字（規則名稱）</td><td>AA NL Tier Discount Rule1</td><td>✅ 自由值</td></tr>
+    <tr><td class="f">Rule Start Date</td><td>日期選擇</td><td>任意日期</td><td>2018-01-01 09:54</td><td>✅</td></tr>
+    <tr><td class="f">Rule End Date</td><td>日期選擇</td><td>任意日期；留空＝永久有效</td><td>（空白）</td><td>✅</td></tr>
+    <tr><td class="f">Tier Basis Type</td><td>下拉固定清單</td><td><b>Item Quantity</b>（依數量分階）· <b>Extended Amount</b>（依金額分階）</td><td>Item Quantity</td><td>✅ 官方逐字列出（Add Tiers to Pricing Rules）</td></tr>
+    <tr><td class="f">Apply To</td><td>下拉固定清單</td><td>官方逐字列出：<b>All Tiers</b>（全部級距）· <b>Highest Tier</b>（達到的最高級距）。<i>※ Excel 填 <code>Higher Tier</code> 為舊版／同義標籤，對應現行 <b>Highest Tier</b>，請於 pod 核對顯示字。</i></td><td>Higher Tier</td><td>⚠️ 標籤需 pod 核對（文件值為 All Tiers / Highest Tier，無「Higher Tier」逐字）</td></tr>
+    <tr><td class="f">Application Method</td><td>下拉固定清單</td><td><b>Per Unit</b>（每單位套用）· <b>As Block</b>（整批套用）</td><td>Per Unit</td><td>✅ 官方列出 Per Unit / As Block（Add Tiers to Pricing Rules）</td></tr>
+    <tr><td class="f">Aggregation Method</td><td>下拉固定清單</td><td><b>On Line</b>（單行加總）· <b>On Document</b>（整張單同品項跨行加總，25A 起選用功能）</td><td>On line</td><td>✅ 官方逐字列出 On Line / On Document</td></tr>
+    <tr><td class="f">Adjustment Type</td><td>下拉固定清單</td><td>官方逐字列出：<b>Discount Amount</b> · <b>Discount Percent</b> · <b>Markup Amount</b> · <b>Markup Percent</b> · <b>Price Override</b></td><td>Discount Amount</td><td>✅ 五值官方確認（Add Tiers to Pricing Rules）</td></tr>
+    <tr><td class="f">Enforce adjustment<br>calculation on each tier</td><td>勾選框</td><td>Checked（每階各自套用調整）/ Unchecked</td><td>（空白／未填）</td><td>✅ checkbox</td></tr>
+    <tr><td class="f">Minimum</td><td>數字</td><td>數值輸入（該級距下界）</td><td>20 / 50 / 100</td><td>✅ 數字</td></tr>
+    <tr><td class="f">Maximum</td><td>數字</td><td>數值輸入；留空＝無上限（最高階）</td><td>50 / 100 / 空白</td><td>✅ 數字</td></tr>
+    <tr><td class="f">Adjustment Amount</td><td>數字</td><td>數值輸入（該級距調整值，搭配 Adjustment Type 解讀為金額或百分比）</td><td>20 / 40 / 60</td><td>✅ 數字</td></tr>
+  </table>
+  <div class="note"><b>確認：</b>第 ④ 區可枚舉的下拉中，<b>Tier Basis Type / Application Method / Aggregation Method / Adjustment Type</b> 四欄的完整選項皆能在官方《Add Tiers to Pricing Rules》逐字佐證 ✅。唯一需注意：Excel 的 <code>Higher Tier</code> 在現行文件未逐字出現（文件為 All Tiers / Highest Tier）⚠️。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>建議驗證方法</th></tr>
+    <tr><td class="f">Price Type 完整集</td><td>官方僅以「such as one time, recurring」列舉並指向可擴充 lookup <code>ORA_QP_PRICE_TYPES</code>；One Time、Recurring 已確認，完整集未逐字列全。</td><td>Manage Charge Definitions 或折扣清單建立畫面點 Price Type 下拉，逐一抄錄</td></tr>
+    <tr><td class="f">Line Type 完整集</td><td>官方明列 Buy、Return（lookup <code>ORA_QP_ORDER_LINE_TYPES</code>），完整集未逐字列全。出現於 ② 與 ③ 兩處。</td><td>點 Line Type 下拉看全部值</td></tr>
+    <tr><td class="f">Charge Type 完整集</td><td>官方明列 Sale / Service / Restocking（lookup <code>ORA_QP_CHARGE_TYPES</code>），完整集未逐字列全。</td><td>Setup and Maintenance → 查 lookup <code>ORA_QP_CHARGE_TYPES</code> 或下拉</td></tr>
+    <tr><td class="f">Charge Sub Type 完整集</td><td>官方明列 Price / Fee（lookup <code>ORA_QP_CHARGE_SUBTYPES</code>），完整集未逐字列全。</td><td>查 lookup <code>ORA_QP_CHARGE_SUBTYPES</code> 或下拉</td></tr>
+    <tr><td class="f">Access Set 可用值</td><td>非固定 enum：依各環境自建之 Reference Data Set；種子值僅 COMMON 確定。</td><td>點 Access Set LOV，看本 pod 有哪些 set</td></tr>
+    <tr><td class="f">Apply To 顯示標籤</td><td>Excel 用 <code>Higher Tier</code>，但現行《Add Tiers to Pricing Rules》逐字值為 <b>All Tiers / Highest Tier</b>，無「Higher Tier」字樣（疑為舊版標籤）。</td><td>進 Tiered Pricing Rules → 點 Apply To 下拉，核對實際顯示字</td></tr>
+  </table>
+
+  <footer>
+    來源：① 你的 <code>OM 配置工作簿</code> 之 <code>Discount List</code> 分頁（Manage Discount List，ground truth）；
+    ② Oracle 官方《Administering Pricing》—
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/add-tiers-to-pricing-rules.html">Add Tiers to Pricing Rules</a>（Tier Basis Type / Apply To / Application Method / Aggregation Method / Adjustment Type 逐字值）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faupr/overview-of-oracle-fusion-pricing.html">Overview of Oracle Fusion Pricing</a>；
+    ③ REST API for Oracle Fusion Cloud SCM —
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/fasrp/op-discountlists-discountlistid-get.html">Get one discount list</a>（Line Type / lookup types）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/fasrp/op-chargedefinitionslov-pricingchargedefinitionid-get.html">Charge definition LOV</a>（Price Type / Charge Type / Charge Subtype 之 lookup 與範例值）。
+    技術名詞保留英文，解釋為繁體中文。供 1Z0-1065 / 1Z0-1077 學習參考。
+  </footer>
+</div>
+</body>
+</html>

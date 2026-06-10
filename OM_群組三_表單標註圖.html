@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>群組三 訂單承諾 GOP — 表單標註圖</title>
+<style>
+  :root{--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--code:#0b5394;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 90px}
+  .hero{background:linear-gradient(120deg,#2f6b2f,#1f4a1f);color:#fff;padding:34px 38px 26px;border-radius:0 0 16px 16px;margin:0 -20px 22px}
+  .hero h1{margin:0 0 8px;font-size:25px}.hero p{margin:3px 0;color:#d9efd9;font-size:14px;max-width:820px}
+  h2{font-size:20px;color:#1f4a1f;margin:36px 0 6px;padding-bottom:8px;border-bottom:3px solid #2f6b2f;display:flex;gap:10px;align-items:center}
+  h2 .num{background:#2f6b2f;color:#fff;font-size:13px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px}
+  h3{font-size:15px;color:var(--ink);margin:16px 0 6px}
+  .navp{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid #2b6cb0;padding:8px 13px;border-radius:0 8px 8px 0;font-size:13px;font-family:Consolas,monospace;color:var(--code);margin:8px 0}
+  .scroll{overflow-x:auto;border:1px solid #b9c2cc;border-radius:8px;margin:10px 0;background:#fff}
+  table.xl{border-collapse:collapse;font-size:12.5px;min-width:100%}
+  table.xl th,table.xl td{border:1px solid #cfd6de;padding:5px 8px;vertical-align:middle;white-space:nowrap;position:relative;background:#fff}
+  table.xl th.col{background:#eef1f5;text-align:center;color:#5b6770;font-weight:600;min-width:30px}
+  table.xl td.rn{background:#eef1f5;text-align:center;color:#5b6770;font-weight:600;min-width:28px}
+  table.xl td.lbl{background:#f7f9fb;font-weight:600}
+  table.xl td.hd{background:#d7ecd7;font-weight:600;color:#1f4a1f}
+  td.fill{background:#fff7d6 !important;outline:2.5px solid #d62828;outline-offset:-2.5px}
+  td.fill .bdg{position:absolute;top:-9px;right:-9px;background:#d62828;color:#fff;width:19px;height:19px;border-radius:50%;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.3);z-index:3}
+  table.lg{border-collapse:collapse;width:100%;font-size:13.5px;margin:8px 0;background:#fff}
+  table.lg th{background:#f0f3f7;border:1px solid var(--line);padding:8px 10px;text-align:left}
+  table.lg td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+  table.lg tr:nth-child(even) td{background:#fafbfc}
+  .n{display:inline-block;background:#d62828;color:#fff;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700;text-align:center;line-height:20px}
+  .opt{margin:2px 0}.opt b{color:var(--code)}
+  .pick{color:#2f7d32;font-weight:700}
+  .tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:10px;border:1px solid var(--line);margin-right:4px}
+  .t-type{background:#eef5ff;color:#26527d}.t-lov{background:#fff2e8;color:#9c4a00}.t-dd{background:#eef7ee;color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:8px;padding:10px 14px;font-size:13px;margin:10px 0}.note b{color:#8a5b00}
+  .leg{font-size:12.5px;color:var(--muted);margin:6px 0}
+  code{background:#eef1f5;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12px;color:var(--code)}
+  footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>群組三 訂單承諾 GOP · 表單標註圖</h1>
+    <p>⑭–⑰ 共 4 張表。只有用 Global Order Promising 自動承諾交期/找貨來源才需要。範例 FORESIGHT GROUP（兩倉 TPE1/TXG1）。</p>
+    <p class="leg">圖例：<span class="tag t-dd">下拉</span>　<span class="tag t-lov">LOV/搜尋</span>　<span class="tag t-type">打字/勾選</span>　｜ GOP 順序：⑯來源規則→⑰指派集→①綁Profile→⑭收資料→⑮ATP</p>
+  </div>
+
+  <!-- ⑭ -->
+  <h2><span class="num">⑭</span>Collect Order Reference Data 收集規劃資料</h2>
+  <div class="navp">📍 Supply Chain Planning ▸ Plan Inputs ▸ Collect Planning Data（排程作業）</div>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B 參數</th><th class="col">C 值</th></tr>
+    <tr><td class="rn">9</td><td class="lbl">Source System</td><td class="fill"><span class="bdg">1</span>OPS</td></tr>
+    <tr><td class="rn">10</td><td class="lbl">Collection Type</td><td class="fill"><span class="bdg">2</span>Targeted</td></tr>
+    <tr><td class="rn">12</td><td class="lbl">Reference Data</td><td class="fill"><span class="bdg">3</span>All Reference entities</td></tr>
+    <tr><td class="rn">16</td><td class="lbl">Run</td><td class="fill"><span class="bdg">4</span>每日排程</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>C9 Source System</td><td><span class="tag t-lov">搜尋</span></td><td><b>OPS</b>(Oracle 本身,預定義來源系統)</td></tr>
+    <tr><td><span class="n">2</span></td><td>C10 Collection Type</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Targeted</b> <span class="pick">←選</span>:指定實體完整收集(首次/重收)</div><div class="opt"><b>Net change</b>:只收變動的(增量,快)</div><div class="opt"><b>Automatic selection</b>:系統自動判斷</div>(沒有「Complete Refresh」這個選項)</td></tr>
+    <tr><td><span class="n">3</span></td><td>C12 Reference Data</td><td><span class="tag t-type">穿梭框</span></td><td>勾要收集的實體;首次全收 → All Reference entities</td></tr>
+    <tr><td><span class="n">4</span></td><td>C16 Run</td><td><span class="tag t-dd">排程</span></td><td><b>As soon as possible</b>(立即) 或 <b>Schedule</b>(定時)。品項/供應鏈會變,建議設每日重跑</td></tr>
+  </table>
+
+  <!-- ⑮ -->
+  <h2><span class="num">⑮</span>ATP Rules 可承諾規則（每個倉一條）</h2>
+  <div class="navp">📍 Supply Chain Planning ▸ Order Promising ▸ Manage ATP Rules</div>
+  <h3>① 規則本體 + ② 指派（範例 TPE1 規則；TXG1 另建一條同樣設定）</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B 屬性</th><th class="col">C 值</th><th class="col">F 指派</th><th class="col">G 值</th></tr>
+    <tr><td class="rn">8</td><td class="lbl">ATP Rule Name</td><td class="fill"><span class="bdg">1</span>FG ATP Rule TPE</td><td class="lbl">Assignment Basis</td><td class="fill"><span class="bdg">4</span>Assigned to Organization</td></tr>
+    <tr><td class="rn">9</td><td class="lbl">Description</td><td>FG ATP Rule for TPE1 org</td><td class="lbl">Organization</td><td class="fill"><span class="bdg">5</span>TPE1</td></tr>
+    <tr><td class="rn">11</td><td class="lbl">Promising Mode</td><td class="fill"><span class="bdg">2</span>Supply Chain Availability Search</td><td colspan="2"></td></tr>
+    <tr><td class="rn">12</td><td class="lbl">Search Components and Resources</td><td class="fill"><span class="bdg">3</span>No</td><td colspan="2"></td></tr>
+    <tr><td class="rn">13</td><td class="lbl">Enable Profitable to Promise</td><td class="fill"><span class="bdg">3</span>No</td><td colspan="2"></td></tr>
+    <tr><td class="rn">14</td><td class="lbl">Respect Allocation Constraint</td><td class="fill"><span class="bdg">3</span>No</td><td colspan="2"></td></tr>
+  </table></div>
+  <h3>③ Supply Types（納入的供應來源）　④ Demand Types　⑤ Time Fences</h3>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">C 類型</th><th class="col">D</th><th class="col">C 類型</th><th class="col">D</th></tr>
+    <tr><td class="rn">20–27</td><td class="fill"><span class="bdg">6</span>On Hand / Purchase Orders / Supplier·Internal Requisitions / In-Transit / Standard·Non-Standard Work Orders / Planned Supply</td><td class="fill"><span class="bdg">6</span>全部 Y</td><td class="lbl">Demand Types</td><td></td></tr>
+    <tr><td class="rn">30–31</td><td colspan="2"></td><td class="fill"><span class="bdg">7</span>Fulfillment Lines / Dependent Work Order Demands</td><td class="fill"><span class="bdg">7</span>Y</td></tr>
+    <tr><td class="rn">36 / 44</td><td class="lbl">Infinite Availability Fence / ATP Time Fence（天數）</td><td class="fill"><span class="bdg">8</span>30</td><td colspan="2"></td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>C8 Name</td><td><span class="tag t-type">打字</span></td><td>FG ATP Rule TPE(另建 FG ATP Rule TXG)</td></tr>
+    <tr><td><span class="n">2</span></td><td>C11 Promising Mode</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Supply Chain Availability Search</b> <span class="pick">←選</span>:實際搜整條供應鏈可用量</div><div class="opt"><b>Lead Time</b>:只用前置時間估;<b>Infinite Availability</b>:視為無限供應</div></td></tr>
+    <tr><td><span class="n">3</span></td><td>C12–C14</td><td><span class="tag t-dd">下拉</span></td><td>各 <b>Yes/No</b>:是否往下搜元件/產能、是否啟用可獲利承諾、是否遵守分配限制。FORESIGHT 都 No(基本承諾)</td></tr>
+    <tr><td><span class="n">4</span></td><td>G8 Assignment Basis</td><td><span class="tag t-dd">下拉</span></td><td><b>Assigned to Organization</b> <span class="pick">←選</span>:規則綁到組織(另有綁 Instance 等)</td></tr>
+    <tr><td><span class="n">5</span></td><td>G9 Organization</td><td><span class="tag t-lov">搜尋</span></td><td>TPE1(另一條綁 TXG1)</td></tr>
+    <tr><td><span class="n">6</span></td><td>Supply Types D20–27</td><td><span class="tag t-type">勾選 Y/N</span></td><td>納入哪些供應:現貨/採購單/供應商·內部申請/在途/標準·非標準工單/規劃供應。FORESIGHT 全 Y(承諾積極)</td></tr>
+    <tr><td><span class="n">7</span></td><td>Demand Types D30–31</td><td><span class="tag t-type">勾選 Y/N</span></td><td>納入哪些需求:履約行 / 相依工單需求</td></tr>
+    <tr><td><span class="n">8</span></td><td>D36 / D44 天數</td><td><span class="tag t-type">打字</span></td><td>時間圍籬天數 <code>30</code>:30 天內精算交期,超過視為可供應</td></tr>
+  </table>
+
+  <!-- ⑯ -->
+  <h2><span class="num">⑯</span>Sourcing Rules 來源規則（去哪找貨）</h2>
+  <div class="navp">📍 Supply Chain Planning ▸ Order Promising ▸ Create Sourcing Rule（本例建 4–5 條）</div>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn">規則</td><th class="col">B Name</th><th class="col">Org Assignment Type</th><th class="col">Source Type</th><th class="col">來源</th></tr>
+    <tr><td class="rn">一般TPE</td><td class="fill"><span class="bdg">1</span>FG Global Sourcing TPE</td><td class="fill"><span class="bdg">2</span>Global</td><td class="fill"><span class="bdg">4</span>Transfer From</td><td class="fill"><span class="bdg">5</span>Org=TPE1</td></tr>
+    <tr><td class="rn">一般TXG</td><td class="fill"><span class="bdg">1</span>FG Global Sourcing TXG</td><td class="fill"><span class="bdg">2</span>Global</td><td>Transfer From</td><td>Org=TXG1</td></tr>
+    <tr><td class="rn">B2B</td><td class="fill"><span class="bdg">1</span>FG Buy B2B</td><td class="fill"><span class="bdg">2</span>Local（Org=TPE1）</td><td class="fill"><span class="bdg">4</span>Buy From</td><td class="fill"><span class="bdg">5</span>Supplier=FG_Supplier_VN</td></tr>
+    <tr><td class="rn">代運DS</td><td class="fill"><span class="bdg">1</span>FG Buy DS</td><td class="fill"><span class="bdg">2</span>Global</td><td>Buy From</td><td>Supplier=FG_Supplier_SZ</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>B8/B25… Name</td><td><span class="tag t-type">打字</span></td><td>規則名(每條一個)</td></tr>
+    <tr><td><span class="n">2</span></td><td>Organization Assignment Type</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Global</b>:所有組織通用(Organization 留空)</div><div class="opt"><b>Local</b>:只對指定組織生效,且優先於 Global</div></td></tr>
+    <tr><td><span class="n">3</span></td><td>Planning Active</td><td><span class="tag t-dd">下拉</span></td><td><b>Yes</b>(啟用於規劃) / No</td></tr>
+    <tr><td><span class="n">4</span></td><td>Sources → Type</td><td><span class="tag t-dd">下拉</span></td><td><div class="opt"><b>Transfer From</b>:由內部組織轉撥(自倉供貨)</div><div class="opt"><b>Buy From</b>:向供應商採購(B2B/代運)</div><div class="opt"><b>Make At</b>:自製</div></td></tr>
+    <tr><td><span class="n">5</span></td><td>Organization / Supplier</td><td><span class="tag t-lov">搜尋</span></td><td>Transfer 填來源組織;Buy 填供應商+地點。Allocation 100% / Rank 1(單一來源)</td></tr>
+  </table>
+
+  <!-- ⑰ -->
+  <h2><span class="num">⑰</span>Sourcing Assignment Set 來源指派集（把規則掛到組織/品項）</h2>
+  <div class="navp">📍 Supply Chain Planning ▸ Order Promising ▸ Create Assignment Set</div>
+  <div class="scroll"><table class="xl">
+    <tr><td class="rn"></td><th class="col">B Assignment Level</th><th class="col">C Organization</th><th class="col">E Item</th><th class="col">G Sourcing Type</th><th class="col">H Sourcing Rule</th></tr>
+    <tr><td class="rn">8</td><td colspan="4" class="fill"><span class="bdg">1</span>Name = FG Assignment Set（標頭）</td><td></td></tr>
+    <tr><td class="rn">12</td><td class="fill"><span class="bdg">2</span>Organization</td><td class="fill"><span class="bdg">3</span>TPE1</td><td>N/A</td><td class="fill"><span class="bdg">4</span>Sourcing Rule</td><td class="fill"><span class="bdg">5</span>FG Global Sourcing TPE</td></tr>
+    <tr><td class="rn">13</td><td>Organization</td><td>TXG1</td><td>N/A</td><td>Sourcing Rule</td><td>FG Global Sourcing TXG</td></tr>
+    <tr><td class="rn">15</td><td class="fill"><span class="bdg">2</span>Item and Organization</td><td>TPE1</td><td class="fill"><span class="bdg">3</span>FG_Sensor_B2B</td><td>Sourcing Rule</td><td>FG Buy B2B</td></tr>
+    <tr><td class="rn">16</td><td class="fill"><span class="bdg">2</span>Item</td><td>N/A</td><td class="fill"><span class="bdg">3</span>FG_Doorbell_DS</td><td>Sourcing Rule</td><td>FG Buy DS</td></tr>
+  </table></div>
+  <table class="lg">
+    <tr><th>#</th><th>哪一格</th><th>類型</th><th>可填什麼 / 下拉選項與意思</th></tr>
+    <tr><td><span class="n">1</span></td><td>C8 Name</td><td><span class="tag t-type">打字</span></td><td>指派集名 <code>FG Assignment Set</code></td></tr>
+    <tr><td><span class="n">2</span></td><td>B 欄 Assignment Level</td><td><span class="tag t-dd">下拉</span></td><td>指派層級,<b>越具體越優先</b>:<br><b>Item and Organization ＞ Item ＞ Category and Organization ＞ Category ＞ Organization ＞ Global</b><br>(特定品項走特定規則,會蓋過組織層級的通則)</td></tr>
+    <tr><td><span class="n">3</span></td><td>C/D/E Organization·Category·Item</td><td><span class="tag t-lov">搜尋</span></td><td>依層級填範圍:組織層級填 TPE1/TXG1;品項層級填 FG_Sensor_B2B、FG_Doorbell_DS</td></tr>
+    <tr><td><span class="n">4</span></td><td>G Sourcing Type</td><td><span class="tag t-dd">下拉</span></td><td><b>Sourcing Rule</b> <span class="pick">←選</span> / <b>Bill of Distribution</b>(多階配銷)</td></tr>
+    <tr><td><span class="n">5</span></td><td>H Sourcing Rule</td><td><span class="tag t-lov">搜尋</span></td><td>選 ⑯ 建好的規則</td></tr>
+    <tr><td colspan="4" class="leg">★收尾:此 <b>FG Assignment Set</b> 要回到 ① Profile 設成 <code>MSP_DEFAULT_ASSIGNMENT_SET</code> 的值,GOP 才會採用。</td></tr>
+  </table>
+
+  <footer>格子座標依原始 PRECONFIG 版面;值為 FORESIGHT GROUP 範例(兩倉 TPE1/TXG1)。搭配:群組一、二標註圖、native 對照 xlsx、PDF 原表單截圖。GOP 部分選項依你導入版本/pod 而異,以系統實際下拉為準。</footer>
+</div>
+</body>
+</html>

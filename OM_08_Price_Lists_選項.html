@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Price List 價目表 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Price List · 價目表（Manage Price Lists）</h1>
+    <p>OM 配置工作簿分頁 <code>#08 Price List</code>。把這張分頁的<b>每一個欄位</b>拿去對實際 Oracle Fusion Pricing 系統的控制項，逐一確認：屬於哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否為合法選項。</p>
+    <p>價目表 = 「一個品項在某 BU／某幣別下，賣多少錢」的中央紀錄。分四層：①標頭（這張表是誰）②Line Default Values（明細預設值）③Item 明細（每個品項一行 + 收費）④Access Sets（誰能用）。</p>
+    <div class="meta">
+      <span>📘 分頁 #08 Price List</span>
+      <span>🏷️ 配置類型：Customer Input Required</span>
+      <span>🎯 對應認證 1Z0-1065 Pricing</span>
+      <span>📐 ✅官方已確認 / ⚠️文件未逐字列出需 pod 確認</span>
+    </div>
+  </div>
+
+  <div class="toc">
+    <b>本頁結構</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️ 收集）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑫（被策略綁定）<br><b>被指向 / 依賴 ←：</b>← ⑨（保固掛同張）、⑪（護欄管它的改價）；依賴品項／BU／幣別主檔<br><b>關鍵連動理由：</b>Type=Segment 代表不直接綁客戶，要靠 ⑫ 策略 → ⑬ 指派才生效。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">價目表（Price List）回答一個問題：<b>「這個品項，在這個業務單位、這個幣別下，賣多少錢？」</b></p>
+  <div class="card">
+    <p>心智模型：價目表是一本「定價簿」。簿子的<b>封面</b>（標頭）寫明這本簿子是給誰用的（名稱、幣別、BU、生效期間、Type）。封面下有一組<b>預設值</b>（Line Default Values），新增品項時自動帶入，省得每行重打。簿子的<b>內頁</b>（Price List Lines）每一行記一個品項的售價（Item + Pricing UOM + Base Price + 一筆 Charge）。最後一頁<b>授權名單</b>（Access Sets）決定哪些 BU／組織能引用這本簿子。</p>
+    <p>關鍵字：一個品項若有多個銷售 UOM（如 EA 與 DZ），就要<b>每個 UOM 一行</b>；一行可以掛<b>多筆 Charge</b>（售價、管理費、循環費分開管）。本例 Type = <code>Segment</code>（區隔價目表，最常用），所有明細 Calculation Method = <code>Price</code>（直接用 Base Price 當售價，非成本加成）。</p>
+  </div>
+  <div class="nav-path">Navigation：Pricing Administration &gt; Tasks &gt; Pricing Charges &gt; Manage Price Lists</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p>dump <code>SHEET: Price List</code> 已填的範例值（以荷蘭 BU1 為例）：</p>
+
+  <h3>① 標頭（Header，B7–H8）</h3>
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Type</th><th>Business Unit</th><th>Currency</th><th>Status</th><th>Start Date</th><th>End Date</th></tr>
+    <tr><td>NL BU1 Price List 1</td><td>AA NL BU1 Segment Price List 1</td><td>Segment</td><td>AANL_BU1</td><td>EUR</td><td>Approved</td><td>2018-01-01</td><td>（空白）</td></tr>
+  </table>
+
+  <h3>② Price List Line Default Values（明細預設值，B11–E12）</h3>
+  <table>
+    <tr><th>Pricing Charge Definition</th><th>Line Type</th><th>Catalog Name</th><th>Calculation Method</th></tr>
+    <tr><td>Sale Price</td><td>Buy</td><td>（空白）</td><td>Price</td></tr>
+  </table>
+
+  <h3>③ Item 明細（Price List Lines，B14–K20，節錄）</h3>
+  <table>
+    <tr><th>Item</th><th>Pricing UOM</th><th>Line Type</th><th>Primary Pricing UOM</th><th>Calculation Method</th><th>Base Price</th><th>Allow Manual Adjustment</th><th>Start Date</th></tr>
+    <tr><td>AA_FG_Product1</td><td>EA</td><td>Buy</td><td>Yes</td><td>Price</td><td>200</td><td>Yes</td><td>2018-01-01</td></tr>
+    <tr><td>AA_FG_Product2</td><td>EA</td><td>Buy</td><td>Yes</td><td>Price</td><td>150.5</td><td>Yes</td><td>2018-01-01</td></tr>
+    <tr><td>AA_FG_Product3</td><td>DZ</td><td>Buy</td><td>Yes</td><td>Price</td><td>240</td><td>Yes</td><td>2018-01-01</td></tr>
+    <tr><td>AA_FG_B2B_Product1</td><td>EA</td><td>Buy</td><td>Yes</td><td>Price</td><td>100</td><td>Yes</td><td>2018-01-01</td></tr>
+    <tr><td>AA_FG_B2B_Product2</td><td>EA</td><td>Buy</td><td>Yes</td><td>Price</td><td>150</td><td>Yes</td><td>2018-01-01</td></tr>
+    <tr><td>AA_FG_DS_Product2</td><td>EA</td><td>Buy</td><td>Yes</td><td>Price</td><td>500</td><td>Yes</td><td>2018-01-01</td></tr>
+  </table>
+  <p style="font-size:12.5px;color:var(--muted)">（Description 欄較長，已併入下方逐欄表說明，此處省略以求版面清爽。）</p>
+
+  <h3>④ Access Sets（B25–C27）</h3>
+  <table>
+    <tr><th>Access Set</th><th>Set Name</th><th>Set Description</th></tr>
+    <tr><td>COMMON</td><td>Common Set</td><td>（空白）</td></tr>
+    <tr><td>ENTERPRISE</td><td>Enterprise Set</td><td>（空白）</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">下面把每一欄分四區塊逐一拆解：是哪種控制項、<b>真實環境完整選項</b>、Excel 值、是否合法。<b>✅＝官方文件已確認、⚠️＝文件未逐字列出需在你的 pod 下拉確認</b>。</p>
+  <div class="note"><b>先講重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，<b>本身沒有內嵌任何下拉清單</b>。真正的選項清單只存在於 Fusion Pricing Administration。下面已把官方能查到的固定 enum 全列齊；查不到逐字清單者標 ⚠️，<b>絕不編造</b>。</div>
+
+  <h3>3-1 區塊① 標頭 Header（B7–H8）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Name</td>
+      <td>自由輸入</td>
+      <td>任意文字（價目表名稱，建議含 BU 與用途以利辨識）</td>
+      <td>NL BU1 Price List 1</td>
+      <td>✅ 自由值（Create Price List 對話框 Name 欄）</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td>
+      <td>自由輸入</td>
+      <td>任意說明文字</td>
+      <td>AA NL BU1 Segment Price List 1</td>
+      <td>✅ 自由值</td>
+    </tr>
+    <tr>
+      <td class="f">Type</td>
+      <td>下拉固定清單</td>
+      <td><b>Segment Price List</b>（區隔價目表，最常用，搭配 Pricing Segment／Strategy）<br>· <b>Ceiling Price List</b>（價格上限，限制最高售價）<br>· <b>Floor Price List</b>（價格下限，限制最低售價）<br>· <b>GSA Price List</b>（美國政府 GSA 合約客戶專用價目表）<br><i>※ 底層 lookup type＝<code>ORA_QP_PRICE_LIST_TYPES</code>，accepted values＝Segment / Floor / Ceiling / GSA。</i></td>
+      <td>Segment</td>
+      <td>✅ 官方 <i>Administering Pricing 25C · Manage Price Lists</i>（列出 Segment / Ceiling / Floor / GSA Price List）；REST API <i>pricelists</i> 資源 PriceListType（lookup ORA_QP_PRICE_LIST_TYPES）</td>
+    </tr>
+    <tr>
+      <td class="f">Business Unit</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（已設定的 Business Unit 清單）。範例值 <code>AANL_BU1</code></td>
+      <td>AANL_BU1</td>
+      <td>✅ 控制項型態確認為 BU LOV（依你的 enterprise 結構）；具體值＝動態，無固定 enum</td>
+    </tr>
+    <tr>
+      <td class="f">Currency</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（已啟用的 Currency 清單，ISO 幣別碼）。範例值 <code>EUR</code></td>
+      <td>EUR</td>
+      <td>✅ 控制項型態確認為 Currency LOV；具體值＝動態</td>
+    </tr>
+    <tr>
+      <td class="f">Status</td>
+      <td>下拉固定清單</td>
+      <td><b>In Progress</b>（草稿，編輯中）／<b>Approved</b>（已核准，可被定價引擎引用）。<i>※ 由 Save / <b>Approve</b> 動作切換；雲端官方頁未以「下拉選項」逐字列出完整狀態 enum，以你 pod 的狀態欄為準。</i></td>
+      <td>Approved</td>
+      <td>⚠️ 文件未逐字列出 Status 完整 enum（Manage Price Lists 步驟僅出現 <code>Save &gt; Approve</code> 動作 → 狀態變 Approved）；需在 pod 確認是否另有 Draft／Rejected 等值</td>
+    </tr>
+    <tr>
+      <td class="f">Start Date</td>
+      <td>日期選擇</td>
+      <td>任意日期（價目表生效起日）</td>
+      <td>2018-01-01</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期選擇</td>
+      <td>任意日期；留空＝永久有效</td>
+      <td>（空白）</td>
+      <td>✅</td>
+    </tr>
+  </table>
+
+  <h3>3-2 區塊② Price List Line Default Values 明細預設值（B11–E12）</h3>
+  <p>這一列是「新增明細時自動帶入的預設值」，欄位定義與明細層相同，只是套用在整張表的預設。</p>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Pricing Charge Definition</td>
+      <td>下拉固定清單（LOV，依設定）</td>
+      <td><b>Sale Price</b> 為 seeded（預設）收費定義，是標準售價收費。其他可選值＝你在 <i>Manage Pricing Charge Definitions</i> 建立／啟用的收費定義（如 Administration Fee、Restocking Fee、Subscription 等）。<br><i>※ 收費定義的「Applies To」固定為 <b>Price / Return / Shipping</b>；「Charge Type」走 lookup <code>ORA_QP_CHARGE_TYPES</code>（含 Sale / Service / Restocking 等）。</i></td>
+      <td>Sale Price</td>
+      <td>✅ 官方 <i>Manage Price Lists</i> 範例直接用 <code>Sale Price</code>；Applies To = Price/Return/Shipping 與 ORA_QP_CHARGE_TYPES 由 REST <i>chargeDefinitionsLOV</i> / Set Up Charge Definitions 確認。完整 seeded 清單＝⚠️ 需 pod 確認（隨設定不同）</td>
+    </tr>
+    <tr>
+      <td class="f">Line Type</td>
+      <td>下拉固定清單</td>
+      <td><b>Buy</b>（買入／一般銷售明細，本例使用）／<b>Sell</b>（賣出方向）。<i>※ 雲端官方頁未把 price list line 的 Line Type 逐字列為「Buy / Sell」下拉 enum，以你 pod 下拉為準。</i></td>
+      <td>Buy</td>
+      <td>⚠️ 文件未逐字列出 Line Type 完整 enum；需在 pod 下拉確認（含是否有 Buy / Sell 以外值）</td>
+    </tr>
+    <tr>
+      <td class="f">Catalog Name</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（已設定的 Catalog 清單）。本例留空</td>
+      <td>（空白）</td>
+      <td>✅ 控制項型態為 LOV；具體值＝動態</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Method</td>
+      <td>下拉固定清單</td>
+      <td><b>Price</b>＝直接採用 Base Price 欄輸入的金額當售價。<br><b>Cost</b>＝採用成本加成定價（cost plus pricing）計算售價；選 Cost 時會再帶出成本來源／加成方式等子欄位。<i>※ 官方頁明列此兩值。</i></td>
+      <td>Price</td>
+      <td>✅ 官方 <i>Administering Pricing 25C · Manage Price Lists</i>：Calculation Method 選項＝Price（用 Base Price）／ Cost（成本加成）</td>
+    </tr>
+  </table>
+
+  <h3>3-3 區塊③ Item 明細 Price List Lines（B14–K20）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Item</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（Product Information / 品項主檔內的可定價品項）。範例值 <code>AA_FG_Product1</code> 等</td>
+      <td>AA_FG_Product1…</td>
+      <td>✅ 控制項型態為 Item LOV；具體值＝動態</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td>
+      <td>自動帶出</td>
+      <td>系統依所選 Item 自動帶出品項說明（一般唯讀）</td>
+      <td>AA Finished Good…（依品項）</td>
+      <td>✅ 自動帶出，非下拉</td>
+    </tr>
+    <tr>
+      <td class="f">Pricing UOM</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔資料（品項已啟用的 UOM／UOM Class）。範例值 <code>EA</code>（Each）、<code>DZ</code>（Dozen）。<i>※ 每個你要賣的 UOM 都要單獨一行。</i></td>
+      <td>EA / DZ</td>
+      <td>✅ 控制項型態為 UOM LOV；具體值＝動態（依品項 UOM 設定）</td>
+    </tr>
+    <tr>
+      <td class="f">Line Type</td>
+      <td>下拉固定清單</td>
+      <td><b>Buy</b>（本例）／<b>Sell</b>。<i>※ 同 3-2，雲端官方頁未逐字列為下拉 enum。</i></td>
+      <td>Buy</td>
+      <td>⚠️ 文件未逐字列出 Line Type 完整 enum；需在 pod 下拉確認</td>
+    </tr>
+    <tr>
+      <td class="f">Primary Pricing UOM</td>
+      <td>下拉固定清單（旗標）</td>
+      <td><b>Yes</b>（此行的 UOM 為該品項的主要定價 UOM）／<b>No</b>。一個品項只有一個 UOM 應設 Yes。<i>※ 為 Yes/No 旗標型控制項；雲端官方頁未把它逐字列為下拉 enum。</i></td>
+      <td>Yes</td>
+      <td>⚠️ 控制項屬 Yes/No 旗標（合理推斷），但官方頁未逐字列出選項；需在 pod 確認顯示為 Yes/No 或勾選框</td>
+    </tr>
+    <tr>
+      <td class="f">Calculation Method</td>
+      <td>下拉固定清單</td>
+      <td><b>Price</b>（用 Base Price）／<b>Cost</b>（成本加成）。同 3-2。</td>
+      <td>Price</td>
+      <td>✅ 官方 <i>Manage Price Lists</i>（Price / Cost）</td>
+    </tr>
+    <tr>
+      <td class="f">Base Price</td>
+      <td>數字</td>
+      <td>數值輸入（該 UOM 的基準售價金額，幣別＝標頭 Currency）。範例 200 / 150.5 / 240 …</td>
+      <td>200 / 150.5 / 240 …</td>
+      <td>✅ 官方 <i>Manage Price Lists</i> 範例 Charge 區 Base Price＝數值輸入</td>
+    </tr>
+    <tr>
+      <td class="f">Allow Manual Adjustment</td>
+      <td>下拉固定清單（旗標）</td>
+      <td>Excel 範例值＝<b>Yes</b>（允許手動調整此行價格）。對應控制項常見為 <b>Yes / Not enabled</b>（或 Yes/No 旗標／勾選框）。<i>※ 雲端官方頁未把此欄逐字列為下拉 enum，需在 pod 確認其顯示形式與完整值。</i></td>
+      <td>Yes</td>
+      <td>⚠️ 文件未逐字列出 Allow Manual Adjustment 選項（Yes / Not enabled 為實務值，待證）；需在 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Start Date</td>
+      <td>日期選擇</td>
+      <td>任意日期（此明細行生效起日）</td>
+      <td>2018-01-01</td>
+      <td>✅</td>
+    </tr>
+    <tr>
+      <td class="f">End Date</td>
+      <td>日期選擇</td>
+      <td>任意日期；留空＝永久有效</td>
+      <td>（空白）</td>
+      <td>✅</td>
+    </tr>
+  </table>
+
+  <h3>3-4 區塊④ Access Sets 存取集（B25–C27）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Access Set</td>
+      <td>下拉固定清單（LOV，依設定）</td>
+      <td><b>COMMON</b>（Common Set，預設共用存取集，所有 BU 可見）／<b>ENTERPRISE</b>（Enterprise Set，企業層存取集）。<i>※ 這些是 set assignment／reference data set 的代碼，實際可選值＝你在 Setup and Maintenance 建立／啟用的 Pricing reference data sets，隨環境不同。</i></td>
+      <td>COMMON / ENTERPRISE</td>
+      <td>⚠️ COMMON 為 seeded 共用集（普遍存在），但完整 Access Set 清單＝動態 reference data set（依你的 enterprise 設定）；需在 pod 確認可選集合</td>
+    </tr>
+    <tr>
+      <td class="f">Set Name</td>
+      <td>自動帶出</td>
+      <td>系統依所選 Access Set 代碼自動帶出名稱（如 Common Set / Enterprise Set）</td>
+      <td>Common Set / Enterprise Set</td>
+      <td>✅ 自動帶出，非下拉</td>
+    </tr>
+    <tr>
+      <td class="f">Set Description</td>
+      <td>自動帶出 / 自由輸入</td>
+      <td>存取集說明（多由 set 定義帶出）。本例留空</td>
+      <td>（空白）</td>
+      <td>✅ 非固定 enum</td>
+    </tr>
+  </table>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p class="lead">下面把所有標 ⚠️ 的欄位收集成一張表，每項附「狀況」與「驗證方法」。這些是<b>文件查不到逐字清單</b>、必須在你的 pod 實機下拉確認的項目。</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法（在 pod 上）</th></tr>
+    <tr>
+      <td class="f">Status</td>
+      <td>官方 Manage Price Lists 步驟只出現 <code>Save &gt; Approve</code> 動作（→ Approved），未逐字列出完整狀態 enum（如 In Progress / Draft / Rejected）。</td>
+      <td>Pricing Administration &gt; Manage Price Lists，開啟一張價目表，看 Status 欄／Actions 選單列出的所有狀態值。</td>
+    </tr>
+    <tr>
+      <td class="f">Line Type（預設值層 + 明細層）</td>
+      <td>Excel 用 <code>Buy</code>；雲端官方頁未把 price list line 的 Line Type 逐字列為下拉 enum，無法確認 Buy / Sell 是否為全部值。</td>
+      <td>Create Charge / Price List Line 區，點 Line Type 下拉，記下所有可選值。</td>
+    </tr>
+    <tr>
+      <td class="f">Primary Pricing UOM</td>
+      <td>Excel 用 <code>Yes</code>；推斷為 Yes/No 旗標，但官方頁未逐字列出選項，亦未確認是下拉或勾選框。</td>
+      <td>明細行的 Primary Pricing UOM 欄，確認顯示為 Yes/No 下拉或勾選框。</td>
+    </tr>
+    <tr>
+      <td class="f">Allow Manual Adjustment</td>
+      <td>Excel 用 <code>Yes</code>；實務值常見 Yes / Not enabled，但官方頁未逐字列出，需確認完整選項與顯示形式。</td>
+      <td>明細行 / Charge 區的 Allow Manual Adjustment 欄，點開看完整選項。</td>
+    </tr>
+    <tr>
+      <td class="f">Pricing Charge Definition（完整 seeded 清單）</td>
+      <td><code>Sale Price</code> 已由官方範例確認；但你環境可選的完整收費定義清單＝動態（依 Manage Pricing Charge Definitions 設定）。</td>
+      <td>Pricing Charges &gt; Manage Pricing Charge Definitions，列出已啟用的所有收費定義。</td>
+    </tr>
+    <tr>
+      <td class="f">Access Set（完整可選集合）</td>
+      <td>COMMON / ENTERPRISE 為本例值；完整 Access Set 清單＝動態 reference data set，隨 enterprise 設定不同。</td>
+      <td>Setup and Maintenance &gt; Manage Reference Data Sets（Pricing），或價目表 Access Set 下拉，列出全部可選集合。</td>
+    </tr>
+  </table>
+  <div class="warn"><b>固定 enum 已確認（✅）：</b>Type（Segment / Ceiling / Floor / GSA Price List）、Calculation Method（Price / Cost）為官方文件逐字確認的固定下拉清單，可直接照填，不需 pod 額外確認其選項集合。</div>
+
+  <footer>
+    <b>來源（實際使用的 docs.oracle.com 頁面）</b>
+    <ul>
+      <li><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/faupr/manage-price-lists.html">Administering Pricing 25C — Manage Price Lists</a>（Create Price List 步驟：Type＝Segment/Ceiling/Floor/GSA Price List；Calculation Method＝Price/Cost；Pricing Charge Definition＝Sale Price；Charge 區 Base Price）</li>
+      <li><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/20b/fasrp/op-fscmrestapi-resources-11.13.18.05-pricelists-pricelistid-get.html">REST API for Oracle SCM — Get one price list</a>（PriceListType valid values：Segment / Floor / Ceiling / GSA；lookup ORA_QP_PRICE_LIST_TYPES）</li>
+      <li><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/fasrp/op-chargedefinitionslov-pricingchargedefinitionid-get.html">REST API for Oracle SCM — Get one pricing charge definition (chargeDefinitionsLOV)</a>（Applies To＝Price/Return/Shipping；Charge Type lookup ORA_QP_CHARGE_TYPES：Sale/Service/Restocking…）</li>
+      <li><a href="https://docs.oracle.com/en/cloud/saas/sales/fasrv/qp-set-up-lookup-codes-and-charge-definitions.html">Set Up Lookup Codes and Charge Definitions</a>（ORA_QP_CHARGE_TYPES / ORA_QP_PRICE_TYPES 等 Pricing lookups）</li>
+      <li><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faupr/cost-plus-pricing.html">Administering Pricing — Cost Plus Pricing</a>（Calculation Method＝Cost 時的成本加成定價）</li>
+    </ul>
+    <p>標記規則：✅＝官方文件查得到逐字佐證；⚠️＝文件未逐字列出固定清單（LOV 動態值或未公開 enum），需在 pod 下拉確認，未編造任何選項。</p>
+    <p>對應 Excel：<code>OM 配置工作簿 · SHEET: Price List</code>（Manage Price Lists）。</p>
+  </footer>
+</div>
+</body>
+</html>

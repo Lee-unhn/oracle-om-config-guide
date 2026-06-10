@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sourcing Assignment Set · 配置工作簿 #17 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Sourcing Assignment Set · 採購來源指派集</h1>
+    <p>配置工作簿分頁 <b>#17</b>。這張表把「<b>哪一種貨、在哪個情境下、要走哪條 Sourcing Rule / Bill of Distribution</b>」整理成一份指派清單，餵給 Global Order Promising 去決定每張訂單的供應來源。本頁逐欄列出 Fusion 實際環境的<b>完整下拉選項</b>，並標註是否經官方文件確認（✅ / ⚠️）。</p>
+    <div class="meta">
+      <span>工作簿分頁 #17</span>
+      <span>Window：Manage Assignment Set → Create Assignment Set</span>
+      <span>配置類型：Customer Input Required</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Navigation：Supply Chain Planning &gt; Order Promising &gt; Tasks &gt; Create Assignment Set</div>
+
+  <div class="toc">
+    <b>本頁目錄</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ §1 ============ -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>① MSP_DEFAULT_ASSIGNMENT_SET（設成它的值）<br><b>被指向 / 依賴 ←：</b>← ⑯（來源規則）、① MSC（用類別指派時的 Catalog）<br><b>關鍵連動理由：</b>★ GOP 鏈閉環：建好後要回 ① 設成 MSP 的值，GOP 才會採用此指派集。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">Assignment Set（指派集）＝供應鏈來源策略的「<b>總對照表</b>」。它本身不規定怎麼補貨，而是把先前建好的 <b>Sourcing Rule</b>（本地／全域採購規則）與 <b>Bill of Distribution</b>（配銷單）<b>掛到</b>特定的品項、類別、組織、客戶、地區或需求類別上。</p>
+  <div class="analogy"><b>心智模型：</b>把它想成「<b>路由表</b>」。每一列說：「遇到 <i>這種貨 + 這個情境</i>（指派層級），就照 <i>這條規則</i> 找來源。」當多列同時命中，Order Promising 一律挑<b>最具體（most specific）</b>那一列——這就是「Sourcing Hierarchy 來源階層」。</div>
+  <p>這張表分<b>兩層</b>：①<b>指派集標頭</b>（Name / Description，整個集合的名字）②<b>Assignment 明細</b>（一列一個指派：層級 + 範圍欄 + 採購類型 + 規則名）。標頭一個集合只填一次；明細可填無數列。</p>
+
+  <!-- ============ §2 ============ -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <h3>① 指派集標頭（Create Assignment Set）</h3>
+  <table>
+    <tr><th>欄位</th><th>Excel 值</th></tr>
+    <tr><td class="f">Name</td><td>AA Assignment Set</td></tr>
+    <tr><td class="f">Description</td><td>AA Assignment Set</td></tr>
+  </table>
+
+  <h3>② Assignment 明細（5 列）</h3>
+  <table>
+    <tr>
+      <th>Assignment level</th><th>Organization</th><th>Category</th><th>Item</th>
+      <th>Description</th><th>Sourcing Type</th><th>Sourcing Rule or Bill of Distribution</th>
+    </tr>
+    <tr><td>Organization</td><td>NL1</td><td>N/A</td><td>N/A</td><td>—</td><td>Sourcing Rule</td><td>AA Global Sourcing Rule NL1</td></tr>
+    <tr><td>Organization</td><td>NL2</td><td>N/A</td><td>N/A</td><td>—</td><td>Sourcing Rule</td><td>AA Global Sourcing Rule NL2</td></tr>
+    <tr><td>Category and Organization</td><td>NL1</td><td>AAINV.Category2</td><td>N/A</td><td>AA INV Category 2</td><td>Sourcing Rule</td><td>AA Local Sourcing Rule - Transfer - B2B</td></tr>
+    <tr><td>Item and Organization</td><td>NL1</td><td>N/A</td><td>AA_FG_B2B_Product1</td><td>AA finished Good Item for Back to Back fulfilment</td><td>Sourcing Rule</td><td>AA Local Sourcing Rule - Buy - B2B</td></tr>
+    <tr><td>Item</td><td>N/A</td><td>N/A</td><td>AA_FG_DS_Product1</td><td>AA Finished Good Item for Drop Ship fulfilment</td><td>Sourcing Rule</td><td>AA Global Sourcing Rule - Buy - DS</td></tr>
+  </table>
+  <div class="note"><b>觀察：</b>Excel 用到 4 種指派層級（Organization / Category and Organization / Item and Organization / Item），全部走 <code>Sourcing Type = Sourcing Rule</code>，沒有用到 Bill of Distribution。範例同時混用了 Global 與 Local 規則名，但「規則是 Global 還 Local」是寫在 <b>Sourcing Rule 本身</b>，不是這張表的欄位。</div>
+
+  <!-- ============ §3 ============ -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">把 Excel <code>Sourcing Assignment Set</code> 分頁<b>每一欄</b>拿去對實際 Fusion 控制項：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 填的值是否合法。✅＝官方文件已確認、⚠️＝文件未逐字列出需在你的 pod 下拉確認。</p>
+  <div class="note"><b>先講重點結論：</b>Excel 只是「把選好的值記下來」的紀錄表，本身沒有內嵌下拉清單。真正的選項只存在系統。本表最關鍵的兩個固定 enum 是 <b>Assignment Level</b> 與 <b>Sourcing Type</b>——兩者皆已從 Using Order Promising 官方文件取得逐字完整值（✅）。範圍欄（Organization / Category / Item / Region）與規則名欄是 <b>LOV 動態查詢</b>，依主檔資料而定。</div>
+
+  <h3>3-1 ① 指派集標頭（2 欄）</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Name</td><td>自由輸入</td>
+      <td>任意文字（指派集名稱，整個集合的唯一識別）。</td>
+      <td>AA Assignment Set</td>
+      <td>✅ 自由值<br><span style="font-size:12px;color:var(--muted)">Using Order Promising — Create Assignment Set</span></td>
+    </tr>
+    <tr>
+      <td class="f">Description</td><td>自由輸入</td>
+      <td>任意文字（說明）。</td>
+      <td>AA Assignment Set</td>
+      <td>✅ 自由值</td>
+    </tr>
+  </table>
+
+  <h3>3-2 ② Assignment 明細 — 固定下拉 enum</h3>
+
+  <h4 style="margin:18px 0 4px;font-size:15px;color:var(--oracle-dark)">⬢ Assignment Level（指派層級）— 最重要的下拉，全列舉 ✅</h4>
+  <p>官方文件把指派層級分成<b>兩組</b>：Local Sourcing Rule（含 Organization 範圍）與 Global Sourcing Rule（跨組織）。每組內部由<b>最具體 → 最不具體</b>排優先序。下表把兩組全列齊並標出 Excel 用到的列：</p>
+  <table>
+    <tr><th>組別</th><th>優先序（具體→廣）</th><th>Assignment Level 逐字值</th><th>需填的範圍欄</th></tr>
+    <tr><td rowspan="3" style="vertical-align:middle"><b>Local</b><br>本地<br>（含組織）</td><td>1</td><td><b>Item and Organization</b> ←Excel</td><td>Item + Organization</td></tr>
+    <tr><td>2</td><td><b>Category and Organization</b> ←Excel</td><td>Category + Organization</td></tr>
+    <tr><td>3</td><td><b>Organization</b> ←Excel</td><td>Organization</td></tr>
+    <tr><td rowspan="15" style="vertical-align:middle"><b>Global</b><br>全域<br>（跨組織）</td><td>1</td><td>Item and Customer and Customer Site</td><td>Item + Customer + Customer Site</td></tr>
+    <tr><td>2</td><td>Item and Customer</td><td>Item + Customer</td></tr>
+    <tr><td>3</td><td>Item and Demand Class</td><td>Item + Demand Class</td></tr>
+    <tr><td>4</td><td>Item and Region</td><td>Item + Region</td></tr>
+    <tr><td>5</td><td>Category and Customer and Customer Site</td><td>Category + Customer + Customer Site</td></tr>
+    <tr><td>6</td><td>Category and Customer</td><td>Category + Customer</td></tr>
+    <tr><td>7</td><td>Category and Demand Class</td><td>Category + Demand Class</td></tr>
+    <tr><td>8</td><td><b>Item</b> ←Excel</td><td>Item</td></tr>
+    <tr><td>9</td><td>Category and Region</td><td>Category + Region</td></tr>
+    <tr><td>10</td><td>Category</td><td>Category</td></tr>
+    <tr><td>11</td><td>Customer and Customer Site</td><td>Customer + Customer Site</td></tr>
+    <tr><td>12</td><td>Customer</td><td>Customer</td></tr>
+    <tr><td>13</td><td>Demand Class</td><td>Demand Class</td></tr>
+    <tr><td>14</td><td>Region</td><td>Region</td></tr>
+    <tr><td>15</td><td>Global</td><td>（無，套用全部）</td></tr>
+  </table>
+  <div class="note"><b>確認 ✅：</b>以上 18 個層級值全部逐字取自官方文件「Consider Your Sourcing Hierarchy and Assignment Set Hierarchy」（Using Order Promising 25C）。Excel 用到的 4 個（Item and Organization / Category and Organization / Organization / Item）全部合法。Order Promising 多列命中時取<b>序號最小（最具體）</b>者。</div>
+  <div class="warn"><b>⚠️ 注意（單一組合下拉）：</b>官方把 Local 與 Global 列在<b>兩張分開的表</b>，未提供一條「Local 與 Global 互相穿插」的合併總序。實際 UI 下拉是否把這 18 個值合併成一個清單、以及合併後的排序，需在你的 pod 下拉確認。<b>各組內部</b>的相對優先序則已確認。</div>
+
+  <h4 style="margin:22px 0 4px;font-size:15px;color:var(--oracle-dark)">⬢ Sourcing Type（採購類型）— 全列舉 ✅</h4>
+  <table>
+    <tr><th>逐字值</th><th>意義</th><th>選了之後</th></tr>
+    <tr><td class="f">Sourcing Rule ←Excel</td><td>採購規則：定義單一品項／組織層級的補貨來源（Buy from / Transfer from / Make at）。</td><td>右欄 LOV 只列 Sourcing Rule。</td></tr>
+    <tr><td class="f">Bill of Distribution</td><td>配銷單：跨多組織的多層配銷網路規則。</td><td>右欄 LOV 只列 Bill of Distribution。</td></tr>
+  </table>
+  <div class="note"><b>確認 ✅：</b>Sourcing Type 僅此兩值，取自官方文件（在 Type 欄 LOV 二擇一，再到右欄選對應的規則）。Excel 5 列全用 <code>Sourcing Rule</code>，合法。</div>
+
+  <h3>3-3 ② Assignment 明細 — LOV 動態查詢與自動帶出欄</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Organization</td><td>LOV 動態查詢</td>
+      <td>依主檔資料：清單來自已啟用的庫存組織（Inventory Organizations）。範例值 <code>NL1</code> / <code>NL2</code>。僅當層級含 Organization 時才需填。</td>
+      <td>NL1 / NL2 / N/A</td>
+      <td>⚠️ 依主檔<br>清單為動態 LOV，非固定 enum，無法逐字列出</td>
+    </tr>
+    <tr>
+      <td class="f">Category</td><td>LOV 動態查詢</td>
+      <td>依主檔資料：清單來自採購／目錄類別（Catalog Categories，所屬類別集）。範例值 <code>AAINV.Category2</code>。僅當層級含 Category 時才需填。</td>
+      <td>AAINV.Category2 / N/A</td>
+      <td>⚠️ 依主檔<br>動態 LOV</td>
+    </tr>
+    <tr>
+      <td class="f">Item</td><td>LOV 動態查詢</td>
+      <td>依主檔資料：清單來自品項主檔（Item Master）。範例值 <code>AA_FG_B2B_Product1</code> / <code>AA_FG_DS_Product1</code>。僅當層級含 Item 時才需填。</td>
+      <td>AA_FG_B2B_Product1 等 / N/A</td>
+      <td>⚠️ 依主檔<br>動態 LOV</td>
+    </tr>
+    <tr>
+      <td class="f">Description</td><td>自動帶出</td>
+      <td>系統依所選 Item／Category 自動帶出其說明，不是手動填的範圍欄。Excel 的 F 欄（如「AA INV Category 2」）即此帶出值。</td>
+      <td>（隨 Item/Category 帶出）</td>
+      <td>✅ 自動帶出</td>
+    </tr>
+    <tr>
+      <td class="f">Sourcing Rule or<br>Bill of Distribution</td><td>LOV 動態查詢</td>
+      <td>依主檔資料：清單來自<b>已建立且其類型符合上一欄 Sourcing Type</b> 的規則／配銷單名稱。範例值 <code>AA Global Sourcing Rule NL1</code> 等。</td>
+      <td>AA Global Sourcing Rule NL1 等</td>
+      <td>⚠️ 依主檔<br>動態 LOV，受 Sourcing Type 過濾</td>
+    </tr>
+  </table>
+  <div class="note"><b>關於 Region 欄：</b>Excel 這張分頁的明細表頭只有 Organization / Category / Item 三個範圍欄，<b>沒有 Region 欄</b>。但 Region 是官方文件列出的合法指派層級（Item and Region / Category and Region / Region）。若你要建立含 Region 的層級，實際 UI 會出現 Region 欄（LOV，依主檔的地區階層）——此情境本 Excel 未涵蓋。</div>
+
+  <!-- ============ §4 ============ -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr>
+      <td class="f">Assignment Level 合併下拉排序</td>
+      <td>官方把 Local（3 個）與 Global（15 個）列在分開兩表，未給「兩組穿插」的單一合併總序。各組內部優先序已確認。</td>
+      <td>在 Create Assignment Set 畫面點 Assignment Level 下拉，截圖實際清單，確認 18 值是否同列一個下拉、以及 Local/Global 是否穿插排序。</td>
+    </tr>
+    <tr>
+      <td class="f">Organization LOV</td>
+      <td>動態查詢值，非固定 enum；清單依你的庫存組織主檔。</td>
+      <td>點 Organization 欄 LOV，確認 <code>NL1</code> / <code>NL2</code> 存在且為已啟用組織。</td>
+    </tr>
+    <tr>
+      <td class="f">Category LOV</td>
+      <td>動態查詢值；清單依你的目錄類別。</td>
+      <td>點 Category 欄 LOV，確認 <code>AAINV.Category2</code> 存在於對應類別集。</td>
+    </tr>
+    <tr>
+      <td class="f">Item LOV</td>
+      <td>動態查詢值；清單依品項主檔。</td>
+      <td>點 Item 欄 LOV，確認 <code>AA_FG_B2B_Product1</code> / <code>AA_FG_DS_Product1</code> 存在。</td>
+    </tr>
+    <tr>
+      <td class="f">Sourcing Rule / BOD LOV</td>
+      <td>動態查詢值；清單依已建立規則，且受 Sourcing Type 過濾。</td>
+      <td>先選 Sourcing Type，再點規則欄 LOV，確認 5 個範例規則名都已建立且類型相符。</td>
+    </tr>
+  </table>
+
+  <footer>
+    <b>來源（docs.oracle.com 官方文件）</b><br>
+    1. Consider Your Sourcing Hierarchy and Assignment Set Hierarchy — Using Order Promising 25C：<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25c/fascp/sourcing-assignment-levels.html">sourcing-assignment-levels.html</a>（Assignment Level 18 值與各組優先序）<br>
+    2. Assignment Sets, Sourcing Rules, and Bills of Distribution — Using Order Promising：<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faspf/assignment-sets-sourcing-rules-and-bills-of-distribution.html">assignment-sets-sourcing-rules-and-bills-of-distribution.html</a>（Sourcing Type：Sourcing Rule / Bill of Distribution，Type 欄 LOV + 規則欄 LOV）<br>
+    3. How Assignment Sets, Sourcing Rules, and Bills of Distribution Work Together — Using Order Promising（most specific 階層機制）<br>
+    Ground truth：<code>_OM_sheets_dump.txt</code> → SHEET: Sourcing Assignment Set。Navigation：Supply Chain Planning &gt; Order Promising &gt; Tasks &gt; Create Assignment Set。
+  </footer>
+</div>
+</body>
+</html>

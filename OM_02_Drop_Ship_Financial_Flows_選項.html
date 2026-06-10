@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Drop Ship Financial Flows 代運出貨財務流程 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>Manage Drop Ship Financial Flows</h1>
+    <p><b>代運出貨財務流程設定</b>　·　OM 配置工作簿分頁 #02　·　Drop Ship Fin Flows</p>
+    <p>定義「供應商 → 銷售組織 → 客戶」代運出貨（Drop Ship）過程中，所有權與成本如何在內部多個營運單位 / 法人實體之間轉移，並由 Supply Chain Financial Orchestration (SFO) 產生對應的內部交易與成本分錄。</p>
+    <div class="meta">
+      <span>📂 Setup and Maintenance</span>
+      <span>🧩 Order Management</span>
+      <span>🏷️ Customer Input Required</span>
+      <span>🔢 三區塊：Flow / Qualifier / Relationships</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Setup and Maintenance &gt; Order Management &gt; Manage Drop Ship Financial Flows</div>
+
+  <div class="toc">
+    <b>目錄</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- ============ §1 ============ -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>③（自動產生的採購申請掛 Preparer）<br><b>被指向 / 依賴 ←：</b>⑯（同一供應商的 Buy-DS 來源規則）；依賴 BU／LE／Inventory Org／供應商主檔<br><b>關鍵連動理由：</b>代運要三者搭配：③ 設 Preparer、⑯ 設 Buy+供應商來源、某組織當收貨做帳方，缺一不可。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <div class="card">
+    <p class="lead">這張表回答一個問題：<b>當你公司用「代運出貨」（供應商直接出貨給客戶，貨不進你倉）時，內部的所有權與成本要怎麼記帳？</b></p>
+    <p>代運出貨時，實體貨物從供應商直送客戶，但帳上仍需呈現「進貨 → 內部移轉 → 銷貨」的完整鏈。<b>Financial Orchestration Flow</b> 就是這條帳務鏈的設定：它規定供應商所有權在「何時」轉到你公司（ASN 或 AP 發票時點），以及貨物在你內部哪幾個 BU / 法人實體之間流轉。</p>
+    <div class="analogy"><b>心智模型：</b>把它想成一張「內部過戶路線圖」。實體貨直送客戶，但帳上要走一條「供應商 → 收貨 BU/LE → 銷售 BU/LE → 客戶」的紙上路線，這張表就是這條路線的地圖 + 過戶觸發時機。</div>
+    <p>此表分三區塊：<b>① Flow</b>（流程主檔，含所有權轉移時點、優先序、狀態）、<b>② Financial Orchestration Qualifier</b>（套用此流程的條件，如限定某供應商）、<b>③ Selling BU to Receiving BU Relationships</b>（內部銷售方與收貨方的 BU / 法人實體配對）。</p>
+  </div>
+
+  <!-- ============ §2 ============ -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+
+  <h3>① Flow</h3>
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Supplier Ownership Change Event</th><th>Priority</th><th>Effective Start Date</th><th>Status</th></tr>
+    <tr><td>NL Drop Ship Flow</td><td>NL Drop Ship Financial Flow</td><td>ASN From Supplier</td><td>2</td><td>2018-01-01 00:00:00</td><td>Active</td></tr>
+  </table>
+
+  <h3>② Financial Orchestration Qualifier</h3>
+  <table>
+    <tr><th>Name</th><th>Description</th><th>Rule text preview</th></tr>
+    <tr><td>Supplier</td><td>Supplier Based Qualifier</td><td>Supplier = 1343</td></tr>
+  </table>
+
+  <h3>③ Selling BU to Receiving BU Relationships</h3>
+  <table>
+    <tr><th>Line</th><th>Selling BU</th><th>Selling Legal Entity</th><th>Receiving Trade Organization</th><th>Receiving BU</th><th>Receiving Legal Entity</th><th>Requisition BU</th><th>Effective Start Date</th></tr>
+    <tr><td>1</td><td>AANL_BU1</td><td>AANL_LE1</td><td>NL 1 Inventory Org</td><td>AANL_BU1</td><td>AANL_LE1</td><td>AANL_BU1</td><td>2018-01-01 00:00:00</td></tr>
+    <tr><td>2</td><td>AANL_BU2</td><td>AANL_LE2</td><td>NL 2 Inventory Org</td><td>AANL_BU2</td><td>AANL_LE2</td><td>AANL_BU2</td><td>2018-01-01 00:00:00</td></tr>
+  </table>
+
+  <!-- ============ §3 ============ -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel <code>Drop Ship Fin Flows</code> 分頁<b>每一個欄位</b>對實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 值是否合法。<b>✅</b>＝官方文件已確認、<b>⚠️</b>＝文件未逐字列出需在你的 pod 下拉確認。</p>
+
+  <h3>① Flow 區塊</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Name</td>
+      <td>自由輸入</td>
+      <td>任意文字（此財務流程的名稱）。</td>
+      <td>NL Drop Ship Flow</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24a/faiom/indicate-an-ownership-change-during-drop-ship.html">Implementing OM</a></td>
+    </tr>
+    <tr>
+      <td class="f">Description</td>
+      <td>自由輸入</td>
+      <td>任意文字（流程說明）。</td>
+      <td>NL Drop Ship Financial Flow</td>
+      <td>✅ 同上</td>
+    </tr>
+    <tr>
+      <td class="f">Supplier Ownership Change Event</td>
+      <td>下拉固定清單</td>
+      <td><b>恰兩個值，全列舉：</b><br>• <b>ASN From Supplier</b> — 供應商送出預到貨通知 (ASN) 時，Receiving 建立收貨/交貨交易，記錄所有權轉移事件。<br>• <b>AP Invoice Match</b> — 供應商送發票給 AP 時觸發 SFO 收貨、計成本、開帳；不產生 ASN，需另跑 <i>Transfer Ownership Change Events to Receiving</i> 排程程序建立收貨。<br><i>※ 官方文件僅此兩值，無第三選項。</i></td>
+      <td>ASN From Supplier</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24a/faiom/indicate-an-ownership-change-during-drop-ship.html">Indicate an Ownership Change During Drop Ship</a> · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/faspc/transfer-ownership-change-events-to-receiving.html">Transfer Ownership Change Events to Receiving</a></td>
+    </tr>
+    <tr>
+      <td class="f">Priority</td>
+      <td>數字</td>
+      <td>數值輸入。多條流程的條件同時符合時，數字決定評估優先序。<i>※ 無固定選項集，由你輸入整數。</i></td>
+      <td>2</td>
+      <td>⚠️ 文件未逐字定義範圍/方向，需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Effective Start Date</td>
+      <td>日期</td>
+      <td>日期選擇（流程生效起日）。</td>
+      <td>2018-01-01 00:00:00</td>
+      <td>✅ 標準 effective-date 欄位</td>
+    </tr>
+    <tr>
+      <td class="f">Effective End Date</td>
+      <td>日期</td>
+      <td>日期選擇（流程失效日；可留空＝持續有效）。</td>
+      <td>（空白）</td>
+      <td>✅ 標準 effective-date 欄位</td>
+    </tr>
+    <tr>
+      <td class="f">Status</td>
+      <td>下拉固定清單</td>
+      <td><b>兩個值，全列舉：</b><br>• <b>Active</b><br>• <b>Inactive</b><br>官方明確說明可「將 fiscal flow 的狀態在 active 與 inactive 之間切換 (vice versa)」。流程須為 Active 才會被代運出貨採用。</td>
+      <td>Active</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/20d/famli/drop-shipments.html">Drop Shipments (20D) — search/update fiscal flow status active↔inactive</a></td>
+    </tr>
+  </table>
+
+  <h3>② Financial Orchestration Qualifier 區塊</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Name</td>
+      <td>自由輸入</td>
+      <td>任意文字（qualifier 名稱）。</td>
+      <td>Supplier</td>
+      <td>✅ <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/21d/fauso/financial-orchestration-process.html">Financial Orchestration Process</a></td>
+    </tr>
+    <tr>
+      <td class="f">Description</td>
+      <td>自由輸入</td>
+      <td>任意文字（qualifier 說明）。</td>
+      <td>Supplier Based Qualifier</td>
+      <td>✅ 同上</td>
+    </tr>
+    <tr>
+      <td class="f">Rule text preview</td>
+      <td>自動帶出</td>
+      <td>系統依你建立的 qualifier 條件式自動產生的唯讀預覽文字（如 <code>Supplier = 1343</code>）。<i>※ 不可直接編輯，由規則產生器帶出。</i></td>
+      <td>Supplier = 1343</td>
+      <td>⚠️ 預覽字串依規則產生器，文件未逐字定義可用屬性集，需 pod 確認</td>
+    </tr>
+  </table>
+  <div class="note"><b>說明：</b>Qualifier 決定「什麼條件下套用這條財務流程」。Excel 範例以供應商 (Supplier = 1343) 為條件，代表只有該供應商的代運出貨走這條流程。可用的 qualifier 屬性（供應商、品項、組織…）為動態規則欄位，需在系統下拉確認。</div>
+
+  <h3>③ Selling BU to Receiving BU Relationships 區塊</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Line</td>
+      <td>自動帶出</td>
+      <td>列序號，新增列時系統自動編號。</td>
+      <td>1 / 2</td>
+      <td>✅ 行號</td>
+    </tr>
+    <tr>
+      <td class="f">Selling BU</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（Business Unit 主檔，限具 Order Management / 銷售職能的 BU）。範例：<code>AANL_BU1</code> / <code>AANL_BU2</code>。</td>
+      <td>AANL_BU1 / AANL_BU2</td>
+      <td>⚠️ LOV 依主檔，文件未逐字列出值，需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Selling Legal Entity</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（Legal Entity 主檔，銷售該品項的法人實體）。範例：<code>AANL_LE1</code> / <code>AANL_LE2</code>。<i>※ 一般依 Selling BU 連動可選範圍。</i></td>
+      <td>AANL_LE1 / AANL_LE2</td>
+      <td>⚠️ LOV 依主檔，需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving Trade Organization</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（Inventory Organization 主檔，作為內部收貨的庫存組織）。範例：<code>NL 1 Inventory Org</code> / <code>NL 2 Inventory Org</code>。</td>
+      <td>NL 1 Inventory Org / NL 2 Inventory Org</td>
+      <td>⚠️ LOV 依主檔，需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving BU</td>
+      <td>自動帶出</td>
+      <td>依 Receiving Trade Organization 推導出的營運單位，系統自動帶出。範例：<code>AANL_BU1</code> / <code>AANL_BU2</code>。</td>
+      <td>AANL_BU1 / AANL_BU2</td>
+      <td>⚠️ 推導值；自動帶出邏輯需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving Legal Entity</td>
+      <td>自動帶出</td>
+      <td>依 Receiving Trade Organization / Receiving BU 推導出的法人實體，系統自動帶出。範例：<code>AANL_LE1</code> / <code>AANL_LE2</code>。</td>
+      <td>AANL_LE1 / AANL_LE2</td>
+      <td>⚠️ 推導值；自動帶出邏輯需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Requisition BU</td>
+      <td>LOV 動態查詢</td>
+      <td>依主檔（Business Unit 主檔，發出採購申請、管理並擁有該筆品項申請交易的 BU；可指定多個）。範例：<code>AANL_BU1</code> / <code>AANL_BU2</code>。</td>
+      <td>AANL_BU1 / AANL_BU2</td>
+      <td>⚠️ LOV 依主檔，需 pod 確認</td>
+    </tr>
+    <tr>
+      <td class="f">Effective Start Date</td>
+      <td>日期</td>
+      <td>日期選擇（此關係列生效起日）。</td>
+      <td>2018-01-01 00:00:00</td>
+      <td>✅ 標準 effective-date 欄位</td>
+    </tr>
+    <tr>
+      <td class="f">Effective End Date</td>
+      <td>日期</td>
+      <td>日期選擇（此關係列失效日；可留空）。</td>
+      <td>（空白）</td>
+      <td>✅ 標準 effective-date 欄位</td>
+    </tr>
+  </table>
+  <div class="note"><b>說明：</b>此區塊定義內部過戶配對。<b>Selling BU / Selling LE / Receiving Trade Organization / Requisition BU</b> 為 LOV，需從主檔挑選；<b>Receiving BU / Receiving LE</b> 通常由 Receiving Trade Organization 自動帶出（依使用者描述與系統行為），不需手動輸入。所有 LOV 的實際可選值與自動帶出邏輯，都須在你的 pod 實機下拉核對。</div>
+
+  <!-- ============ §4 ============ -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p class="lead">以下為文件未逐字確認、須在你的 pod 實機核對的項目。</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr>
+      <td class="f">Priority</td>
+      <td>數字欄位；文件未逐字定義數值範圍與「數字大/小＝優先高/低」方向。</td>
+      <td>在 Manage Drop Ship Financial Flows 頁面建立多條流程，觀察 Priority 欄位是否限制範圍、tooltip 是否說明評估方向。</td>
+    </tr>
+    <tr>
+      <td class="f">Rule text preview</td>
+      <td>Qualifier 預覽字串由規則產生器帶出；可用的 qualifier 屬性集（供應商/品項/組織…）文件未逐字列出。</td>
+      <td>在 Qualifier 區塊點新增，展開條件產生器，記錄左側屬性下拉的全部可選值與運算子。</td>
+    </tr>
+    <tr>
+      <td class="f">Selling BU</td>
+      <td>LOV 依 Business Unit 主檔，實際可選值因環境而異。</td>
+      <td>在關係列點 Selling BU 下拉，確認 AANL_BU1 / AANL_BU2 是否存在且具銷售職能。</td>
+    </tr>
+    <tr>
+      <td class="f">Selling Legal Entity</td>
+      <td>LOV 依 Legal Entity 主檔；是否隨 Selling BU 連動需驗證。</td>
+      <td>選定 Selling BU 後展開 Selling LE 下拉，確認 AANL_LE1 / AANL_LE2 在清單內。</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving Trade Organization</td>
+      <td>LOV 依 Inventory Organization 主檔。</td>
+      <td>展開下拉，確認 NL 1 / NL 2 Inventory Org 存在且為有效庫存組織。</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving BU</td>
+      <td>應由 Receiving Trade Organization 自動帶出；帶出邏輯與是否可覆寫需驗證。</td>
+      <td>選定 Receiving Trade Organization 後觀察 Receiving BU 是否自動填入 AANL_BU1 / AANL_BU2，欄位是否唯讀。</td>
+    </tr>
+    <tr>
+      <td class="f">Receiving Legal Entity</td>
+      <td>應由 Receiving Trade Organization / Receiving BU 自動帶出；帶出邏輯需驗證。</td>
+      <td>同上，觀察 Receiving LE 是否自動填入 AANL_LE1 / AANL_LE2。</td>
+    </tr>
+    <tr>
+      <td class="f">Requisition BU</td>
+      <td>LOV 依 Business Unit 主檔；可指定多個。</td>
+      <td>展開下拉，確認 AANL_BU1 / AANL_BU2 可選，並確認是否支援多選。</td>
+    </tr>
+  </table>
+
+  <div class="card">
+    <p class="lead"><b>整體確認結論：</b>兩個重點固定 enum 皆已對官方文件確認 ✅：<b>Supplier Ownership Change Event</b> 恰兩值（ASN From Supplier / AP Invoice Match，無第三選項）、<b>Status</b> 兩值（Active / Inactive）。Excel 範例的 <code>ASN From Supplier</code> 與 <code>Active</code> 皆為合法選項。其餘須實機核對的是 <b>Priority 方向</b>、<b>Qualifier 屬性集</b> 與 <b>所有 BU / LE / 組織 LOV 與自動帶出邏輯</b>。</p>
+  </div>
+
+  <footer>
+    <b>來源（docs.oracle.com）</b><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24a/faiom/indicate-an-ownership-change-during-drop-ship.html">Indicate an Ownership Change During Drop Ship — Implementing Order Management (24A)</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/faspc/transfer-ownership-change-events-to-receiving.html">Transfer Ownership Change Events to Receiving — Using Receiving (24C)</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/faiom/set-up-financial-flows-for-drop-ship.html">Set Up Financial Flows for Drop Ship — Implementing Order Management (24B)</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/20d/famli/drop-shipments.html">Drop Shipments — Using Receiving (20D，fiscal flow status active↔inactive)</a><br>
+    · <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-management/21d/fauso/financial-orchestration-process.html">Financial Orchestration Process — Using Supply Chain Financial Orchestration (21D)</a>
+    <br><br>※ 標 ⚠️ 之 LOV / 自動帶出 / Priority / Qualifier 屬性集，官方文件未逐字列出，須於本案 pod 實機下拉確認。
+  </footer>
+
+</div>
+</body>
+</html>

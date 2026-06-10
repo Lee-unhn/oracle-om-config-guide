@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Management Parameter 訂單管理參數 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Order Management Parameter · 訂單管理參數</h1>
+    <p>逐欄完整選項確認：把 Excel <code>Order Management Parameter</code> 分頁的 <b>9 個參數</b>，逐一對照實際 Fusion 系統的<b>真實控制項與完整選項</b>，標明哪些已由官方文件確認（✅）、哪些需在你的 pod 下拉確認（⚠️）。</p>
+    <p>對應系統任務 <code>Manage Order Management Parameters</code>。這是「訂單管理全局設定」——一張把品項驗證組織、核准總開關、信用檢查、貿易合規、覆蓋（保固）起算日、定價週期 UOM 等<b>跨單據的母設定</b>集中起來的表。</p>
+    <div class="meta">
+      <span>📘 分頁 #03</span>
+      <span>🧩 9 個參數 + Business Units 共用欄</span>
+      <span>⚙️ 配置類型：Customer Input Required（需客戶填）</span>
+      <span>🎯 對應認證 1Z0-1077</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Setup and Maintenance &gt; Order Management &gt; Manage Order Management Parameter</div>
+
+  <div class="toc">
+    <b>本頁路線</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念：這張表是什麼</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心，9 參數）</a></li>
+      <li><a href="#c4">需上系統確認清單（⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>④（Start Approval=Yes 才開啟核准）、⑨（Coverage 起算日）<br><b>被指向 / 依賴 ←：</b>↔ ⑤ Pricing 參數須一致；依賴 Inventory Org／使用者<br><b>關鍵連動理由：</b>這是地基；Start Approval 沒開 ④ 永不觸發；與 ⑤ 不一致 OM 與 Pricing 會算錯。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念：這張表是什麼</h2>
+  <p class="lead">這不是「一筆一筆的訂單規則」，而是<b>整個 Order Management 模組的全局母設定</b>。每一欄都是一個獨立開關／指定值，影響的是「所有訂單在這個 BU 下怎麼跑」。</p>
+  <div class="analogy"><b>生活比喻：</b>像汽車出廠前的「總控設定面板」——要不要開定速巡航（核准總開關）、安全氣囊靈敏度（信用檢查）、要不要過海關檢查（貿易合規）、里程表用哪種單位（UOM Class）。你先在這裡把「整台車的行為基準」調好，後面每張訂單都依這個基準跑。</div>
+  <div class="card">
+    <b>心智模型——欄位分兩大群（Excel 第 8 列已分組）：</b>
+    <ul style="margin:8px 0">
+      <li><b>General（通用，C～I 欄）</b>：品項驗證組織、採購準備人、核准總開關、覆蓋起算日、信用檢查（兩欄）、貿易合規。</li>
+      <li><b>Pricing（定價，J～K 欄）</b>：定價週期 UOM Class、產品型錄。</li>
+    </ul>
+    再加一個<b>跨欄共用</b>的 <code>Business Units</code>（每個參數可套用到 All Business Units 或指定 BU）。
+  </div>
+  <div class="note"><b>關鍵事實：</b>Excel 這張分頁<b>本身沒有內嵌任何下拉清單</b>（不是 data validation），它只是「把在系統裡選好的值抄下來的紀錄表」。真正的選項清單只存在於 Fusion 系統，本頁第 3 節就是把系統的完整清單補齊。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p>下表整理 dump 裡這張分頁<b>已填的範例值</b>（依 Excel 的「參數 → 值」結構還原）：</p>
+  <table>
+    <tr><th>參數（系統欄位）</th><th>子欄位（Excel 列標）</th><th>Excel 值</th></tr>
+    <tr><td class="f">Item Validation Organization</td><td>Value for Organization</td><td>IMO</td></tr>
+    <tr><td class="f">Item Validation Organization</td><td>Business Units</td><td>All Business Units</td></tr>
+    <tr><td class="f">Preparer for Procurement</td><td>Preparer Name</td><td>#USER123</td></tr>
+    <tr><td class="f">Start Approval Process for Sales Orders</td><td>Source Order System</td><td>All business units</td></tr>
+    <tr><td class="f">Start Approval Process for Sales Orders</td><td>Start Approval Process for Sales Order</td><td><b>No</b></td></tr>
+    <tr><td class="f">Coverage Start Date</td><td>Start Date for Coverage Item</td><td>Shipment Date</td></tr>
+    <tr><td class="f">Credit Check Failure at Order Submit</td><td>Credit Check Failure at Order Submit</td><td>Submit the Order With Hold on lines that failed Credit Check</td></tr>
+    <tr><td class="f">Activate Credit Check on Order Submit</td><td>Activate Credit Check on Order Submit</td><td>No</td></tr>
+    <tr><td class="f">Check for Trade Compliance When User Submits Sales Order</td><td>（同名）</td><td>No</td></tr>
+    <tr><td class="f">Default Price Periodicity UOM Class</td><td>Value</td><td>Time</td></tr>
+    <tr><td class="f">Product Catalogs</td><td>Value</td><td>Time</td></tr>
+  </table>
+  <div class="note"><b>提醒：</b><code>Product Catalogs</code> 在 Excel 第 20 列填了 <code>Time</code>（K20），與 J20 的 UOM Class 同值。型錄名稱應為一個 PIM 產品型錄名，<code>Time</code> 看起來像被誤填或佔位值——已在第 3、4 節標 ⚠️ 提醒覆核。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認（核心）</h2>
+  <p class="lead">9 個參數逐一拆解：控制項類型、<b>實際環境完整選項</b>、Excel 值、確認標記。<b>✅＝官方文件已確認、⚠️＝文件未逐字列出或屬動態 LOV，需在 pod 下拉確認</b>。</p>
+
+  <h3>3-A General 區（C～I 欄）</h3>
+  <table>
+    <tr><th>參數 / 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Item Validation Organization<br>品項驗證組織</td>
+      <td>LOV 動態查詢<br>（庫存組織）</td>
+      <td>依主檔資料：選一個已建立的 <b>Inventory Organization</b>（庫存組織）。沒有固定 enum——清單是你環境裡的庫存組織主檔。每個 BU 都要指一個。<br>範例值：<code>IMO</code>（= 你環境的某庫存組織代碼）。</td>
+      <td>IMO</td>
+      <td>✅ 屬 LOV，依主檔<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/item-validation-organization.html">Use Item Validation Organizations</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Preparer for Procurement<br>採購準備人</td>
+      <td>LOV 動態查詢<br>（使用者 / Worker）</td>
+      <td>依主檔資料：選一個系統內已存在的 <b>Worker / Employee</b>（用於 drop ship 與 back-to-back 訂單的採購準備人）。無固定 enum——清單是 HCM 人員主檔。<br>範例值：<code>#USER123</code>（員工帳號）。</td>
+      <td>#USER123</td>
+      <td>✅ 屬 LOV，依主檔<br><a href="https://docs.oracle.com/en/cloud/saas/subscription-management/fasim/define-order-management-parameters.html">Define OM Parameters</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Start Approval Process for Sales Orders<br>啟用銷售訂單核准流程</td>
+      <td>下拉固定清單<br>（Yes / No）</td>
+      <td><b>Yes</b>（啟用核准機制——送出訂單後依規則停下等簽核）<br><b>No</b>（不啟用——所有訂單直接放行）<br><i>※ 此為母開關，須設 Yes 後 <code>Manage Order Approval Rules</code> 的規則才會被觸發。固定兩值。</i></td>
+      <td>No</td>
+      <td>✅ 二值 Yes/No<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/set-up-approval-rules-for-sales-orders.html">Set Up Approval Rules</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Coverage Start Date<br>覆蓋（保固/服務）起算日</td>
+      <td>下拉固定清單</td>
+      <td>官方文件明確兩值：<br><b>Shipment Date</b>（出貨日起算——預設）<br><b>Delivery Date</b>（實際到貨日起算；會暫停 orchestration 等實際送達日）<br><i>※ Excel 顯示文字為「Shipment Date」；系統下拉標籤可能顯示為 <code>Shipment</code> / <code>Delivery</code>，語意一致。</i></td>
+      <td>Shipment Date</td>
+      <td>✅ 二值 Shipment/Delivery<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25a/faiom/get-delivery-dates-from-shipping.html">Use Actual Delivery Dates</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Credit Check Failure at Order Submit<br>信用檢查失敗時的處理</td>
+      <td>下拉固定清單</td>
+      <td>官方文件兩個動作：<br><b>① Save the order in draft</b>（任一行失敗 → 整單存成 Draft，不送履約，不加 hold）<br><b>② Submit the order with hold</b>（送出履約，但對失敗的行加 credit check hold，卡在 orchestration 第一步）<br><i>※ Excel 顯示完整標籤「Submit the Order With Hold on lines that failed Credit Check」＝選項 ②。實際下拉的<b>逐字顯示字串</b>各版本略有差異，需在 pod 確認確切措辭。</i></td>
+      <td>Submit the Order With Hold on lines that failed Credit Check</td>
+      <td>✅ 二選項已確認<br>⚠️ 逐字字串需 pod 核<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/overview-of-setting-up-credit-check.html">Overview of Setting Up Credit Check</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Activate Credit Check on Order Submit<br>送出訂單時啟用信用檢查</td>
+      <td>下拉固定清單<br>（Yes / No）</td>
+      <td><b>Yes</b>（送出訂單時執行信用檢查）<br><b>No</b>（不執行）<br><i>※ 為信用檢查的母開關；設 No 時上一欄（失敗處理）不會被觸發。固定兩值。</i></td>
+      <td>No</td>
+      <td>✅ 二值 Yes/No<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/overview-of-setting-up-credit-check.html">Overview of Setting Up Credit Check</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Check for Trade Compliance When User Submits Sales Order<br>送出時檢查貿易合規</td>
+      <td>下拉固定清單<br>（Yes / No）</td>
+      <td><b>Yes</b>（送出訂單時送 Global Trade Management 篩檢貿易合規，狀態回 Passed / Under Review / Failed）<br><b>No</b>（不於送出時篩檢）<br><i>※ 固定兩值。</i></td>
+      <td>No</td>
+      <td>✅ 二值 Yes/No<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faiom/how-trade-compliance-works-in-order-management.html">How Trade Compliance Works</a></td>
+    </tr>
+  </table>
+
+  <h3>3-B Pricing 區（J～K 欄）</h3>
+  <table>
+    <tr><th>參數 / 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Default Price Periodicity UOM Class<br>定價週期 UOM 類別</td>
+      <td>LOV / 下拉<br>（UOM Class）</td>
+      <td>依主檔資料：選一個 <b>Unit of Measure Class</b>（用於 recurring 與 usage charges 的週期）。清單是你環境的 UOM Class 主檔（常見如 <code>Time</code>、<code>Quantity</code> 等）。<br><i>※ 對應 profile「OM: UOM Class for Charge Periodicity」，文件範例設為 <code>Period</code> 類；實際可選值＝你 pod 的 UOM Class 主檔，非固定 enum。</i><br>範例值：<code>Time</code>。</td>
+      <td>Time</td>
+      <td>✅ 屬 LOV，依 UOM 主檔<br>⚠️ 完整可選清單依 pod<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/23d/faupr/manage-pricing-parameters.html">Manage Pricing Parameters</a></td>
+    </tr>
+
+    <tr>
+      <td class="f">Product Catalogs<br>產品型錄</td>
+      <td>LOV 動態查詢<br>（型錄，可多選）</td>
+      <td>依主檔資料：選一個或多個 <b>PIM 產品型錄（Product Catalog）</b>，供 Pricing 計算 item category-based 的價格 / 折扣 / 成本。清單是你環境用 <code>Manage Catalogs</code> 建立的型錄名稱，非固定 enum。<br><i>※ Excel 填 <code>Time</code> 與 UOM 同值，<b>不像合法型錄名</b>，疑似誤填／佔位，務必覆核。</i></td>
+      <td>Time（疑誤填）</td>
+      <td>✅ 屬 LOV，依型錄主檔<br>⚠️ Excel 值需 pod 覆核<br><a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faipr/create-catalogs.html">Create Catalogs (PIM)</a></td>
+    </tr>
+  </table>
+
+  <h3>3-C 跨欄共用 — Business Units</h3>
+  <table>
+    <tr><th>欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+    <tr>
+      <td class="f">Business Units<br>套用商業單位</td>
+      <td>下拉 / LOV</td>
+      <td>每個參數可指定其套用範圍：<br><b>All Business Units</b>（套用到所有 BU——固定選項）<br><b>或</b> 指定一個 / 多個具體 <b>Business Unit</b>（依 BU 主檔的 LOV，動態值）<br><i>※「All Business Units」是固定值；指定 BU 屬 LOV 依主檔。Excel 多欄填 All Business Units，C 欄填 All Business Units 並搭 IMO。</i></td>
+      <td>All Business Units（多欄）</td>
+      <td>✅ All BU 為固定值<br>⚠️ 指定 BU 依主檔<br><a href="https://docs.oracle.com/en/cloud/saas/subscription-management/fasim/define-order-management-parameters.html">Define OM Parameters</a></td>
+    </tr>
+  </table>
+
+  <div class="note"><b>整體確認結論：</b>9 個參數中——<b>4 個是固定 enum 下拉</b>（Start Approval Process、Coverage Start Date、Activate Credit Check、Trade Compliance），其完整選項已對官方文件逐字確認 ✅；<b>1 個（Credit Check Failure）</b>的兩個選項語意已確認 ✅，但逐字顯示字串需 pod 核 ⚠️；<b>4 個是 LOV 依主檔</b>（Item Validation Org、Preparer、UOM Class、Product Catalogs），本就無固定清單，列「依主檔 + 範例值」並標 ⚠️ 需 pod 核實際值。Business Units 的「All Business Units」為固定值 ✅、指定 BU 依主檔 ⚠️。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（⚠️）</h2>
+  <p>下表收集所有需在你的 pod 下拉 / 主檔覆核的項目：</p>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>驗證方法</th></tr>
+    <tr><td class="f">Item Validation Organization 值</td><td>LOV 依庫存組織主檔，<code>IMO</code> 須為你環境實際存在的庫存組織代碼。</td><td>進 Manage OM Parameters → 點 Item Validation Organization 下拉，確認 IMO 在清單內</td></tr>
+    <tr><td class="f">Preparer for Procurement 值</td><td>LOV 依 HCM 人員主檔，<code>#USER123</code> 須為有效且具採購準備權限的 Worker。</td><td>點 Preparer Name 下拉 / Search，確認該帳號存在</td></tr>
+    <tr><td class="f">Credit Check Failure 逐字選項字串</td><td>兩個選項語意已確認（draft / submit-with-hold），但實際下拉的<b>顯示措辭</b>各版本略異；Excel 抄的長字串需對到下拉實際標籤。</td><td>先把 Activate Credit Check 設 Yes，再看 Credit Check Failure 下拉兩個選項的確切文字</td></tr>
+    <tr><td class="f">Default Price Periodicity UOM Class 可選清單</td><td>LOV 依 UOM Class 主檔，<code>Time</code> 須為你環境的 UOM Class；完整可選清單依 pod。</td><td>進 Manage Pricing Parameters → 點該下拉，確認 Time 在清單內</td></tr>
+    <tr><td class="f">Product Catalogs 值（重點）</td><td>LOV 依 PIM 型錄主檔。Excel 填 <code>Time</code> 與 UOM 同值，<b>不像合法型錄名</b>，高度疑似誤填／佔位。</td><td>進設定 → 點 Product Catalogs LOV，挑正確的產品型錄名，覆寫 Time</td></tr>
+    <tr><td class="f">Business Units 指定 BU 值</td><td>「All Business Units」為固定合法值 ✅；若改指定特定 BU，則該 BU 名依 BU 主檔 LOV。</td><td>需指定 BU 時，點 Business Units LOV 選正確 BU</td></tr>
+  </table>
+  <div class="warn"><b>最該先處理：</b><code>Product Catalogs = Time</code>。型錄欄填了 UOM 值，幾乎確定是誤填，會讓 item category-based 定價算不到正確型錄。上系統用 LOV 重選真正的產品型錄名。</div>
+
+  <footer>
+    來源：① 你的 <code>OM_036_Configuration_Workbook</code> 之 <code>Order Management Parameter</code> 分頁（ground truth）；
+    ② Oracle 官方文件 docs.oracle.com —
+    <a href="https://docs.oracle.com/en/cloud/saas/subscription-management/fasim/define-order-management-parameters.html">Define Order Management Parameters</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/item-validation-organization.html">Use Item Validation Organizations with Order Management</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26b/faiom/set-up-approval-rules-for-sales-orders.html">Set Up Approval Rules for Sales Orders</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25a/faiom/get-delivery-dates-from-shipping.html">Use Actual Delivery Dates for Contracts and Invoices (Coverage Start Date)</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/overview-of-setting-up-credit-check.html">Overview of Setting Up Credit Check</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/26a/faiom/how-trade-compliance-works-in-order-management.html">How Trade Compliance Works in Order Management</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/23d/faupr/manage-pricing-parameters.html">Manage Pricing Parameters</a>、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/faipr/create-catalogs.html">Create Catalogs (Implementing Product Management)</a>。
+    技術名詞保留英文，解釋為繁體中文。供 1Z0-1077 學習參考。
+  </footer>
+</div>
+</body>
+</html>

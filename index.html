@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oracle OM 配置工作簿 — 教學總入口</title>
+<style>
+  :root{--oracle:#c74634;--oracle-dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--card:#fff;--accent:#2b6cb0;--code:#0b5394;
+    --gen:#e7f0fb;--pri:#fdeee2;--gop:#eaf6ee;--ok:#2f7d32;--warn:#b25b00;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;font-size:15.5px}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:27px} .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:830px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+  h2{font-size:21px;color:var(--oracle-dark);margin:36px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:10px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:14px;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px}
+  .lead{font-size:15px}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+  .pcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px;box-shadow:0 1px 3px rgba(16,40,70,.05);display:block;color:inherit;text-decoration:none}
+  .pcard:hover{border-color:var(--oracle);box-shadow:0 3px 10px rgba(199,70,52,.13)}
+  .pcard .ic{font-size:22px} .pcard h3{margin:6px 0 4px;font-size:15.5px;color:var(--oracle-dark)} .pcard p{margin:0;font-size:12.5px;color:var(--muted)}
+  .pcard .step{display:inline-block;background:var(--oracle);color:#fff;font-size:11px;border-radius:10px;padding:1px 8px;margin-bottom:4px}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 11px;border:1px solid var(--line);font-weight:600}
+  td{padding:8px 11px;border:1px solid var(--line);vertical-align:top}
+  td.c{text-align:center;white-space:nowrap}
+  tr:hover td{background:#fff7f5}
+  a.sheet{color:var(--accent);font-weight:600;text-decoration:none} a.sheet:hover{text-decoration:underline}
+  .grp{display:inline-block;font-size:11px;padding:2px 9px;border-radius:11px;border:1px solid rgba(0,0,0,.1)}
+  .g1{background:var(--gen);color:#26527d} .g2{background:var(--pri);color:#9c4a00} .g3{background:var(--gop);color:#2f6b2f}
+  .ok{color:var(--ok);font-weight:700} .wn{color:var(--warn);font-weight:700}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:12px 16px;margin:14px 0} .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:12px 16px;margin:14px 0} .warn b{color:#a3372a}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;color:var(--code)}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Oracle Order Management 配置工作簿 — 教學總入口</h1>
+    <p>對應 <b>OM_036_Configuration_Workbook_PRECONFIG.xlsx</b>。整套學習與導入文件：白話導覽、逐欄選項、截圖標註、模擬填寫、客戶填寫版、延伸主題。範例公司 FORESIGHT GROUP（台灣智慧家居，TWD）。</p>
+    <div class="meta">
+      <span>📘 3 大群組 · 17 張表</span>
+      <span>✅ 官方確認 · ⚠️ 需上系統確認</span>
+      <span>🟦通用 🟧定價 🟩GOP</span>
+    </div>
+  </div>
+
+  <!-- 1 新手路線 -->
+  <h2 id="start"><span class="num">1</span>完全新手？照這個順序看</h2>
+  <div class="cards">
+    <a class="pcard" href="OM_配置工作簿_完整白話導覽.html"><span class="step">第 1 步</span><div class="ic">🗺️</div><h3>完整白話導覽</h3><p>這份 Excel 是什麼、一張訂單的旅程、17 表三群組全貌。先建立概念。</p></a>
+    <a class="pcard" href="OM_新手零基礎填寫教學.html"><span class="step">第 2 步</span><div class="ic">🧑‍🏫</div><h3>新手零基礎填寫教學</h3><p>從沒碰過系統也能懂：系統長怎樣、5 種欄位怎麼點、群組一逐欄問答（含每個下拉選項說明）。</p></a>
+    <a class="pcard" href="OM_群組一_表單標註圖.html"><span class="step">第 3 步</span><div class="ic">🖍️</div><h3>表單標註圖（圈出哪格填什麼）</h3><p>重現原表單格子，紅圈標出要填的格，列出下拉每個選項與意思。群組一二三見下方。</p></a>
+  </div>
+
+  <!-- 2 截圖標註圖 -->
+  <h2 id="annot"><span class="num">2</span>表單標註圖 + 原表單截圖</h2>
+  <p class="lead">看著格子學「哪格填什麼、下拉有哪些選項、每個選項做什麼」。三群組顏色區分。</p>
+  <div class="cards">
+    <a class="pcard" href="OM_群組一_表單標註圖.html"><div class="ic">🟦</div><h3>群組一 通用（①–④）</h3><p>Profile / Drop Ship / OM 參數 / 訂單核准</p></a>
+    <a class="pcard" href="OM_群組二_表單標註圖.html"><div class="ic">🟧</div><h3>群組二 定價（⑤–⑬）</h3><p>參數/客戶分群/價目表/折扣/護欄/策略/指派</p></a>
+    <a class="pcard" href="OM_群組三_表單標註圖.html"><div class="ic">🟩</div><h3>群組三 GOP（⑭–⑰）</h3><p>收資料/ATP/來源規則/指派集</p></a>
+  </div>
+
+  <!-- 3 Excel / PDF（本機，未隨網站公開） -->
+  <h2 id="xlsx"><span class="num">3</span>Excel / PDF（本機，未隨網站公開）</h2>
+  <div class="note">本教學網站只發布<b>網頁與架構圖</b>。對應的 Excel（FORESIGHT native 對照 / 模擬填寫 / 空白客戶填 / 全部群組說明 / 來源 PRECONFIG）與 PDF 原表單截圖<b>保留在本機、未上傳公開</b>（屬工作簿檔）。需要檔案請向擁有者索取。網頁裡的「逐欄選項」「標註圖」「連動說明」已涵蓋這些 Excel 的內容。</div>
+
+  <!-- 4 逐欄選項頁 -->
+  <h2 id="sheets"><span class="num">4</span>17 張分頁 · 逐欄完整選項確認頁</h2>
+  <p class="lead"><span class="ok">✅</span>＝官方文件可確認；<span class="wn">⚠️</span>＝需在你的 pod 下拉確認（數字為該頁標記總數）。</p>
+  <table>
+    <thead><tr><th>#</th><th>群組</th><th>分頁</th><th class="c">✅</th><th class="c">⚠️</th><th>重點提醒</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td><span class="grp g1">通用</span></td><td><a class="sheet" href="OM_01_Profile_Options_選項.html">Profile Options</a></td><td class="c ok">22</td><td class="c wn">7</td><td>Display Code 內建；只有 Profile Level 是固定 enum</td></tr>
+      <tr><td class="c">2</td><td><span class="grp g1">通用</span></td><td><a class="sheet" href="OM_02_Drop_Ship_Financial_Flows_選項.html">Drop Ship Financial Flows</a></td><td class="c ok">13</td><td class="c wn">12</td><td>Ownership Event 僅 2 值</td></tr>
+      <tr><td class="c">3</td><td><span class="grp g1">通用</span></td><td><a class="sheet" href="OM_03_Order_Management_Parameters_選項.html">Order Management Parameters</a></td><td class="c ok">16</td><td class="c wn">12</td><td><b>Product Catalogs 填 Time 疑誤填</b></td></tr>
+      <tr><td class="c">4</td><td><span class="grp g1">通用</span></td><td><a class="sheet" href="Sales_Order_Approval_教學.html">Sales Order Approval</a></td><td class="c ok">19</td><td class="c wn">2</td><td>專題頁；唯一 ⚠️＝Priority 三值</td></tr>
+      <tr><td class="c">5</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_05_Pricing_Parameters_選項.html">Pricing Parameters</a></td><td class="c ok">16</td><td class="c wn">16</td><td>內建 6 參數；EnableCache 官方查無</td></tr>
+      <tr><td class="c">6</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_06_Customer_Pricing_Profile_選項.html">Customer Pricing Profile</a></td><td class="c ok">5</td><td class="c wn">14</td><td>5 維度是可設定 Lookup，依 pod</td></tr>
+      <tr><td class="c">7</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_07_Pricing_Segment_選項.html">Pricing Segment</a></td><td class="c ok">4</td><td class="c wn">10</td><td>分群維度同上</td></tr>
+      <tr><td class="c">8</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_08_Price_Lists_選項.html">Price Lists</a></td><td class="c ok">23</td><td class="c wn">14</td><td>Type/Calc Method 已確認</td></tr>
+      <tr><td class="c">9</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_09_Price_List_Coverage_Items_選項.html">Coverage Items</a></td><td class="c ok">22</td><td class="c wn">10</td><td>Calc Method 字面差異</td></tr>
+      <tr><td class="c">10</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_10_Discount_List_選項.html">Discount List</a></td><td class="c ok">25</td><td class="c wn">15</td><td><b>Apply To Higher Tier 疑舊標籤</b></td></tr>
+      <tr><td class="c">11</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_11_Pricing_Guidelines_選項.html">Pricing Guidelines</a></td><td class="c ok">21</td><td class="c wn">11</td><td>Item Level 無 Category</td></tr>
+      <tr><td class="c">12</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_12_Pricing_Strategies_選項.html">Pricing Strategies</a></td><td class="c ok">16</td><td class="c wn">7</td><td>Conversion Type 4 seeded</td></tr>
+      <tr><td class="c">13</td><td><span class="grp g2">定價</span></td><td><a class="sheet" href="OM_13_Pricing_Strategy_Assignment_選項.html">Strategy Assignment</a></td><td class="c ok">3</td><td class="c wn">5</td><td>Channel/Txn Type 非固定 enum</td></tr>
+      <tr><td class="c">14</td><td><span class="grp g3">GOP</span></td><td><a class="sheet" href="OM_14_Collect_Order_Reference_Data_選項.html">Collect Reference Data</a></td><td class="c ok">8</td><td class="c wn">9</td><td>Collection Type 僅 3 值</td></tr>
+      <tr><td class="c">15</td><td><span class="grp g3">GOP</span></td><td><a class="sheet" href="OM_15_ATP_Rules_選項.html">ATP Rules</a></td><td class="c ok">27</td><td class="c wn">11</td><td>Promising Mode/Time Fence 已確認</td></tr>
+      <tr><td class="c">16</td><td><span class="grp g3">GOP</span></td><td><a class="sheet" href="OM_16_Sourcing_Rules_選項.html">Sourcing Rules</a></td><td class="c ok">16</td><td class="c wn">12</td><td><b>後三條規則欄位對位疑點</b></td></tr>
+      <tr><td class="c">17</td><td><span class="grp g3">GOP</span></td><td><a class="sheet" href="OM_17_Sourcing_Assignment_Set_選項.html">Sourcing Assignment Set</a></td><td class="c ok">10</td><td class="c wn">8</td><td>Assignment Level 18 值；無 Region 欄</td></tr>
+    </tbody>
+  </table>
+
+  <!-- 5 參考文件 -->
+  <h2 id="ref"><span class="num">5</span>參考 / 進階文件</h2>
+  <div class="cards">
+    <a class="pcard" href="docs/diagrams/2026-06-10_OM配置工作簿_預設圖/architecture.html"><div class="ic">🧠</div><h3>互動架構圖（點節點看關聯）</h3><p>系統總圖 + 思維導圖，點任一節點高亮它的關聯（指向/被指向），可平移縮放。最直觀看出連動網。</p></a>
+    <a class="pcard" href="OM_連動關係與指向說明.html"><div class="ic">🔗</div><h3>連動關係與系統指向說明</h3><p>每格指向系統什麼、關聯哪張表、為什麼這樣填、連動理由。全局連動地圖 + 逐表說明。理解「為什麼」必看。</p></a>
+    <a class="pcard" href="OM_配置工作簿_填寫指引.html"><div class="ic">📋</div><h3>逐欄填寫指引</h3><p>每張表用途、導覽路徑、欄位說明、範例（每表連到選項頁）。</p></a>
+    <a class="pcard" href="OM_附_Prepayment_預收款定金_設定與訪談.html"><div class="ic">💵</div><h3>延伸：Prepayment 預收款／定金</h3><p>「收定金才出貨」的正確做法 + 客戶訪談問句。</p></a>
+    <a class="pcard" href="OM_附_出貨開票_OrderToCash_Billing_設定與訪談.html"><div class="ic">🧾</div><h3>延伸：出貨 → 開 AR 發票</h3><p>台灣「出貨拋轉銷貨單」在 Fusion 的做法 + 訪談。</p></a>
+  </div>
+
+  <!-- 6 疑點 -->
+  <h2 id="issues"><span class="num">6</span>跨表查到的「Excel 疑似問題」（優先上系統核對）</h2>
+  <div class="warn">
+    <table style="margin-top:4px">
+      <tr><th>分頁</th><th>疑點</th></tr>
+      <tr><td>#03 OM Parameters</td><td>Product Catalogs 填 <code>Time</code> → 應為產品型錄名</td></tr>
+      <tr><td>#10 Discount List</td><td>Apply To <code>Higher Tier</code> → 官方現為 All Tiers / Highest Tier</td></tr>
+      <tr><td>#16 Sourcing Rules</td><td>後三條規則 <code>1</code> 落在 Shipping Method 欄而非 Rank</td></tr>
+      <tr><td>#09 Coverage</td><td>Calc Method <code>Coverage Item price Percentage</code> vs 官方 <code>Covered item price percent</code></td></tr>
+      <tr><td>#05 Pricing Parameters</td><td><code>EnableCache</code> 官方頁查無</td></tr>
+    </table>
+  </div>
+  <div class="note"><b>普遍規律：</b>定價類（#06/#07/#08/#10/#11）很多「等級/類型」欄位是<b>可設定的 Lookup</b>（每個 pod 不同），標 ⚠️＝「上你的環境下拉看實際值」，不代表 Excel 填錯。</div>
+
+  <footer>
+    Oracle OM 配置工作簿完整教學包（範例公司 FORESIGHT GROUP）。scaffolding：<code>_OM_sheets_dump.txt</code>、<code>_AGENT_SPEC.md</code>、<code>_gen_*.py</code>（產生器，可忽略）。技術名詞保留英文、解釋繁中。供 1Z0-1077 學習與導入參考；部分選項依 Fusion 版本/pod 而異，以系統實際為準。
+  </footer>
+</div>
+</body>
+</html>

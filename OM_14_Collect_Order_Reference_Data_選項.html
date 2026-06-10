@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Collect Order Reference Data 收集訂單參考資料 — 逐欄完整選項確認</title>
+<style>
+  :root{
+    --oracle:#c74634; --oracle-dark:#a3372a; --ink:#1f2933; --muted:#5b6770;
+    --line:#e3e8ee; --bg:#f4f6f9; --card:#ffffff; --accent:#2b6cb0; --code:#0b5394;
+    --if:#cfe2f3; --then:#d9ead3; --else:#fde2cf; --warn:#fff2cc;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px}
+  .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:760px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+
+  h2{font-size:22px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:15px;width:32px;height:32px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 32px}
+  h3{font-size:16.5px;color:var(--ink);margin:24px 0 6px;padding-left:11px;border-left:4px solid var(--oracle);}
+  p.lead{font-size:15.5px}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin:16px 0;box-shadow:0 1px 3px rgba(16,40,70,.05)}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:13px 18px;margin:14px 0}
+  .warn b{color:#a3372a}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);
+    padding:10px 15px;border-radius:0 8px 8px 0;font-size:13.5px;margin:12px 0;font-family:Consolas,monospace;color:var(--code)}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:13px;color:var(--code)}
+
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .req{color:var(--oracle);font-weight:700}
+
+  /* IF/THEN/ELSE 視覺塊 */
+  .rule{display:flex;flex-direction:column;gap:0;margin:18px 0;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .rule .band{padding:14px 20px}
+  .rule .band .tag{display:inline-block;font-weight:700;font-size:13px;padding:2px 12px;border-radius:14px;margin-bottom:7px;color:#fff}
+  .band.if{background:var(--if)} .band.if .tag{background:#2b6cb0}
+  .band.then{background:var(--then)} .band.then .tag{background:#2f6b2f}
+  .band.else{background:var(--else)} .band.else .tag{background:#a3372a}
+  .rule .band b{font-weight:700}
+  .rule .arrow{text-align:center;font-size:13px;color:var(--muted);background:#fff;padding:4px}
+
+  .steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  .steps li{position:relative;padding:11px 16px 11px 52px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:14px;top:11px;
+    background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  .steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 22px;margin:0 0 10px}
+  .toc ol{margin:6px 0;padding-left:22px}
+  .toc li{margin:3px 0}
+  footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .muted{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Collect Order Reference Data · 收集訂單參考資料</h1>
+    <p>對應工作簿分頁 <code>Collect Order Reference Data</code>（系統作業視窗名 <code>Collect Planning Data</code>）。重點：<b>把這張「排程作業」的每一個參數，對到實際 Fusion 系統的控制項，逐一列出完整選項並標註官方確認狀態。</b></p>
+    <p>本頁屬「訂單承諾 GOP」群組第 ⑭ 張。這是<b>排程作業（scheduled process）</b>，不是一次性靜態設定——每當組織／品項／供應鏈基礎資料變動就重跑。</p>
+    <div class="meta">
+      <span>📦 群組：訂單承諾 GOP</span>
+      <span>⚙️ 類型：Pre Populated Value（預填，僅需確認）</span>
+      <span>⏱ 排程作業 scheduled process</span>
+      <span>🎯 對應認證 1Z0-1077</span>
+    </div>
+  </div>
+
+  <div class="nav-path">Navigation：Supply Chain Planning &gt; Plan Inputs &gt; Tasks &gt; Collect Planning Data</div>
+
+  <div class="toc">
+    <b>本頁路線</b>
+    <ol>
+      <li><a href="#c1">一分鐘概念</a></li>
+      <li><a href="#c2">Excel 範例值速覽</a></li>
+      <li><a href="#c3">★ 逐欄完整選項確認（核心）</a></li>
+      <li><a href="#c4">需上系統確認清單（所有 ⚠️）</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <div style="background:#eef4fb;border:1px solid #cfe0f2;border-left:5px solid #2b6cb0;border-radius:10px;padding:13px 18px;margin:18px 0;font-size:14px;line-height:1.8"><b style="color:#26527d">🔗 這張表的相關關係（連動）</b><br><b>指向 / 影響 →：</b>⑮（供 ATP 計算的資料）<br><b>被指向 / 依賴 ←：</b>順序：⑯⑰ 建好後再跑<br><b>關鍵連動理由：</b>GOP 引擎要先有組織/品項/供應鏈資料，⑮ ATP 才算得出可用量。<span style="font-size:12.5px;color:#5b6770;display:block;margin-top:6px">完整連動網見 <a href="OM_連動關係與指向說明.html">連動關係與指向說明</a>。</span></div>
+
+  <h2 id="c1"><span class="num">1</span>一分鐘概念</h2>
+  <p class="lead">這張不是「填表」，而是「<b>按一個排程作業</b>」。它把<b>來源系統（OPS）</b>裡的組織、品項、供應鏈等參考資料，<b>收集到 Planning Data Repository（規劃資料儲存庫）</b>，讓 Order Promising（ATP）與 Order Orchestration 引擎有資料可算。</p>
+  <div class="analogy"><b>生活比喻：</b>像「同步」按鈕。你的主資料（組織／品項／供應）放在 ERP 各模組，GOP 引擎要先把這些資料「抓一份進自己的記憶體」才能算可承諾量。Collect Planning Data 就是那顆同步鈕——選來源、選收集方式、選要抓哪些資料、按下排程。</div>
+  <div class="note"><b>心智模型（3 個下拉 + 1 個範圍 + 1 個排程）：</b><br>
+  ① <b>Source System</b>＝從哪個系統抓（OPS＝Oracle 自己）<br>
+  ② <b>Collection Type</b>＝抓的方式（全量 Targeted／增量 Net change／自動 Automatic selection）<br>
+  ③ <b>Reference Data</b>＝抓哪些資料實體（在 Reference Data 分頁用穿梭框挑）<br>
+  ④ <b>Schedule / Run</b>＝何時跑（立即／排程）</div>
+  <div class="warn"><b>關鍵釐清（避免被 Excel 誤導）：</b>官方文件的 Collection Type 只有 <b>三個</b>固定值 — <code>Targeted</code> / <code>Net change</code> / <code>Automatic selection</code>。Excel 寫的 <code>Targeted Change</code> ＝ <b>Targeted</b>（語意：對選定實體做完整刷新）。<b>「Complete Refresh」不是獨立的 Collection Type 選項</b>——「完整刷新」是 Targeted 的<b>行為描述</b>（Targeted 會刪掉選定實體既有資料再重收），不是下拉裡第四個值。</div>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>Excel 範例值速覽</h2>
+  <p class="lead">dump 區塊 <code>SHEET: Collect Order Reference Data</code> 已填的儲存格（分 Parameter 與 Schedule 兩段）：</p>
+  <table>
+    <tr><th>區段</th><th>Parameter</th><th>Excel 值</th></tr>
+    <tr><td>Parameter</td><td class="f">Source System</td><td>OPS</td></tr>
+    <tr><td>Parameter</td><td class="f">Collection Type</td><td>Targetted Change<span class="muted">（原文拼字，= Targeted）</span></td></tr>
+    <tr><td>Parameter</td><td class="f">Collection Template</td><td>（空白）</td></tr>
+    <tr><td>Parameter</td><td class="f">Reference Data</td><td>All Reference entities</td></tr>
+    <tr><td>Schedule</td><td class="f">Run</td><td>As soon as possible</td></tr>
+  </table>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 逐欄完整選項確認</h2>
+  <p class="lead">把 Excel 每一個參數對到實際 Fusion 系統的控制項，逐一確認：是哪種控制項、<b>真實環境的完整選項有哪些</b>、Excel 值是否合法。✅＝官方文件已確認、⚠️＝文件未逐字列出，需在你的 pod 下拉/畫面確認。</p>
+
+  <div class="note"><b>先講重點結論：</b>這張 Excel 只是「把排程作業要選的參數記下來」的紀錄表，本身<b>沒有內嵌任何下拉清單</b>。真正的選項只存在於 <code>Collect Planning Data</code> 排程作業的提交畫面。下面把系統的完整選項補齊。</div>
+
+  <h3>3-1 Parameter 區（5 欄）</h3>
+  <table>
+    <tr><th>Excel 欄位</th><th>控制項類型</th><th>實際環境完整選項</th><th>Excel 值</th><th>確認 + 來源</th></tr>
+
+    <tr>
+      <td class="f">Source System</td>
+      <td>LOV 動態查詢<br>（查來源系統主檔）</td>
+      <td>依「Manage Planning Source Systems / Manage Orchestration Source Systems」設定的來源系統清單。新安裝時 Oracle Fusion 來源系統<b>預定義名稱為 <code>OPS</code></b>。可另含外部/檔案匯入來源系統（依客戶環境而定）。</td>
+      <td>OPS</td>
+      <td>✅ OPS 為預定義 Fusion 來源系統名（官方：Collect Order Promising Reference and Transaction Data）。清單其餘值依各 pod 主檔 → ⚠️ 非 OPS 的值需畫面確認</td>
+    </tr>
+
+    <tr>
+      <td class="f">Collection Type</td>
+      <td>下拉固定清單<br>（enum，3 值）</td>
+      <td>
+        <b>① Targeted</b>（全量／指定）— 收集大量來源資料；對<b>選定實體</b>做完整刷新：刪掉資料儲存庫中該實體既有資料再重收。<span style="color:#a3372a">(Excel 的「Targetted Change」即此值)</span><br>
+        <b>② Net change</b>（淨變更／增量）— 只收上次成功收集後<b>新增/變更</b>的記錄。前提：該實體須先跑過一次 Targeted。<br>
+        <b>③ Automatic selection</b>（自動選擇）— 規劃流程依各實體狀況（如上次收集日期）<b>逐實體自動決定</b>要用 Targeted 或 Net change。
+      </td>
+      <td>Targetted Change<br>（= Targeted）</td>
+      <td>✅ 三值官方逐字確認（Using Planning Central / Planning Data Collections）。<b>無「Complete Refresh」此第四值</b></td>
+    </tr>
+
+    <tr>
+      <td class="f">Collection Template</td>
+      <td>LOV 動態查詢<br>（查已存收集範本）</td>
+      <td>依環境中已建立的「Collection Template（收集範本）」清單；範本把常用的來源系統 + 實體勾選 + 過濾器組合存起來重用。Excel 留空＝不套用範本、改用下方手動勾選。</td>
+      <td>（空白）</td>
+      <td>⚠️ 範本為使用者自建，無固定 enum；空白為合法（不套範本）。需畫面確認可用範本</td>
+    </tr>
+
+    <tr>
+      <td class="f">Reference Data</td>
+      <td>穿梭框 / 多選實體<br>（Reference Data 分頁）</td>
+      <td>
+        在 <code>Collect Planning Data</code> 的 <b>Reference Data 分頁</b>，把實體從 <b>Supply/Available Entities</b> 移到 <b>Selected Entities</b>。可收集的參考實體（官方列舉，非窮舉）包含：<br>
+        Organizations（組織）· Calendars（行事曆）· Calendar associations（行事曆關聯）· Items（品項）· Item structures（品項結構）· Units of measure（單位）· Customers（客戶）· Suppliers（供應商）· Approved supplier lists（合格供應商清單）· Interlocation shipping networks（地點間運送網絡）· Subinventories（子庫存）· Organization parameters（組織參數）· Costs（成本）· On hand（在手量）… 等。<br>
+        另可加 <b>Collection Filters（收集過濾器）</b>進一步縮小範圍（例：Organizations Filter for Items and Item Structures）。<br>
+        資料共三大類別分頁：<b>Reference Data / Demand Data / Supply Data</b>。
+      </td>
+      <td>All Reference entities</td>
+      <td>⚠️ 實體可收集清單 ✅（官方逐項列舉），但 Excel 寫的「<b>All Reference entities</b>」這個<b>整批勾選的逐字標籤</b>，官方頁未以此字串呈現（畫面是穿梭框，效果＝把所有參考實體移入 Selected）。需畫面確認此整批選項的實際標籤</td>
+    </tr>
+
+    <tr>
+      <td class="f">Schedule / Run<br><span class="muted">(dump：B15 Schedule / B16 Run)</span></td>
+      <td>排程器選項<br>（ESS 通用排程作業）</td>
+      <td>
+        作為 scheduled process，提交畫面的排程區提供 ESS 通用選項，一般含：<br>
+        <b>① As soon as possible</b>（立即執行，Excel 用此）<br>
+        <b>② Using a schedule / Schedule</b>（設定頻率：一次性指定時間，或週期性 hourly/daily/weekly/monthly…）
+      </td>
+      <td>As soon as possible</td>
+      <td>⚠️ 屬 ESS 通用排程框；「As soon as possible / Schedule」為標準排程選項，但 Collect Planning Data 專頁未逐字列出全部排程值 → 需在提交畫面確認</td>
+    </tr>
+  </table>
+
+  <div class="note"><b>確認小結：</b>唯一的<b>真正固定下拉清單（enum）</b>是 <b>Collection Type</b>（Targeted / Net change / Automatic selection，✅ 官方逐字確認）。其餘為 <b>LOV 動態查詢</b>（Source System、Collection Template）、<b>穿梭框多選</b>（Reference Data）、<b>排程器選項</b>（Run）——這些依各 pod 主檔/環境而定，故標 ⚠️ 需畫面確認。</div>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>需上系統確認清單（所有 ⚠️）</h2>
+  <table>
+    <tr><th>項目</th><th>狀況</th><th>建議驗證方法</th></tr>
+    <tr>
+      <td class="f">Source System<br>（非 OPS 的值）</td>
+      <td>OPS 為預定義 Fusion 來源系統 ✅，但若環境另有外部/檔案匯入來源系統，其名稱為 LOV 動態值，文件不列舉。</td>
+      <td>進 Collect Planning Data 提交畫面 → 點 Source System LOV，看完整來源系統清單；或到 Manage Orchestration Source Systems 查。</td>
+    </tr>
+    <tr>
+      <td class="f">Collection Template</td>
+      <td>範本為使用者自建，無固定 enum；Excel 留空＝不套範本。</td>
+      <td>提交畫面 Collection Template LOV，確認有哪些已建範本可選（或確認留空）。</td>
+    </tr>
+    <tr>
+      <td class="f">Reference Data：<br>「All Reference entities」標籤</td>
+      <td>可收集的參考實體清單 ✅ 官方列舉，但「All Reference entities」這個<b>整批勾選的逐字字串</b>官方頁未呈現（畫面是 Selected/Supply 穿梭框）。</td>
+      <td>進 Reference Data 分頁，確認「全選/移入全部參考實體」的實際 UI 標籤與操作；確認 Excel 範例對應的是「把所有參考實體移入 Selected Entities」。</td>
+    </tr>
+    <tr>
+      <td class="f">Schedule / Run 完整選項</td>
+      <td>「As soon as possible」「Schedule」為 ESS 通用排程選項，但 Collect Planning Data 專頁未逐字列出全部排程值。</td>
+      <td>提交畫面排程區，確認 As soon as possible 與 Using a schedule 兩選項，及週期性排程的頻率細項。</td>
+    </tr>
+  </table>
+
+  <div class="note"><b>整體確認結論：</b>Excel <code>Collect Order Reference Data</code> 分頁<b>每一個有填值的儲存格都對應到系統的合法輸入</b>。唯一「固定選項可被官方逐字確認」的是 <b>Collection Type</b>（✅）。其餘 4 項為 LOV / 穿梭框 / 排程器動態值，需在你的 pod 提交畫面下拉核對（⚠️）。</div>
+
+  <footer>
+    來源：① 你的 <code>OM_036_Configuration_Workbook</code> 之 <code>Collect Order Reference Data</code> 分頁（dump：<code>SHEET: Collect Order Reference Data</code>）；
+    ② Oracle 官方文件 —
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/faupc/collect-data-using-the-net-change-collection-type.html">Collect Data Using the Net Change Collection Type</a>（Collection Type 三值：Targeted / Net change / Automatic selection）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24b/fasop/how-you-collect-different-data-types-for-supply-chain-planning.html">How You Collect Different Data Types for Supply Chain Planning</a>（Reference / Demand / Supply 三類別 + Reference Data 穿梭框 + Collection Filters）、
+    <a href="https://docs.oracle.com/cd/E25054_01/fusionapps.1111/e20386/F499608AN2AEC9.htm">Collect Order Promising Reference and Transaction Data</a>（OPS 預定義來源系統名、十四個可收集實體、Targeted/Net change 定義）、
+    <a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24c/faiom/collect-planning-data-for-order-management.html">Collect Planning Data for Order Management</a>（Implementing Order Management，本作業在 OM 的定位）。
+    技術名詞保留英文，解釋為繁體中文。供 1Z0-1077 學習參考。
+  </footer>
+</div>
+</body>
+</html>

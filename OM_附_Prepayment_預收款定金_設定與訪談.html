@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prepayment 預收款／定金 — 設定與客戶訪談（OM 延伸）</title>
+<style>
+  :root{--oracle:#c74634;--oracle-dark:#a3372a;--ink:#1f2933;--muted:#5b6770;--line:#e3e8ee;--bg:#f4f6f9;--card:#fff;--accent:#2b6cb0;--code:#0b5394;
+    --if:#cfe2f3;--then:#d9ead3;--else:#fde2cf;}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;font-size:15.5px}
+  .wrap{max-width:1010px;margin:0 auto;padding:0 22px 90px}
+  .hero{background:linear-gradient(120deg,#c74634,#8f2f23);color:#fff;padding:38px 40px 30px;border-radius:0 0 16px 16px;margin:0 -22px 26px}
+  .hero h1{margin:0 0 8px;font-size:26px} .hero p{margin:3px 0;color:#ffe2dc;font-size:14.5px;max-width:790px}
+  .hero .meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:9px}
+  .hero .meta span{background:rgba(255,255,255,.16);padding:5px 12px;border-radius:20px;font-size:12.5px}
+  h2{font-size:21px;color:var(--oracle-dark);margin:38px 0 6px;padding-bottom:8px;border-bottom:3px solid var(--oracle);display:flex;gap:11px;align-items:center}
+  h2 .num{background:var(--oracle);color:#fff;font-size:14px;width:31px;height:31px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:0 0 31px}
+  h3{font-size:16px;color:var(--ink);margin:22px 0 6px;padding-left:11px;border-left:4px solid var(--oracle)}
+  p.lead{font-size:15.5px}
+  .analogy{background:#eef7ee;border:1px solid #cfe6cf;border-radius:10px;padding:12px 17px;margin:13px 0} .analogy b{color:#2f6b2f}
+  .note{background:#fff8e6;border:1px solid #f3e0a8;border-radius:10px;padding:12px 17px;margin:13px 0} .note b{color:#8a5b00}
+  .warn{background:#fdecea;border:1px solid #f5c0b8;border-radius:10px;padding:12px 17px;margin:13px 0} .warn b{color:#a3372a}
+  .tip{background:#eef4fb;border:1px solid #cfe0f2;border-radius:10px;padding:12px 17px;margin:13px 0} .tip b{color:#26527d}
+  code{background:#eef1f5;padding:1px 6px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;color:var(--code)}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;margin:12px 0;background:#fff}
+  th{background:#f0f3f7;text-align:left;padding:9px 12px;border:1px solid var(--line);font-weight:600;vertical-align:top}
+  td{padding:8px 12px;border:1px solid var(--line);vertical-align:top}
+  tr:nth-child(even) td{background:#fafbfc}
+  td.f{font-weight:600;color:var(--code);white-space:nowrap;font-family:Consolas,monospace;font-size:12.5px}
+  .yes{color:#2f7d32;font-weight:700}.no{color:#a3372a;font-weight:700}
+  .flow{background:#fff;border:1px solid #cfe0f2;border-radius:8px;padding:11px 15px;font-family:Consolas,monospace;font-size:12.5px;color:#26527d;margin:12px 0;line-height:2}
+  ol.steps{counter-reset:s;list-style:none;padding:0;margin:14px 0}
+  ol.steps li{position:relative;padding:11px 16px 11px 50px;border:1px solid var(--line);border-radius:10px;margin-bottom:9px;background:#fff}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:13px;top:11px;background:var(--oracle);color:#fff;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+  ol.steps li b{color:var(--oracle-dark)}
+  .kbd{background:#11202d;color:#e7eef5;padding:2px 9px;border-radius:5px;font-size:12.5px;font-family:Consolas,monospace}
+  .nav-path{background:#f7f9fb;border:1px solid var(--line);border-left:4px solid var(--accent);padding:9px 14px;border-radius:0 8px 8px 0;font-size:13px;margin:10px 0;font-family:Consolas,monospace;color:var(--code)}
+  footer{margin-top:46px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px}
+  .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 20px;margin:0 0 8px}
+  .toc a{color:var(--accent);text-decoration:none}.toc ol{margin:6px 0;padding-left:20px}.toc li{margin:3px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Prepayment · 預收款／定金</h1>
+    <p>「收到定金才出貨」在 Fusion 的<b>正確做法</b>——不是訂單核准，而是 Order Management 內建的 <b>Prepayment</b> 功能 + 履約前暫停步驟。本頁＝顧問導入用：概念 → 實際設定選項 → 客戶訪談問句。</p>
+    <div class="meta">
+      <span>🧩 OM 延伸主題（非 17 張工作簿之一）</span>
+      <span>🎯 顧問導入 + 客戶訪談</span>
+      <span>💵 僅限現金／支票</span>
+    </div>
+  </div>
+
+  <div class="toc"><b>目錄</b>
+    <ol>
+      <li><a href="#c1">概念：它解決什麼、跟核准差在哪</a></li>
+      <li><a href="#c2">它怎麼運作（Order-to-Cash 流程）</a></li>
+      <li><a href="#c3">★ 實際設定步驟與選項</a></li>
+      <li><a href="#c4">Payments 分頁的欄位與選項</a></li>
+      <li><a href="#c5">能做 / 不能做（能力矩陣）</a></li>
+      <li><a href="#c6">限制與前置條件</a></li>
+      <li><a href="#c7">客戶訪談問句</a></li>
+      <li><a href="#c8">速查：Prepayment vs Approval</a></li>
+    </ol>
+  </div>
+
+  <!-- 1 -->
+  <h2 id="c1"><span class="num">1</span>概念：它解決什麼、跟核准差在哪</h2>
+  <p class="lead">Prepayment＝客戶<b>下單時先付一部分或全部款（定金/預收款）</b>，付款確認後才往下履約；出貨後開發票沖抵定金、再請餘款。</p>
+  <div class="analogy"><b>生活比喻：</b>像訂製家具先付訂金。店家收到訂金才下單生產/出貨，交貨時再收尾款。Fusion 把這套「收訂金→確認→才出貨→沖尾款」自動化。</div>
+  <div class="warn"><b>用詞校正（重要）：</b>不是「不<b>開</b>訂單」——訂單照樣建立並送出，而是<b>卡在出貨/保留庫存之前</b>，直到定金到帳清算才放行。這正好達成「沒收錢不出貨」。</div>
+  <table>
+    <tr><th>面向</th><th>Sales Order Approval（核准）</th><th>Prepayment（預收款）</th></tr>
+    <tr><td>解決的問題</td><td>高風險訂單要人簽核</td><td>沒收到定金不出貨</td></tr>
+    <tr><td>判斷依據</td><td>訂單/定價屬性（金額、折扣…）</td><td>AR <b>收款是否到帳清算</b></td></tr>
+    <tr><td>機制</td><td>人工工作流簽核</td><td>編排流程<b>暫停</b>等收款</td></tr>
+    <tr><td>設定位置</td><td>Manage Order Approval Rules</td><td>Receivables Activity + 編排流程（非工作簿那 17 張）</td></tr>
+  </table>
+
+  <!-- 2 -->
+  <h2 id="c2"><span class="num">2</span>它怎麼運作（Order-to-Cash 流程）</h2>
+  <div class="flow">① 建立銷售訂單、加訂單行<br>　↓<br>② 在 <b>Payments 分頁</b>加入一筆或多筆 Prepayment（定金）<br>　↓<br>③ 送出訂單 → OM 建立 advance、Receivables 產生 receipt（收據）<br>　↓<br>④ 保留庫存／轉出貨　〔可選：<b>Pause for Prepayment Confirmation</b> 卡住等清算〕<br>　↓<br>⑤ 履約／出貨<br>　↓<br>⑥ OM 把 payment set 送 Receivables → 沖抵發票、餘額再請款</div>
+  <div class="note"><b>關鍵選擇：</b>第 ④ 步那個暫停步驟是<b>可選</b>的。加了＝「定金清算前不出貨」（嚴格）；不加＝定金照收但出貨不等清算（寬鬆）。客戶要哪種要問清楚（見 §7）。</div>
+
+  <!-- 3 -->
+  <h2 id="c3"><span class="num">3</span>★ 實際設定步驟與選項</h2>
+  <div class="nav-path">設定與維護 Setup and Maintenance ▸ 搜尋任務</div>
+
+  <h3>步驟 1（必做）建立 Prepayment 的 Receivables Activity</h3>
+  <ol class="steps">
+    <li>任務 <span class="kbd">Manage Receivables Activities</span> → <span class="kbd">Create</span></li>
+    <li><b>Activity Type</b> 選 <code>Prepayment</code>，其餘屬性依業務設定 → Save and Close</li>
+  </ol>
+  <div class="warn"><b>硬限制：</b>每個 Business Unit <b>只能有一筆</b> Activity Type=Prepayment 且 Active 的活動。沒設好會報錯「must enter a valid receipt method ID」。</div>
+
+  <h3>步驟 2（可選）加「履約前暫停等清算」</h3>
+  <table>
+    <tr><th>項目</th><th>實際選項／值</th></tr>
+    <tr><td class="f">編排流程</td><td>用預建的 <code>DOO_OrderFulfillmentGenericProcessWithPrepayment</code>（已內含暫停步驟）</td></tr>
+    <tr><td class="f">暫停步驟</td><td><b>Pause for Prepayment Confirmation</b>：在保留庫存／轉出貨前卡住，等定金清算才續跑</td></tr>
+    <tr><td class="f">重試間隔</td><td>預設每天重試 1 次，可改</td></tr>
+    <tr><td class="f">OM 參數</td><td><code>Number of Times to Retry Pause</code>：評估幾次後暫時停住並提示使用者按 <span class="kbd">Recover</span> 手動恢復</td></tr>
+  </table>
+
+  <h3>步驟 3（可選）退款處理</h3>
+  <table>
+    <tr><th>情境</th><th>做法</th></tr>
+    <tr><td>取消訂單或調降<b>已清算(Cleared)</b>的定金</td><td>任務 <span class="kbd">Manage Approval Limits</span> 建立 Activity Type=<code>Refund</code> 的 Receivables Activity（Document Type＝<code>Credit Memo Refund</code>，設幣別與上下限金額）</td></tr>
+  </table>
+  <div class="note"><b>硬限制：</b>每個 BU <b>只能有一筆</b> Activity Type=Refund 且 Active 的活動。</div>
+
+  <h3>步驟 4（必做）權限與資料安全</h3>
+  <table>
+    <tr><th>項目</th><th>內容</th></tr>
+    <tr><td class="f">角色</td><td>使用者需有 <b>Order Entry Specialist</b>（預建）或自訂訂單角色</td></tr>
+    <tr><td class="f">權限</td><td>指派 <code>Manage Receivables Receipt</code> / <code>Manage Receivables Activities</code> / <code>View Receivables Activities</code> 等給該角色</td></tr>
+    <tr><td class="f">資料安全</td><td>用 <b>Security Console</b> 對 Business Unit 建資料安全政策；用 <span class="kbd">Manage Data Access for Users</span> 確認角色有該 BU</td></tr>
+  </table>
+
+  <!-- 4 -->
+  <h2 id="c4"><span class="num">4</span>Payments 分頁的欄位與選項（建單時填）</h2>
+  <p>在訂單的 <span class="kbd">Payments</span> 分頁、<b>Order Payments</b> 區按 <span class="kbd">+</span> 新增定金，欄位如下：</p>
+  <table>
+    <tr><th>欄位</th><th>實際選項／規則</th></tr>
+    <tr><td class="f">Type</td><td>固定 <code>Prepay</code>（不可改）</td></tr>
+    <tr><td class="f">Method</td><td><b>Cash 或 Check 二選一</b>（不支援信用卡/EFT/直接扣款）</td></tr>
+    <tr><td class="f">Amount</td><td>金額，<b>不可超過 Order Total Including Tax</b></td></tr>
+    <tr><td class="f">Percentage</td><td>百分比，最多 2 位小數、上限 100%；填 Amount 會自動換算</td></tr>
+    <tr><td class="f">Receipt Method</td><td>CASH 或 Check（必填）</td></tr>
+    <tr><td class="f">Check Number</td><td>Method=Check 時必填，可英數</td></tr>
+    <tr><td class="f">Payment Date</td><td>預設系統日；可過去/未來，但<b>不可早於訂單日</b></td></tr>
+    <tr><td class="f">Balance Due</td><td>＝Order Total Including Tax − 已處理定金（系統算）</td></tr>
+    <tr><td class="f">Receipt Number</td><td>Receivables 處理後自動帶出</td></tr>
+  </table>
+
+  <!-- 5 -->
+  <h2 id="c5"><span class="num">5</span>能做 / 不能做（能力矩陣）</h2>
+  <table>
+    <tr><th>動作</th><th>支援</th><th>備註</th></tr>
+    <tr><td>部分定金</td><td class="yes">✅</td><td>可填百分比或金額</td></tr>
+    <tr><td>全額預收</td><td class="yes">✅</td><td>可到 100%</td></tr>
+    <tr><td>一張單多筆定金</td><td class="yes">✅</td><td>各自有 receipt number</td></tr>
+    <tr><td>調高已收金額</td><td class="no">❌</td><td>被擋；改用「新增一筆」</td></tr>
+    <tr><td>調降（Confirmed 狀態）</td><td class="yes">✅</td><td>沖原 receipt、開同號新 receipt</td></tr>
+    <tr><td>調降（Cleared 狀態）</td><td class="yes">✅</td><td>產生 refund request，不改原筆</td></tr>
+    <tr><td>刪除某筆付款</td><td class="no">❌</td><td>被擋；改「降為 0」</td></tr>
+  </table>
+
+  <!-- 6 -->
+  <h2 id="c6"><span class="num">6</span>限制與前置條件（進客戶前先確認）</h2>
+  <div class="warn">
+    <ul style="margin:4px 0 0;padding-left:20px">
+      <li><b>付款方式僅現金/支票</b>——定金若要刷卡/EFT，這套用不了，要改信用卡<b>授權</b>機制。</li>
+      <li>只在<b>新版（redesigned / Redwood）Order Management 頁面</b>可用，舊版頁不行。</li>
+      <li><b>收據幣別必須與訂單幣別相同</b>；OM 不送匯率/匯率型別/匯率日給 Receivables。</li>
+      <li>付款套在<b>訂單層級</b>，不是逐行；<b>退貨行不能用</b>。</li>
+      <li><b>Copy Order 不會複製付款</b>。</li>
+      <li>無法原生跳過信用檢查，需 order management extension。</li>
+    </ul>
+  </div>
+
+  <!-- 7 -->
+  <h2 id="c7"><span class="num">7</span>客戶訪談問句（顧問導入用）</h2>
+  <p class="lead">問出客戶的定金政策，才知道怎麼設。每題右欄標它決定哪個設定。</p>
+  <table>
+    <tr><th>問客戶</th><th>追問</th><th>決定</th></tr>
+    <tr><td>要收<b>全額還是部分定金</b>？比例/金額？</td><td>不同商品/客戶比例不同？</td><td>Amount / Percentage</td></tr>
+    <tr><td>定金<b>收款方式</b>是什麼？</td><td>現金、支票、還是刷卡？</td><td><b>關鍵</b>：刷卡 → 內建 prepayment 用不了</td></tr>
+    <tr><td>要不要「<b>定金清算確認才出貨</b>」？</td><td>或是收了就先出貨？</td><td>是否加 Pause for Prepayment Confirmation</td></tr>
+    <tr><td>卡住<b>多久</b>沒清算要怎樣？</td><td>重試幾次？通知誰手動處理？</td><td>Number of Times to Retry Pause</td></tr>
+    <tr><td>要支援<b>分次收定金</b>嗎？</td><td>—</td><td>多筆 prepayment</td></tr>
+    <tr><td>取消單或調降定金後<b>怎麼退</b>？</td><td>誰核退款？金額上限？</td><td>Refund activity + Manage Approval Limits</td></tr>
+    <tr><td>哪些 <b>BU / 訂單型別</b>走定金流程？</td><td>退貨單不適用</td><td>套用範圍 / 編排流程指派</td></tr>
+    <tr><td>定金與<b>信用檢查</b>如何並存？</td><td>—</td><td>是否需 extension</td></tr>
+  </table>
+  <div class="tip"><b>跟 IT 要的前置：</b>① 每個 BU 的 Prepayment Receivables Activity（限一筆）；② 走定金的訂單要指派 <code>DOO_OrderFulfillmentGenericProcessWithPrepayment</code>；③ 角色權限（Order Entry Specialist + Manage Receivables Receipt）與 BU 資料安全。</div>
+
+  <!-- 8 -->
+  <h2 id="c8"><span class="num">8</span>速查：Prepayment vs Approval</h2>
+  <table>
+    <tr><th>問題</th><th>一句話</th></tr>
+    <tr><td>「收定金才出貨」用核准做？</td><td>不能。核准沒有「已收款」這個條件、且只在送出當下簽一次</td></tr>
+    <tr><td>正解</td><td>Prepayment 功能 + Pause for Prepayment Confirmation 暫停步驟</td></tr>
+    <tr><td>必做設定</td><td>Manage Receivables Activities（Activity Type=Prepayment，每 BU 一筆）</td></tr>
+    <tr><td>要嚴格卡出貨</td><td>用 DOO_OrderFulfillmentGenericProcessWithPrepayment 編排流程</td></tr>
+    <tr><td>付款方式</td><td>僅 Cash / Check</td></tr>
+    <tr><td>定金範圍</td><td>部分或全額皆可、可多筆</td></tr>
+    <tr><td>退款</td><td>Refund Receivables Activity（每 BU 一筆）+ Manage Approval Limits</td></tr>
+    <tr><td>頁面</td><td>僅新版 Redwood OM 頁面</td></tr>
+  </table>
+
+  <footer>
+    來源：Oracle 官方 <a href="https://docs.oracle.com/en/cloud/saas/readiness/scm/25c/order25c/25C-order-mgmt-wn-f38111.htm">Order Management 25C What's New（Prepayment 功能）</a>、<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/24d/faiom/guidelines-for-pausing-orchestration-processes.html">Guidelines for Pausing Orchestration Processes</a>、<a href="https://docs.oracle.com/en/cloud/saas/supply-chain-and-manufacturing/25d/fauom/sales-order-hold.html">Sales Order Hold</a>。技術名詞保留英文、解釋為繁體中文。<br>
+    ⚠️ 注意：Prepayment 功能與選項依 Fusion release 演進（本頁以 25C 為準），實作前請以你導入的版本頁面為準。
+  </footer>
+</div>
+</body>
+</html>
